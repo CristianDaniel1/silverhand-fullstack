@@ -1,6 +1,7 @@
-import axios, { AxiosResponse } from 'axios';
+import type { AxiosResponse } from 'axios';
+import axios from 'axios';
 import { axiosInstance } from '../../libs/axios';
-import { UserAuth } from '../../types';
+import type { UserAuth } from '../../types';
 import { CustomError } from '../../utils/CustomError';
 
 export const fetchCheckAuth = async (allowedRoles?: string[]) => {

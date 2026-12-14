@@ -1,5 +1,6 @@
-import { Role, UserEntity } from '../../../domain/entities/user.entity';
-import { UserRepository } from '../../../domain/repositories/user.repository';
+import type { UserEntity } from '../../../domain/entities/user.entity';
+import { Role } from '../../../domain/entities/user.entity';
+import type { UserRepository } from '../../../domain/repositories/user.repository';
 import { UserResponseDto } from '../dtos/user-response.dto';
 import { CustomError } from '../../../shared/errors/custom.error';
 

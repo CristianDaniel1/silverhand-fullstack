@@ -1,5 +1,6 @@
-import { Request, Response, NextFunction } from 'express';
-import { AnyZodObject, ZodError } from 'zod';
+import type { Request, Response, NextFunction } from 'express';
+import type { AnyZodObject } from 'zod';
+import { ZodError } from 'zod';
 import { CustomError } from '../../shared/errors/custom.error';
 
 type RequestPart = 'body' | 'query' | 'params';
@@ -14,8 +15,7 @@ const REQUEST_PARTS: RequestPart[] = ['body', 'query', 'params'];
  * @param schema - Object schema with optional `body`, `query` and `params` keys.
  */
 export const validateData =
-  (schema: AnyZodObject) =>
-  async (req: Request, res: Response, next: NextFunction) => {
+  (schema: AnyZodObject) => async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = await schema.parseAsync({
         body: req.body,
@@ -39,9 +39,8 @@ export const validateData =
     } catch (error) {
       if (error instanceof ZodError) {
         return res.status(422).json({
-          message: CustomError.unprocessableEntity('Erro ao validar os dados')
-            .message,
-          errors: error.issues.map(issue => issue.message),
+          message: CustomError.unprocessableEntity('Erro ao validar os dados').message,
+          errors: error.issues.map((issue) => issue.message),
         });
       }
 

@@ -1,4 +1,4 @@
-import { Role } from '../../../domain/entities/user.entity';
+import type { Role } from '../../../domain/entities/user.entity';
 
 export class CreateUserDto {
   private constructor(
@@ -10,7 +10,7 @@ export class CreateUserDto {
     public readonly address: string,
     public readonly role?: Role,
     public readonly phoneNumber?: string,
-    public readonly profilePic?: string
+    public readonly profilePic?: string,
   ) {}
 
   static create(props: { [key: string]: any }): CreateUserDto {
@@ -23,7 +23,7 @@ export class CreateUserDto {
       props.address,
       props.role,
       props.phoneNumber,
-      props.profilePic
+      props.profilePic,
     );
   }
 }

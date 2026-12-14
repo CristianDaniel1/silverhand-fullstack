@@ -23,41 +23,39 @@ export const Payment = ({ onPlaceOrder }: PaymentProps) => {
 
   return (
     <div>
-      <h3 className="text-lg font-medium text-secundary/80 pb-5">
-        Formas de Pagamento
-      </h3>
-      <ul className="grid grid-cols-3 gap-3 text-secundary/80 font-medium pb-6">
-        <li className="flex justify-center w-full h-full">
+      <h3 className="pb-5 text-lg font-medium text-secundary/80">Formas de Pagamento</h3>
+      <ul className="grid grid-cols-3 gap-3 pb-6 font-medium text-secundary/80">
+        <li className="flex h-full w-full justify-center">
           <button
             onClick={() => handleClick('Pix')}
             className={`${classes} ${
               paymentMethod === 'Pix'
-                ? 'bg-slate-200 border-slate-600 text-slate-600'
-                : 'border-secundary/20 hover:text-slate-700 hover:border-slate-700 active:text-slate-700'
+                ? 'border-slate-600 bg-slate-200 text-slate-600'
+                : 'border-secundary/20 hover:border-slate-700 hover:text-slate-700 active:text-slate-700'
             }`}
           >
             <PixIcon /> Pix
           </button>
         </li>
-        <li className="flex justify-center w-full h-full">
+        <li className="flex h-full w-full justify-center">
           <button
             onClick={() => handleClick('Cartão')}
             className={`${classes} ${
               paymentMethod === 'Cartão'
-                ? 'bg-slate-200 border-slate-600 text-slate-600'
-                : 'border-secundary/20 hover:text-slate-700 hover:border-slate-700 active:text-slate-700'
+                ? 'border-slate-600 bg-slate-200 text-slate-600'
+                : 'border-secundary/20 hover:border-slate-700 hover:text-slate-700 active:text-slate-700'
             }`}
           >
             <CreditCardIcon /> Cartão
           </button>
         </li>
-        <li className="flex justify-center w-full h-full">
+        <li className="flex h-full w-full justify-center">
           <button
             onClick={() => handleClick('Deus')}
             className={`${classes} ${
               paymentMethod === 'Deus'
-                ? 'bg-slate-200 border-slate-600 text-slate-600'
-                : 'border-secundary/20 hover:text-slate-700 hover:border-slate-700 active:text-slate-700'
+                ? 'border-slate-600 bg-slate-200 text-slate-600'
+                : 'border-secundary/20 hover:border-slate-700 hover:text-slate-700 active:text-slate-700'
             }`}
           >
             <PrayingIcon /> Deus
@@ -68,7 +66,7 @@ export const Payment = ({ onPlaceOrder }: PaymentProps) => {
         bgColor
         disabled={!paymentMethod}
         onClick={onPlaceOrder}
-        className="w-full disabled:bg-slate-300 disabled:hover:bg-slate-400 disabled:hover:border-slate-700 disabled:hover:text-secundary flex justify-center items-center gap-3"
+        className="flex w-full items-center justify-center gap-3 disabled:bg-slate-300 disabled:hover:border-slate-700 disabled:hover:bg-slate-400 disabled:hover:text-secundary"
       >
         {!paymentMethod && <LockIcon />} Confirmar Pedido
       </Button>

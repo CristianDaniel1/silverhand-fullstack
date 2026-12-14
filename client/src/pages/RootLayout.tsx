@@ -4,16 +4,14 @@ import { ScrollToTop } from '../components/ScrollToTop.tsx';
 import { Cart } from '../components/cart/Cart.tsx';
 import { Header } from '../components/header/Header.tsx';
 
-const RootLayout = () => {
-  return (
-    <>
-      <Header />
-      <ScrollToTop />
-      <Cart />
-      <Outlet />
-      <Footer />
-    </>
-  );
-};
+const RootLayout = () => (
+  <>
+    <Header />
+    <ScrollToTop />
+    <Cart />
+    <Outlet />
+    <Footer />
+  </>
+);
 
 export default RootLayout;

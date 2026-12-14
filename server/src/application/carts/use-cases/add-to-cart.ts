@@ -1,7 +1,7 @@
-import { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import { CartRepository } from '../../../domain/repositories/cart.repository';
-import { CreateCartItemDto } from '../dtos/create-cart-item.dto';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { CreateCartItemDto } from '../dtos/create-cart-item.dto';
 
 export interface AddToCartUseCase {
   execute(dto: CreateCartItemDto, userId: string): Promise<CartItemEntity>;
@@ -10,18 +10,14 @@ export interface AddToCartUseCase {
 export class AddToCart implements AddToCartUseCase {
   constructor(
     private readonly cartRepository: CartRepository,
-    private readonly cartItemRepository: CartItemRepository
+    private readonly cartItemRepository: CartItemRepository,
   ) {}
 
-  private async addOrUpdateItem(
-    cartId: number,
-    dto: CreateCartItemDto
-  ): Promise<CartItemEntity> {
-    const existingItem =
-      await this.cartItemRepository.findByCartIdAndInstrumentId(
-        cartId,
-        dto.instrumentId
-      );
+  private async addOrUpdateItem(cartId: number, dto: CreateCartItemDto): Promise<CartItemEntity> {
+    const existingItem = await this.cartItemRepository.findByCartIdAndInstrumentId(
+      cartId,
+      dto.instrumentId,
+    );
 
     if (existingItem) {
       return this.cartItemRepository.updateById({
@@ -34,15 +30,12 @@ export class AddToCart implements AddToCartUseCase {
           instrumentId: dto.instrumentId,
           quantity: dto.quantity,
         },
-        cartId
+        cartId,
       );
     }
   }
 
-  async execute(
-    dto: CreateCartItemDto,
-    userId: string
-  ): Promise<CartItemEntity> {
+  async execute(dto: CreateCartItemDto, userId: string): Promise<CartItemEntity> {
     let cart = await this.cartRepository.findByUserId(userId);
 
     if (!cart) {

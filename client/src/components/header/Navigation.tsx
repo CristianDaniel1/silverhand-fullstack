@@ -1,5 +1,5 @@
 import { useFilterStore } from '../../store/filterStore.ts';
-import { InstrumentCategory } from '../../types';
+import type { InstrumentCategory } from '../../types';
 
 interface NavigationProps {
   isVisible: boolean;
@@ -7,13 +7,9 @@ interface NavigationProps {
   onToggleBar: () => void;
 }
 
-export const Navigation = ({
-  isVisible,
-  onCloseBar,
-  onToggleBar,
-}: NavigationProps) => {
-  const setCategory = useFilterStore(state => state.setCategory);
-  const clearFilters = useFilterStore(state => state.clearFilters);
+export const Navigation = ({ isVisible, onCloseBar, onToggleBar }: NavigationProps) => {
+  const setCategory = useFilterStore((state) => state.setCategory);
+  const clearFilters = useFilterStore((state) => state.clearFilters);
 
   function handleCloseBar(categ: string) {
     clearFilters();
@@ -26,17 +22,17 @@ export const Navigation = ({
   }
 
   return (
-    <nav className="flex text-inherit justify-self-center tracking-wider text-sm z-50 lg:z-30">
+    <nav className="z-50 flex justify-self-center text-sm tracking-wider text-inherit lg:z-30">
       {isVisible && (
         <div
           className={`${
-            !isVisible ? 'hidden hide-backdrop' : 'lg:hidden open-backdrop'
-          } absolute z-30 bg-black/60 left-0 w-full min-h-screen pb-4 top-0`}
+            !isVisible ? 'hide-backdrop hidden' : 'open-backdrop lg:hidden'
+          } absolute left-0 top-0 z-30 min-h-screen w-full bg-black/60 pb-4`}
           onClick={onToggleBar}
         ></div>
       )}
       <ul
-        className={`absolute px-4 pt-40 pb-10 lg:py-4 top-0 right-0 flex flex-col lg:justify-center items-center gap-6 lg:gap-8 duration-500 transition-all lg:transition-none h-screen w-60 sm:w-80 lg:w-screen bg-[#131313] lg:translate-x-0 lg:static lg:h-auto lg:flex-row z-40 ${
+        className={`absolute right-0 top-0 z-40 flex h-screen w-60 flex-col items-center gap-6 bg-[#131313] px-4 pb-10 pt-40 transition-all duration-500 sm:w-80 lg:static lg:h-auto lg:w-screen lg:translate-x-0 lg:flex-row lg:justify-center lg:gap-8 lg:py-4 lg:transition-none ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -44,7 +40,7 @@ export const Navigation = ({
           <a
             href="#shop"
             onClick={() => handleCloseBar('guitarra')}
-            className="hover:text-primary duration-200"
+            className="duration-200 hover:text-primary"
           >
             Guitarras
           </a>
@@ -54,7 +50,7 @@ export const Navigation = ({
           <a
             href="#shop"
             onClick={() => handleCloseBar('violão')}
-            className="hover:text-primary duration-200"
+            className="duration-200 hover:text-primary"
           >
             Violões
           </a>
@@ -63,7 +59,7 @@ export const Navigation = ({
           <a
             href="#shop"
             onClick={() => handleCloseBar('contrabaixo')}
-            className="hover:text-primary duration-200"
+            className="duration-200 hover:text-primary"
           >
             Contrabaixos
           </a>

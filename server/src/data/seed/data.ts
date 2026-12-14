@@ -1,4 +1,4 @@
-type User = {
+interface User {
   name: string;
   email: string;
   cpf: string;
@@ -8,18 +8,18 @@ type User = {
   phoneNumber?: string | undefined;
   profilePic?: string | undefined;
   role?: 'ADMIN_ROLE' | 'USER_ROLE' | undefined;
-};
+}
 
 type InstrumentCategory = 'GUITARRA' | 'CONTRABAIXO' | 'VIOLAO';
 
-type Instrument = {
+interface Instrument {
   name: string;
   price: number;
   stringNum: number;
   quant: number;
   category: InstrumentCategory;
   image: string;
-};
+}
 
 export const usersData: User[] = [
   {

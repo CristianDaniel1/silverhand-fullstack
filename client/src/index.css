@@ -10,21 +10,21 @@
 
 @layer base {
   * {
-    @apply box-border list-none p-0 m-0 scroll-smooth;
+    @apply m-0 box-border list-none scroll-smooth p-0;
   }
 }
 
 @layer components {
   .max-container {
-    @apply max-w-7xl mx-auto my-0;
+    @apply mx-auto my-0 max-w-7xl;
   }
 
   .max-container-2 {
-    @apply max-w-5xl mx-auto my-0;
+    @apply mx-auto my-0 max-w-5xl;
   }
 
   .max-container-3 {
-    @apply max-w-3xl mx-auto my-0;
+    @apply mx-auto my-0 max-w-3xl;
   }
 
   .img-instrument {
@@ -36,23 +36,23 @@
   }
 
   .instrument:hover .img-instrument {
-    @apply sm:scale-125 sm:-translate-y-12 sm:opacity-75;
+    @apply sm:-translate-y-12 sm:scale-125 sm:opacity-75;
   }
 
   .instrument-btn-2 {
-    @apply scale-150 -translate-y-4 translate-x-4 rotate-45;
+    @apply -translate-y-4 translate-x-4 rotate-45 scale-150;
   }
 
   .instrument-2 {
-    @apply scale-125 -translate-y-4 translate-x-4 rotate-45;
+    @apply -translate-y-4 translate-x-4 rotate-45 scale-125;
   }
 
   .instrument-btn-3 {
-    @apply scale-[3] translate-y-[5rem] -translate-x-5 rotate-12;
+    @apply -translate-x-5 translate-y-[5rem] rotate-12 scale-[3];
   }
 
   .instrument-3 {
-    @apply scale-[2] translate-y-[20rem] -translate-x-12 rotate-12;
+    @apply -translate-x-12 translate-y-[20rem] rotate-12 scale-[2];
   }
 }
 
@@ -66,7 +66,7 @@
   }
 
   .underline-visual::before {
-    @apply content-[''] absolute bottom-4 left-0 w-20 h-[3px] xl:h-[4px] bg-primary;
+    @apply absolute bottom-4 left-0 h-[3px] w-20 bg-primary content-[''] xl:h-[4px];
   }
 
   .btn-animation:hover {
@@ -86,7 +86,7 @@
   }
 
   .is-invalid {
-    @apply border-b border-transparent outline-2 outline outline-red-400 focus:outline-red-400;
+    @apply border-b border-transparent outline outline-2 outline-red-400 focus:outline-red-400;
   }
 }
 
@@ -156,7 +156,8 @@ input:focus:not(:placeholder-shown):invalid {
 }
 
 .custom-shadow {
-  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+  box-shadow:
+    rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
     rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
 }
 

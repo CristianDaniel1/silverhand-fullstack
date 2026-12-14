@@ -9,39 +9,32 @@ interface QuantityProps {
   onDecrease: () => void;
 }
 
-export const Quantity = ({
-  isUpdating,
-  currentQuant,
-  onIncrease,
-  onDecrease,
-}: QuantityProps) => {
-  return (
-    <div className="flex justify-start items-center">
-      <div className="grid grid-cols-3 gap-3 sm:gap-5 items-center p-2 text-primary border border-secundary/20 rounded-md">
-        <button
-          onClick={onDecrease}
-          disabled={isUpdating}
-          className="hover:text-secundary duration-200"
-        >
-          <MinusIcon />
-        </button>
-        <div className="font-medium text-center">
-          {isUpdating ? (
-            <div className="flex justify-center">
-              <Spinner className="size-4" />
-            </div>
-          ) : (
-            currentQuant
-          )}
-        </div>
-        <button
-          onClick={onIncrease}
-          disabled={isUpdating}
-          className="hover:text-secundary duration-200"
-        >
-          <PlusIcon />
-        </button>
+export const Quantity = ({ isUpdating, currentQuant, onIncrease, onDecrease }: QuantityProps) => (
+  <div className="flex items-center justify-start">
+    <div className="grid grid-cols-3 items-center gap-3 rounded-md border border-secundary/20 p-2 text-primary sm:gap-5">
+      <button
+        onClick={onDecrease}
+        disabled={isUpdating}
+        className="duration-200 hover:text-secundary"
+      >
+        <MinusIcon />
+      </button>
+      <div className="text-center font-medium">
+        {isUpdating ? (
+          <div className="flex justify-center">
+            <Spinner className="size-4" />
+          </div>
+        ) : (
+          currentQuant
+        )}
       </div>
+      <button
+        onClick={onIncrease}
+        disabled={isUpdating}
+        className="duration-200 hover:text-secundary"
+      >
+        <PlusIcon />
+      </button>
     </div>
-  );
-};
+  </div>
+);

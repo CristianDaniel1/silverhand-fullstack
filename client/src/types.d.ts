@@ -1,9 +1,9 @@
-export type InstrumentPreview = {
+export interface InstrumentPreview {
   id: string;
   name: string;
   price: number;
   image: string;
-};
+}
 
 export type InstrumentCategory = 'contrabaixo' | 'guitarra' | 'violao';
 
@@ -37,7 +37,7 @@ enum Role {
   USER = 'USER_ROLE',
 }
 
-export type UserAuth = {
+export interface UserAuth {
   id: string;
   name: string;
   email: string;
@@ -49,7 +49,7 @@ export type UserAuth = {
   updatedAt: Date | string;
   phoneNumber?: string;
   profilePic?: string;
-};
+}
 
 export enum OrderStatus {
   COMPLETED = 'COMPLETED',
@@ -85,7 +85,7 @@ export interface SignalType {
   signal: AbortSignal;
 }
 
-export type UserRegister = {
+export interface UserRegister {
   name: string;
   email: string;
   cpf: string;
@@ -94,7 +94,7 @@ export type UserRegister = {
   role?: Role | 'USER_ROLE' | 'ADMIN_ROLE';
   phoneNumber?: string;
   profilePic?: string;
-};
+}
 
 export interface CartItem {
   id: number;

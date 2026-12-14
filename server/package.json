@@ -1,20 +1,28 @@
 {
-  "name": "silverhand-backend",
+  "name": "@silverhand/api",
   "version": "1.0.0",
-  "description": "backend de silverhand",
-  "main": "index.js",
+  "description": "API do SilverHand",
   "scripts": {
+    "db:generate": "prisma generate",
+    "predev": "prisma generate",
     "dev": "tsnd --respawn --clear src/app.ts",
+    "prebuild": "prisma generate",
     "build": "rimraf ./dist && tsc",
-    "start": "npm run build && node dist/app.js",
-    "seed": "ts-node-dev ./src/data/seed/seed.ts",
-    "prisma:migrate:test": "dotenv -e .env.test -- npx prisma migrate deploy",
-    "test": "npm run prisma:migrate:test && jest",
-    "test:watch": "npm run prisma:migrate:test && jest --watch",
-    "test:coverage": "npm run prisma:migrate:test && jest --coverage"
+    "start": "node dist/app.js",
+    "pretypecheck": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "pretest": "prisma generate",
+    "test": "dotenv -e .env.test -- prisma migrate deploy && jest",
+    "test:watch": "jest --watch",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset --force",
+    "db:studio": "prisma studio",
+    "test:coverage": "jest --coverage"
   },
   "author": "Cristian Daniel",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "@types/compression": "^1.8.0",
     "@types/cookie-parser": "^1.4.8",
@@ -31,6 +39,7 @@
     "rimraf": "^6.0.1",
     "supertest": "^7.1.1",
     "ts-jest": "^29.3.4",
+    "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.8.3"
   },
@@ -48,5 +57,9 @@
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^7.0.3",
     "zod": "^3.25.17"
+  },
+  "private": true,
+  "prisma": {
+    "seed": "ts-node --transpile-only src/data/seed/seed.ts"
   }
 }

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchCart } from '../../services/cart/cartFetch.ts';
-import { CustomError } from '../../utils/CustomError.tsx';
+import type { CustomError } from '../../utils/CustomError.tsx';
 
 export const useCart = () => {
   const { data, isPending, isError, error } = useQuery({

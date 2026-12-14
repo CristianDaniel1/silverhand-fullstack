@@ -1,7 +1,7 @@
-import { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import { CartRepository } from '../../../domain/repositories/cart.repository';
-import { UpdateCartItemDto } from '../dtos/update-cart-item.dtos';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { UpdateCartItemDto } from '../dtos/update-cart-item.dtos';
 import { findOwnedCartItem } from './find-owned-cart-item';
 
 export interface UpdateCartItemUseCase {
@@ -11,13 +11,10 @@ export interface UpdateCartItemUseCase {
 export class UpdateCartItem implements UpdateCartItemUseCase {
   constructor(
     private readonly cartItemRepository: CartItemRepository,
-    private readonly cartRepository: CartRepository
+    private readonly cartRepository: CartRepository,
   ) {}
 
-  async execute(
-    dto: UpdateCartItemDto,
-    userId: string
-  ): Promise<CartItemEntity> {
+  async execute(dto: UpdateCartItemDto, userId: string): Promise<CartItemEntity> {
     const existingItem = await findOwnedCartItem({
       itemId: dto.id,
       userId,
@@ -28,9 +25,7 @@ export class UpdateCartItem implements UpdateCartItemUseCase {
     const { quantity: quantityDto } = dto;
 
     if (quantityDto && quantityDto < 0 && existingItem.quantity - 1 < 1) {
-      const deletedItem = await this.cartItemRepository.deleteById(
-        existingItem.id
-      );
+      const deletedItem = await this.cartItemRepository.deleteById(existingItem.id);
 
       const updateDeleted = deletedItem;
       updateDeleted.quantity = updateDeleted.quantity - 1;

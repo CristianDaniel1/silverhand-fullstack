@@ -7,7 +7,7 @@ const AllOrders = () => {
 
   if (isPending) {
     return (
-      <div className="py-8 flex justify-center">
+      <div className="flex justify-center py-8">
         <span className="loader"></span>
       </div>
     );
@@ -15,70 +15,57 @@ const AllOrders = () => {
 
   if (isError) {
     return (
-      <ErrorMessage
-        title="Ops! Ocorreu um erro"
-        message="Ocorreu um erro ao carregar os pedidos"
-      />
+      <ErrorMessage title="Ops! Ocorreu um erro" message="Ocorreu um erro ao carregar os pedidos" />
     );
   }
 
   return (
     <>
-      <h1 className="text-xl w-full py-8 padding-x bg-white font-medium text-secundary/80 text-center">
+      <h1 className="padding-x w-full bg-white py-8 text-center text-xl font-medium text-secundary/80">
         Pedidos em Andamento
       </h1>
-      <ul className="grid grid-cols-2 gap-4 padding-x">
+      <ul className="padding-x grid grid-cols-2 gap-4">
         {data &&
-          data.map(order => (
+          data.map((order) => (
             <li key={order.id} className="custom-shadow rounded-md">
               <div className="grid text-sm text-secundary/80">
                 <div className="grid grid-cols-2 border-b border-b-secundary/10 bg-slate-50 px-5 py-6">
                   <div className="text-base font-medium text-emerald-700">
                     {dateStringComplete(order.orderedAt)}
                   </div>
-                  <div className="font-medium flex flex-col items-end">
-                    <div className="pb-3 text-primary text-sm">
-                      Status Atual
-                    </div>
+                  <div className="flex flex-col items-end font-medium">
+                    <div className="pb-3 text-sm text-primary">Status Atual</div>
                     <div className="text-base">
                       {order.status === 'PENDING' && 'Em andamento'}
                       {order.status === 'COMPLETED' && 'Concluído'}
                     </div>
                   </div>
                 </div>
-                <div className="px-5 py-3  flex justify-between items-center border-b border-b-secundary/10">
-                  <div>
-                    {order.items?.length && (
-                      <div>Itens ({order.items?.length})</div>
-                    )}
-                  </div>
+                <div className="flex items-center justify-between border-b border-b-secundary/10 px-5 py-3">
+                  <div>{order.items?.length && <div>Itens ({order.items?.length})</div>}</div>
                   <div>
                     Valor total:{' '}
-                    <span className="font-medium">
-                      {currencyFormatter(order.totalPrice)}
-                    </span>
+                    <span className="font-medium">{currencyFormatter(order.totalPrice)}</span>
                   </div>
                 </div>
-                <div className="grid gap-3 col-span-full px-5 py-6">
-                  {order.items?.map(item => (
-                    <div className="grid grid-cols-4 border rounded-md py-2 truncate">
-                      <div className="overflow-clip aspect-square h-20 w-full">
+                <div className="col-span-full grid gap-3 px-5 py-6">
+                  {order.items?.map((item) => (
+                    <div className="grid grid-cols-4 truncate rounded-md border py-2">
+                      <div className="aspect-square h-20 w-full overflow-clip">
                         <img
                           src={item.instrumentImage}
                           alt={item.instrumentName}
-                          className="object-contain -translate-y-10 w-full"
+                          className="w-full -translate-y-10 object-contain"
                         />
                       </div>
-                      <div className="text-sm px-3 overflow-hidden  truncate grid grid-cols-6 col-span-3">
-                        <div className="overflow-hidden truncate col-span-5 gap-2 pt-4">
+                      <div className="col-span-3 grid grid-cols-6 overflow-hidden truncate px-3 text-sm">
+                        <div className="col-span-5 gap-2 overflow-hidden truncate pt-4">
                           {item.instrumentName}
                           <div className="pt-2 text-amber-700">
                             {currencyFormatter(item.priceAtOrder)}
                           </div>
                         </div>
-                        <div className="text-end font-medium px-2 py-4">
-                          x {item.quantity}
-                        </div>
+                        <div className="px-2 py-4 text-end font-medium">x {item.quantity}</div>
                       </div>
                     </div>
                   ))}

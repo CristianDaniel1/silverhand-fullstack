@@ -6,7 +6,7 @@ import { updateCartItemInCache } from '../../utils/cache/updateCartCache';
 export const useUpdateCartItem = () => {
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: updateCartItem,
-    onSuccess: updatedItem => {
+    onSuccess: (updatedItem) => {
       updateCartItemInCache(updatedItem!);
     },
     onError: () => {

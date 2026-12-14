@@ -1,4 +1,4 @@
-import { UserRepository } from '../../../domain/repositories/user.repository';
+import type { UserRepository } from '../../../domain/repositories/user.repository';
 import { UserResponseDto } from '../dtos/user-response.dto';
 import { CreateUserDto } from '../dtos/create-user.dto';
 import { BcryptAdapter } from '../../../config/bcrypt.adapter';
@@ -12,9 +12,7 @@ export class CreateUser implements CreateUserUseCase {
 
   async execute(dto: CreateUserDto): Promise<UserResponseDto> {
     const password = await BcryptAdapter.hashAsync(dto.password);
-    const user = await this.repository.create(
-      CreateUserDto.create({ ...dto, password })
-    );
+    const user = await this.repository.create(CreateUserDto.create({ ...dto, password }));
 
     return UserResponseDto.fromEntity(user);
   }

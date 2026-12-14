@@ -1,4 +1,4 @@
-import { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
 import { CustomError } from '../../../shared/errors/custom.error';
 
 export interface DeleteCartUseCase {

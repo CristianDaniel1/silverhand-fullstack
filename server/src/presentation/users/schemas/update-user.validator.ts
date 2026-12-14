@@ -23,10 +23,7 @@ export const UpdateUserSchema = z.object({
     address: z.string().min(1, 'Address is required').max(255).optional(),
     profilePic: z
       .string()
-      .regex(
-        PROFILE_PICTURE_DATA_URI,
-        'Profile picture must be a PNG, JPEG or WEBP image'
-      )
+      .regex(PROFILE_PICTURE_DATA_URI, 'Profile picture must be a PNG, JPEG or WEBP image')
       .optional(),
   }),
   params: z.object({

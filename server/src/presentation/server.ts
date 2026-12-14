@@ -1,13 +1,11 @@
 import type { Server as HttpServer } from 'node:http';
-import express, { Router } from 'express';
+import type { Router } from 'express';
+import express from 'express';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { corsMiddleware } from './middlewares/cors.middleware';
-import {
-  errorHandler,
-  notFoundHandler,
-} from './middlewares/error-handler.middleware';
+import { errorHandler, notFoundHandler } from './middlewares/error-handler.middleware';
 import { API_PREFIX } from './api-prefix';
 
 /** Default JSON body limit for every endpoint. */
@@ -48,10 +46,7 @@ export class Server {
 
     // The first JSON parser that runs marks the body as parsed, so the larger
     // limit must be registered before the default one.
-    this.app.use(
-      `${API_PREFIX}/users`,
-      express.json({ limit: PROFILE_PICTURE_BODY_LIMIT })
-    );
+    this.app.use(`${API_PREFIX}/users`, express.json({ limit: PROFILE_PICTURE_BODY_LIMIT }));
     this.app.use(express.json({ limit: JSON_BODY_LIMIT }));
     this.app.use(express.urlencoded({ extended: true, limit: JSON_BODY_LIMIT }));
 

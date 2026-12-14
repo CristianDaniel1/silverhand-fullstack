@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { InstrumentCategory } from '../types';
+import type { InstrumentCategory } from '../types';
 
 interface Filter {
   category: InstrumentCategory | null;
@@ -10,15 +10,13 @@ interface Filter {
   clearFilters: () => void;
 }
 
-export const useFilterStore = create<Filter>(set => {
-  return {
-    category: null,
-    stringNum: undefined,
+export const useFilterStore = create<Filter>((set) => ({
+  category: null,
+  stringNum: undefined,
 
-    setCategory: categ => set({ category: categ }),
-    setStringNum: stringNum => set({ stringNum }),
-    clearFilters: () => {
-      set({ category: null, stringNum: undefined });
-    },
-  };
-});
+  setCategory: (categ) => set({ category: categ }),
+  setStringNum: (stringNum) => set({ stringNum }),
+  clearFilters: () => {
+    set({ category: null, stringNum: undefined });
+  },
+}));

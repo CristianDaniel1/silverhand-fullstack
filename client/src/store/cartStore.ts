@@ -7,12 +7,10 @@ interface Cart {
   hideCart: () => void;
 }
 
-export const useCartStore = create<Cart>(set => {
-  return {
-    isOpen: false,
-    toggleShowCart: () => {
-      set(state => ({ isOpen: !state.isOpen }));
-    },
-    hideCart: () => set({ isOpen: false }),
-  };
-});
+export const useCartStore = create<Cart>((set) => ({
+  isOpen: false,
+  toggleShowCart: () => {
+    set((state) => ({ isOpen: !state.isOpen }));
+  },
+  hideCart: () => set({ isOpen: false }),
+}));

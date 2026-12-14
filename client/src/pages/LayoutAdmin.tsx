@@ -4,25 +4,23 @@ import { AdminHeader } from '../components/admin/AdminHeader';
 import { Sidebar } from '../components/admin/Sidebar';
 import { ScrollToTop } from '../components/ScrollToTop';
 
-const LayoutAdmin = () => {
-  return (
-    <>
-      <AdminHeader /> <ScrollToTop />
-      <main className="bg-slate-50 py-20">
-        <div className="mt-14 flex justify-center gap-14 min-h-screen bg-white max-container shadow rounded-md">
-          <div className="grid grid-cols-10 w-full pb-14">
-            <div className="col-span-2 relative">
-              <Sidebar />
-            </div>
-            <div className="col-span-8">
-              <Outlet />
-            </div>
+const LayoutAdmin = () => (
+  <>
+    <AdminHeader /> <ScrollToTop />
+    <main className="bg-slate-50 py-20">
+      <div className="max-container mt-14 flex min-h-screen justify-center gap-14 rounded-md bg-white shadow">
+        <div className="grid w-full grid-cols-10 pb-14">
+          <div className="relative col-span-2">
+            <Sidebar />
+          </div>
+          <div className="col-span-8">
+            <Outlet />
           </div>
         </div>
-      </main>
-      <AdminFooter />
-    </>
-  );
-};
+      </div>
+    </main>
+    <AdminFooter />
+  </>
+);
 
 export default LayoutAdmin;

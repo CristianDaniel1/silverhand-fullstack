@@ -22,21 +22,13 @@ export class CartRoutes {
     const controller = new CartController(cartRepository, cartItemRepository);
 
     router.get('/', controller.getCartItems);
-    router.post(
-      '/items',
-      [validateData(CartItemSchema)],
-      controller.createCartItem
-    );
+    router.post('/items', [validateData(CartItemSchema)], controller.createCartItem);
     router.put(
       '/items/:id',
       [validateData(IdSchema), validateData(UpdateItemSchema)],
-      controller.updateCartItem
+      controller.updateCartItem,
     );
-    router.delete(
-      '/items/:id',
-      [validateData(IdSchema)],
-      controller.deleteCartItem
-    );
+    router.delete('/items/:id', [validateData(IdSchema)], controller.deleteCartItem);
     router.delete('/', controller.deleteCart);
 
     return router;

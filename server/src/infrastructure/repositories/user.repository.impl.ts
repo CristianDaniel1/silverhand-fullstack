@@ -1,8 +1,8 @@
-import { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
-import { UserDatasource } from '../../domain/datasources/user.datasource';
-import { UserEntity } from '../../domain/entities/user.entity';
-import { UserRepository } from '../../domain/repositories/user.repository';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
+import type { UserDatasource } from '../../domain/datasources/user.datasource';
+import type { UserEntity } from '../../domain/entities/user.entity';
+import type { UserRepository } from '../../domain/repositories/user.repository';
 
 export class UserRepositoryImpl implements UserRepository {
   constructor(private readonly datasource: UserDatasource) {}
@@ -27,11 +27,7 @@ export class UserRepositoryImpl implements UserRepository {
   deleteById(id: string): Promise<UserEntity> {
     return this.datasource.deleteById(id);
   }
-  updateResetTokenByEmail(
-    email: string,
-    token: string,
-    expiresAt: Date
-  ): Promise<void> {
+  updateResetTokenByEmail(email: string, token: string, expiresAt: Date): Promise<void> {
     return this.datasource.updateResetTokenByEmail(email, token, expiresAt);
   }
   updatePassword(email: string, hashedPassword: string): Promise<void> {

@@ -22,11 +22,7 @@ export class InstrumentRoutes {
 
     router.get('/:id', [validateData(IdSchema)], controller.getInstrumentById);
 
-    router.get(
-      '/',
-      [validateData(PaginationSchema)],
-      controller.getInstruments
-    );
+    router.get('/', [validateData(PaginationSchema)], controller.getInstruments);
 
     router.post(
       '/',
@@ -35,7 +31,7 @@ export class InstrumentRoutes {
         AuthRolesMiddleware.authorizeRoles(Role.ADMIN),
         validateData(InstrumentSchema),
       ],
-      controller.createInstrument
+      controller.createInstrument,
     );
 
     router.put(
@@ -45,7 +41,7 @@ export class InstrumentRoutes {
         AuthRolesMiddleware.authorizeRoles(Role.ADMIN),
         validateData(UpdateInstrumentSchema),
       ],
-      controller.updateInstrument
+      controller.updateInstrument,
     );
 
     router.delete(
@@ -55,7 +51,7 @@ export class InstrumentRoutes {
         AuthRolesMiddleware.authorizeRoles(Role.ADMIN),
         validateData(IdSchema),
       ],
-      controller.deleteInstrument
+      controller.deleteInstrument,
     );
 
     return router;

@@ -10,7 +10,7 @@ interface CartButtonProps {
 
 export const CartButton = ({ isVisible, onCloseBar }: CartButtonProps) => {
   const { data: cartitems } = useCart();
-  const toggleShowCart = useCartStore(state => state.toggleShowCart);
+  const toggleShowCart = useCartStore((state) => state.toggleShowCart);
 
   function handleToggleCart() {
     toggleShowCart();
@@ -20,16 +20,14 @@ export const CartButton = ({ isVisible, onCloseBar }: CartButtonProps) => {
 
   return (
     <button
-      className="flex gap-2 items-center hover:text-primary duration-200 relative"
+      className="relative flex items-center gap-2 duration-200 hover:text-primary"
       aria-label="abrir carrinho de compras"
       onClick={handleToggleCart}
     >
       <CartIcon />
-      <span className="hidden lg:block tracking-wider font-semibold">
-        Carrinho
-      </span>
+      <span className="hidden font-semibold tracking-wider lg:block">Carrinho</span>
       {cartitems?.items?.length ? (
-        <span className="border-2 bg-primary size-6 border-neutral-900 text-neutral-900 rounded-full absolute -bottom-1/2 -left-2 text-sm flex justify-center font-bold items-center">
+        <span className="absolute -bottom-1/2 -left-2 flex size-6 items-center justify-center rounded-full border-2 border-neutral-900 bg-primary text-sm font-bold text-neutral-900">
           {enhanceCart(cartitems).totalItems}
         </span>
       ) : (

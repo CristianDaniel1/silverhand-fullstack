@@ -24,7 +24,7 @@ export const LoggedMenu = () => {
       <Link
         to="/login"
         aria-label="ir para o login"
-        className="flex sm:gap-2 sm:items-center hover:text-primary duration-200 px-3 py-3"
+        className="flex px-3 py-3 duration-200 hover:text-primary sm:items-center sm:gap-2"
       >
         <UserIcon />
         <span className="hidden lg:inline-block">Entrar</span>
@@ -33,28 +33,26 @@ export const LoggedMenu = () => {
   else
     return (
       <div className="menu relative z-40 lg:z-50">
-        <button className="flex items-center justify-center hover:text-primary duration-200 rounded-full gap-2">
+        <button className="flex items-center justify-center gap-2 rounded-full duration-200 hover:text-primary">
           {userAuth?.profilePic ? (
             <div className="size-8 rounded-full">
               <img
                 src={userAuth.profilePic}
                 alt="Foto de perfil"
-                className="object-cover rounded-full w-full h-full"
+                className="h-full w-full rounded-full object-cover"
               />
             </div>
           ) : (
-            <UserCircleIcon className="object-cover size-8" />
+            <UserCircleIcon className="size-8 object-cover" />
           )}
-          <span className="hidden sm:inline-block">
-            {name && name.length > 15 ? '' : name}
-          </span>
+          <span className="hidden sm:inline-block">{name && name.length > 15 ? '' : name}</span>
         </button>
-        <ul className="menu-list text-secundary/90 w-[12rem] duration-300 pt-4 bg-inherit absolute bottom-0 translate-y-full right-0 sm:right-0 z-10 shadow-lg font-normal grid grid-cols-1 text-left">
+        <ul className="menu-list absolute bottom-0 right-0 z-10 grid w-[12rem] translate-y-full grid-cols-1 bg-inherit pt-4 text-left font-normal text-secundary/90 shadow-lg duration-300 sm:right-0">
           {!isPending && userAuth && userAuth.role === 'ADMIN_ROLE' && (
             <li>
               <Link
                 to="/admin"
-                className="duration-200 bg-white hover:bg-neutral-200 h-full w-full py-3 px-4 border-b border-b-secundary/10 active:text-primary active:bg-white flex items-center gap-2"
+                className="flex h-full w-full items-center gap-2 border-b border-b-secundary/10 bg-white px-4 py-3 duration-200 hover:bg-neutral-200 active:bg-white active:text-primary"
               >
                 <LockOpenIcon /> Admin
               </Link>
@@ -63,7 +61,7 @@ export const LoggedMenu = () => {
           <li>
             <Link
               to="/perfil"
-              className="duration-200 bg-white hover:bg-neutral-200 h-full w-full py-3 px-4 border-b border-b-secundary/10 active:text-primary active:bg-white flex items-center gap-2"
+              className="flex h-full w-full items-center gap-2 border-b border-b-secundary/10 bg-white px-4 py-3 duration-200 hover:bg-neutral-200 active:bg-white active:text-primary"
             >
               <UserIcon /> Meu perfil
             </Link>
@@ -71,7 +69,7 @@ export const LoggedMenu = () => {
           <li>
             <Link
               to="/"
-              className="duration-200 bg-white hover:bg-neutral-200 h-full w-full py-3 px-4 border-b border-b-secundary/10 active:text-primary active:bg-white flex items-center gap-2"
+              className="flex h-full w-full items-center gap-2 border-b border-b-secundary/10 bg-white px-4 py-3 duration-200 hover:bg-neutral-200 active:bg-white active:text-primary"
             >
               <HomeIcon /> Página inicial
             </Link>
@@ -79,10 +77,9 @@ export const LoggedMenu = () => {
           <li>
             <button
               onClick={handleLogout}
-              className="duration-200 bg-white hover:bg-neutral-200 h-full w-full py-3 px-4 border-b border-b-secundary/10 active:text-primary active:bg-white text-left flex items-center gap-2"
+              className="flex h-full w-full items-center gap-2 border-b border-b-secundary/10 bg-white px-4 py-3 text-left duration-200 hover:bg-neutral-200 active:bg-white active:text-primary"
             >
-              {IsLogginOut ? <Spinner className="size-6" /> : <SignOutIcon />}{' '}
-              Sair
+              {IsLogginOut ? <Spinner className="size-6" /> : <SignOutIcon />} Sair
             </button>
           </li>
         </ul>

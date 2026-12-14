@@ -6,7 +6,7 @@ export class CreateCartDto {
     public readonly items: {
       instrumentId: number;
       quantity: number;
-    }[]
+    }[],
   ) {}
 
   static create(props: { [key: string]: any }): CreateCartDto {

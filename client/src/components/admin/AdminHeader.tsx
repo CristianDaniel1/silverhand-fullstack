@@ -13,38 +13,38 @@ export const AdminHeader = () => {
   }
 
   return (
-    <header className="overflow-x-clip fixed w-full z-50 bg-white text-secundary/80 shadow-md">
-      <div className="flex justify-between gap-4 relative tracking-wide items-center h-[65px] lg:h-24 mx-auto my-0 padding-x max-container font-medium">
-        <Link to="/" className="flex items-center gap-2 h-full pt-[4px]">
-          <div className="h-full aspect-video">
+    <header className="fixed z-50 w-full overflow-x-clip bg-white text-secundary/80 shadow-md">
+      <div className="padding-x max-container relative mx-auto my-0 flex h-[65px] items-center justify-between gap-4 font-medium tracking-wide lg:h-24">
+        <Link to="/" className="flex h-full items-center gap-2 pt-[4px]">
+          <div className="aspect-video h-full">
             <img
               src={logoWhite}
               height={120}
               width={180}
               alt="Logo Silverhand Store"
-              className="object-contain h-full"
+              className="h-full object-contain"
             />
           </div>
         </Link>
 
-        <div className="text-2xl font-merry">
+        <div className="font-merry text-2xl">
           Painel de <span className="text-primary">Administrador</span>
         </div>
-        <ul className="flex justify-center gap-4 items-center">
+        <ul className="flex items-center justify-center gap-4">
           <li>
             <Link to="/">
-              <HomeIcon className="size-8 hover:text-primary duration-200" />
+              <HomeIcon className="size-8 duration-200 hover:text-primary" />
             </Link>
           </li>
           <li>
             <Link to="/perfil">
-              <UserCircleIcon className="size-8 hover:text-primary duration-200" />
+              <UserCircleIcon className="size-8 duration-200 hover:text-primary" />
             </Link>
           </li>
           <li>
             <button
               onClick={handleLogout}
-              className="px-8 border-2 py-2 rounded bg-primary border-transparent text-secundary sm:hover:bg-white sm:hover:text-primary sm:hover:border-primary sm:active:text-secundary sm:active:bg-primary active:text-primary active:bg-white active:border-primary font-bold tracking-wider duration-200 z-[1] flex justify-center items-center gap-2"
+              className="z-[1] flex items-center justify-center gap-2 rounded border-2 border-transparent bg-primary px-8 py-2 font-bold tracking-wider text-secundary duration-200 active:border-primary active:bg-white active:text-primary sm:hover:border-primary sm:hover:bg-white sm:hover:text-primary sm:active:bg-primary sm:active:text-secundary"
             >
               <SignOutIcon />
               Sair

@@ -7,31 +7,24 @@ interface MyOrdersProps {
 }
 
 export const MyOrders = ({ userId }: MyOrdersProps) => {
-  const {
-    data: orders,
-    isPending,
-    isError,
-    error,
-  } = useMyOrders({ id: userId });
+  const { data: orders, isPending, isError, error } = useMyOrders({ id: userId });
 
   return (
     <div>
-      <h3 className="font-merry text-xl pb-6">Histórico de Pedidos</h3>
+      <h3 className="pb-6 font-merry text-xl">Histórico de Pedidos</h3>
       {isPending && (
-        <div className="py-8 flex justify-center">
+        <div className="flex justify-center py-8">
           <span className="loader"></span>
         </div>
       )}
       {orders && orders.length > 0 && (
         <ul className="grid grid-cols-1 gap-5">
-          {orders.map(order => (
+          {orders.map((order) => (
             <Order key={order.id} {...order} />
           ))}
         </ul>
       )}
-      {orders && !orders.length && (
-        <p className="pt-2">Sem pedidos até o momento.</p>
-      )}
+      {orders && !orders.length && <p className="pt-2">Sem pedidos até o momento.</p>}
       {isError && (
         <ErrorMessage
           title="Erro ao carregar pedidos"

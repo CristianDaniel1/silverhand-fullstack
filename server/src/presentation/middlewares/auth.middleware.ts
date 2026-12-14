@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { JwtAdapter } from '../../config/jwt.adapter';
 import { prisma } from '../../data/postgres';
 import { UserEntity } from '../../domain/entities/user.entity';
@@ -10,9 +10,7 @@ export class AuthMiddleWare {
     if (!token) {
       const authorization = req.header('Authorization');
       if (!authorization || !authorization.startsWith('Bearer ')) {
-        return res
-          .status(401)
-          .json({ error: 'Unauthorized - No token provided' });
+        return res.status(401).json({ error: 'Unauthorized - No token provided' });
       }
       token = authorization.split(' ').at(1) || '';
     }
@@ -39,11 +37,7 @@ export class AuthMiddleWare {
     }
   }
 
-  static async validateResetToken(
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ) {
+  static async validateResetToken(req: Request, res: Response, next: NextFunction) {
     const resetToken = req.cookies['reset_token'];
 
     if (!resetToken) {

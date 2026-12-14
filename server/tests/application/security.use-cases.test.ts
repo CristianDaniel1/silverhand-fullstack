@@ -10,15 +10,9 @@ import { GetUser } from '../../src/application/users/use-cases/get-user';
 import { UpdateUser } from '../../src/application/users/use-cases/update-user';
 import { BcryptAdapter } from '../../src/config/bcrypt.adapter';
 import { Role } from '../../src/domain/entities/user.entity';
-import { EmailService } from '../../src/presentation/emails/email.service';
+import type { EmailService } from '../../src/presentation/emails/email.service';
 import { CustomError } from '../../src/shared/errors/custom.error';
-import {
-  ADMIN_ID,
-  ALICE_ID,
-  BOB_ID,
-  createCartFakes,
-  createUserFakes,
-} from '../helpers/fakes';
+import { ADMIN_ID, ALICE_ID, BOB_ID, createCartFakes, createUserFakes } from '../helpers/fakes';
 
 jest.mock('../../src/config/cloudinary', () => ({
   __esModule: true,
@@ -37,7 +31,7 @@ describe('Cart item ownership', () => {
 
     await expectStatus(
       useCase.execute(UpdateCartItemDto.create({ id: 20, quantity: 1 }), ALICE_ID),
-      404
+      404,
     );
     expect(cartItemRepository.updateById).not.toHaveBeenCalled();
   });
@@ -46,10 +40,7 @@ describe('Cart item ownership', () => {
     const { cartRepository, cartItemRepository } = createCartFakes();
     const useCase = new UpdateCartItem(cartItemRepository, cartRepository);
 
-    const item = await useCase.execute(
-      UpdateCartItemDto.create({ id: 10, quantity: 1 }),
-      ALICE_ID
-    );
+    const item = await useCase.execute(UpdateCartItemDto.create({ id: 10, quantity: 1 }), ALICE_ID);
 
     expect(item.quantity).toBe(3);
   });
@@ -96,7 +87,7 @@ describe('User access rules', () => {
 
     await expectStatus(
       useCase.execute(UpdateUserDto.create({ id: BOB_ID, name: 'Hacker' }), users.get(ALICE_ID)),
-      403
+      403,
     );
   });
 
@@ -106,7 +97,7 @@ describe('User access rules', () => {
 
     const updated = await useCase.execute(
       UpdateUserDto.create({ id: ALICE_ID, role: Role.ADMIN }),
-      users.get(ALICE_ID)
+      users.get(ALICE_ID),
     );
 
     expect(updated.role).toBe(Role.USER);
@@ -119,7 +110,7 @@ describe('User access rules', () => {
 
     await useCase.execute(
       UpdateUserDto.create({ id: ALICE_ID, password: 'nova-senha' }),
-      users.get(ALICE_ID)
+      users.get(ALICE_ID),
     );
 
     const storedPassword = users.get(ALICE_ID)?.password ?? '';
@@ -139,7 +130,7 @@ describe('User access rules', () => {
         password: 'samurai77',
         zipCode: '01001000',
         address: 'Rua Night City, 2077',
-      })
+      }),
     );
 
     const [[storedDto]] = (userRepository.create as jest.Mock).mock.calls;
@@ -158,7 +149,9 @@ describe('Password reset request', () => {
     const emailService = createEmailService();
     const useCase = new RequestPasswordReset(userRepository, emailService);
 
-    await expect(useCase.execute('ninguem@silverhand.test', createResponse())).resolves.toBeUndefined();
+    await expect(
+      useCase.execute('ninguem@silverhand.test', createResponse()),
+    ).resolves.toBeUndefined();
     expect(emailService.sendEmail).not.toHaveBeenCalled();
   });
 

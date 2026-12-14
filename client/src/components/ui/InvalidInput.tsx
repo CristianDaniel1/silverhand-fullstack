@@ -1,3 +1,3 @@
-export const InvalidInput = ({ text }: { text: string }) => {
-  return <p className="text-sm text-primary font-medium">{text}</p>;
-};
+export const InvalidInput = ({ text }: { text: string }) => (
+  <p className="text-sm font-medium text-primary">{text}</p>
+);

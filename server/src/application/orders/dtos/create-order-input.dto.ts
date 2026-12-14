@@ -1,4 +1,4 @@
-import { Decimal } from '../../../../generated/prisma/runtime/library';
+import type { Decimal } from '../../../../generated/prisma/runtime/library';
 
 export class CreateOrderInputDto {
   constructor(
@@ -9,7 +9,7 @@ export class CreateOrderInputDto {
       instrumentId: number;
       quantity: number;
       priceAtOrder: Decimal;
-    }[]
+    }[],
   ) {}
 
   static create(props: {
@@ -22,11 +22,6 @@ export class CreateOrderInputDto {
       priceAtOrder: Decimal;
     }[];
   }): CreateOrderInputDto {
-    return new CreateOrderInputDto(
-      props.userId,
-      props.cartId,
-      props.totalPrice,
-      props.items
-    );
+    return new CreateOrderInputDto(props.userId, props.cartId, props.totalPrice, props.items);
   }
 }

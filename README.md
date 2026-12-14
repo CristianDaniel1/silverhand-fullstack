@@ -29,85 +29,58 @@
 
 ---
 
-## 🛠️ Instalação do Servidor (Back-End)
+## 🛠️ Como rodar localmente
 
-1. Clone o repositório:
+**Pré-requisitos:** [Node.js](https://nodejs.org) 24 ou superior (o projeto usa a versão do `.nvmrc`), [pnpm](https://pnpm.io) 12 e [Docker](https://www.docker.com) em execução.
 
-   ```bash
-   git clone https://github.com/CristianDaniel1/silverhand-fullstack.git
-   ```
-
-2. Acesse a pasta do servidor:
-
-   ```bash
-   cd silverhand-fullstack
-   cd server
-   ```
-
-3. Instale as dependências:
-
-   ```bash
-   npm install
-   ```
-
-4. Configure as variáveis de ambiente baseando-se no `.env.template`:
-
-   ```env
-   POSTGRES_URL=postgresql://...
-   POSTGRES_USER=seu-usuario
-   POSTGRES_DB=
-   POSTGRES_PORT=
-   POSTGRES_PASSWORD=
-
-   MAILER_SERVICE=
-   MAILER_EMAIL=
-   MAILER_SECRET_KEY=
-
-   CLOUDINARY_CLOUD_NAME=
-   CLOUDINARY_API_KEY=
-   CLOUDINARY_API_SECRET=
-
-   JWT_SEED=
-   ```
-
-5. Rode o servidor em modo de desenvolvimento:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Acesse a API via: [http://localhost:3000](http://localhost:3000)
-
----
-
-## 💻 Instalação do Cliente (Front-End)
-
-1. Clone o repositório:
+1. Clone o repositório e instale as dependências:
 
    ```bash
    git clone https://github.com/CristianDaniel1/silverhand-fullstack.git
-   ```
-
-2. Acesse a pasta `client`:
-
-   ```bash
    cd silverhand-fullstack
-   cd client
+   pnpm install
    ```
 
-3. Instale as dependências:
+2. Prepare o ambiente (cria os arquivos `.env`, sobe o Postgres e o Mailpit no Docker, aplica as migrations, cria o banco de testes e popula o banco):
 
    ```bash
-   npm install
+   pnpm setup
    ```
 
-4. Rode o projeto:
+   O comando é idempotente: pode ser executado novamente sem apagar dados.
+
+3. Rode o front-end e a API juntos:
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
-5. Acesse via navegador em: [http://localhost:5173](http://localhost:5173)
+| Serviço                                   | Endereço                                                      |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| Loja (front-end)                          | [http://localhost:5173](http://localhost:5173)                |
+| API                                       | [http://localhost:3000/silverhand/api](http://localhost:3000) |
+| Mailpit (e-mails de recuperação de senha) | [http://localhost:8025](http://localhost:8025)                |
+| Adminer (banco de dados, opcional)        | `pnpm db:up` e [http://localhost:8080](http://localhost:8080) |
+
+### Variáveis de ambiente
+
+- `.env` (raiz): credenciais e portas dos containers. Modelo em `.env.example`.
+- `server/.env`: configuração da API. Modelo em `server/.env.example`. Por padrão, os e-mails vão para o Mailpit; o Cloudinary só é necessário para enviar foto de perfil.
+- `server/.env.test`: banco usado pelos testes. Modelo em `server/.env.test.example`.
+
+### Scripts principais
+
+| Comando                          | O que faz                                                            |
+| -------------------------------- | -------------------------------------------------------------------- |
+| `pnpm dev`                       | Front-end e API em modo de desenvolvimento                           |
+| `pnpm dev:web` / `pnpm dev:api`  | Apenas um dos lados                                                  |
+| `pnpm verify`                    | Formatação, lint, tipos, testes e build (o mesmo que roda no CI)     |
+| `pnpm test`                      | Testes da API (precisa do Docker em execução)                        |
+| `pnpm lint` / `pnpm format`      | ESLint / Prettier                                                    |
+| `pnpm db:up` / `pnpm db:down`    | Sobe / para os containers (os dados ficam no volume `silverhand-pg`) |
+| `pnpm db:migrate`                | Cria e aplica uma nova migration                                     |
+| `pnpm db:seed` / `pnpm db:reset` | Popula o banco / recria o banco do zero com o seed                   |
+| `pnpm db:studio`                 | Abre o Prisma Studio                                                 |
 
 ---
 

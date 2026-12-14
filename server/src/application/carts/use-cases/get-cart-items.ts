@@ -1,5 +1,5 @@
-import { CartEntity } from '../../../domain/entities/cart.entity';
-import { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { CartEntity } from '../../../domain/entities/cart.entity';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
 
 export interface GetCartitemsUseCase {
   execute(userId: string): Promise<CartEntity>;

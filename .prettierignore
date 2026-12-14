@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist/
+coverage/
+server/generated/
+server/prisma/migrations/
+.claude/

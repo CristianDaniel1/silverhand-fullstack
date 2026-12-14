@@ -1,6 +1,6 @@
-import { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
-import { UserEntity } from '../entities/user.entity';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
+import type { UserEntity } from '../entities/user.entity';
 
 export abstract class UserRepository {
   abstract create(registerUserDto: RegisterUserDto): Promise<UserEntity>;
@@ -10,11 +10,7 @@ export abstract class UserRepository {
   abstract findByCpf(cpf: string): Promise<UserEntity>;
   abstract updateById(updateUserDto: UpdateUserDto): Promise<UserEntity>;
   abstract deleteById(id: string): Promise<UserEntity>;
-  abstract updateResetTokenByEmail(
-    email: string,
-    token: string,
-    expiresAt: Date
-  ): Promise<void>;
+  abstract updateResetTokenByEmail(email: string, token: string, expiresAt: Date): Promise<void>;
   abstract updatePassword(email: string, hashedPassword: string): Promise<void>;
   abstract clearResetToken(email: string): Promise<void>;
 }

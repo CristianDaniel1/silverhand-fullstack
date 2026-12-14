@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoginSchema, LoginType } from '../../schemas/login.ts';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import type { LoginType } from '../../schemas/login.ts';
+import { LoginSchema } from '../../schemas/login.ts';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useLogin } from '../../hooks/mutations/useLogin.ts';
 import { InvalidInput } from '../ui/InvalidInput.tsx';
 import { Spinner } from '../ui/Spinner.tsx';
@@ -23,21 +25,18 @@ export const LoginForm = () => {
     },
   });
 
-  const onSubmit: SubmitHandler<LoginType> = data => {
+  const onSubmit: SubmitHandler<LoginType> = (data) => {
     mutate(data);
   };
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className=" px-8 md:px-14 py-8 lg:py-16 xl:w-[40rem] mx-auto rounded-md animate-[slide-up_0.5s_ease-in-out_backwards] h-full"
+      className="mx-auto h-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md px-8 py-8 md:px-14 lg:py-16 xl:w-[40rem]"
     >
-      <h2 className="text-4xl pb-6 font-merry text-center">
-        Bem-vindo(a) de volta!
-      </h2>
+      <h2 className="pb-6 text-center font-merry text-4xl">Bem-vindo(a) de volta!</h2>
       <p className="pb-10 text-center">
-        Entre na sua conta e aproveite todos os instrumentos no puro estilo
-        rock!
+        Entre na sua conta e aproveite todos os instrumentos no puro estilo rock!
       </p>
       <div>
         <Input
@@ -62,10 +61,7 @@ export const LoginForm = () => {
         />
         {errors.password && <InvalidInput text={errors.password.message!} />}
       </div>
-      <Button
-        className="text-lg my-6 w-full flex justify-center items-center gap-3"
-        bgColor
-      >
+      <Button className="my-6 flex w-full items-center justify-center gap-3 text-lg" bgColor>
         {isPending && <Spinner className="size-6" />}
         {isPending ? 'Carregando...' : 'Entrar'}
       </Button>
@@ -74,19 +70,19 @@ export const LoginForm = () => {
           <InvalidInput text={error?.message || 'Dados incorretos'} />
         </div>
       )}
-      <p className="text-center mt-6">
+      <p className="mt-6 text-center">
         Ainda não tem uma conta?{' '}
         <Link
           to="/cadastro"
-          className="text-primary font-semibold sm:hover:text-secundary duration-200 active:text-secundary"
+          className="font-semibold text-primary duration-200 active:text-secundary sm:hover:text-secundary"
         >
           Cadastre-se
         </Link>
       </p>
-      <p className="text-center mt-6">
+      <p className="mt-6 text-center">
         <Link
           to="/esqueci-minha-senha"
-          className="text-primary font-semibold sm:hover:text-secundary duration-200 active:text-secundary"
+          className="font-semibold text-primary duration-200 active:text-secundary sm:hover:text-secundary"
         >
           Esqueci minha senha
         </Link>

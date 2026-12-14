@@ -1,20 +1,14 @@
-import axios, { AxiosResponse } from 'axios';
+import type { AxiosResponse } from 'axios';
+import axios from 'axios';
 import { CustomError } from '../../utils/CustomError';
 import { axiosInstance } from '../../libs/axios';
-import { CartItem } from '../../types';
+import type { CartItem } from '../../types';
 
-export const updateCartItem = async ({
-  id,
-  quantity,
-}: {
-  id: number;
-  quantity: number;
-}) => {
+export const updateCartItem = async ({ id, quantity }: { id: number; quantity: number }) => {
   try {
-    const response: AxiosResponse<CartItem> = await axiosInstance.put(
-      `cart/items/${id}`,
-      { quantity }
-    );
+    const response: AxiosResponse<CartItem> = await axiosInstance.put(`cart/items/${id}`, {
+      quantity,
+    });
 
     return response.data;
   } catch (error) {

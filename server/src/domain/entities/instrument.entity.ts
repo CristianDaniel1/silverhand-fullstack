@@ -15,26 +15,16 @@ export class InstrumentEntity {
     public stringNum: number,
     public quant: number,
     public category: Category,
-    public image?: string
+    public image?: string,
   ) {}
 
   public static fromObject(object: { [key: string]: any }): InstrumentEntity {
     const { id, name, price, stringNum, quant, category, image } = object;
 
-    if (price < 0)
-      CustomError.unprocessableEntity('Preço não pode ser negativo');
-    if (stringNum <= 0)
-      CustomError.unprocessableEntity('Número de cordas inválido');
+    if (price < 0) CustomError.unprocessableEntity('Preço não pode ser negativo');
+    if (stringNum <= 0) CustomError.unprocessableEntity('Número de cordas inválido');
 
-    return new InstrumentEntity(
-      id,
-      name,
-      new Decimal(price),
-      stringNum,
-      quant,
-      category,
-      image
-    );
+    return new InstrumentEntity(id, name, new Decimal(price), stringNum, quant, category, image);
   }
 
   public toJSON() {

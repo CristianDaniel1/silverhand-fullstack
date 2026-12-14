@@ -1,8 +1,8 @@
-import { Response } from 'express';
+import type { Response } from 'express';
 import { CookieParserAdapter } from '../../../config/cookie-parser.adapter';
-import { UserEntity } from '../../../domain/entities/user.entity';
-import { UserRepository } from '../../../domain/repositories/user.repository';
-import { EmailService } from '../../../presentation/emails/email.service';
+import type { UserEntity } from '../../../domain/entities/user.entity';
+import type { UserRepository } from '../../../domain/repositories/user.repository';
+import type { EmailService } from '../../../presentation/emails/email.service';
 import { CustomError } from '../../../shared/errors/custom.error';
 import { resetPasswordEmail } from '../../../shared/templates/request-password';
 
@@ -13,7 +13,7 @@ export interface RequestPasswordResetUseCase {
 export class RequestPasswordReset implements RequestPasswordResetUseCase {
   constructor(
     private readonly userRepository: UserRepository,
-    private readonly emailService: EmailService
+    private readonly emailService: EmailService,
   ) {}
 
   private async findUserByEmail(email: string): Promise<UserEntity | null> {
@@ -34,18 +34,11 @@ export class RequestPasswordReset implements RequestPasswordResetUseCase {
     const resetToken = crypto.randomUUID();
     const expiresAt = new Date(Date.now() + 1000 * 60 * 30);
 
-    await this.userRepository.updateResetTokenByEmail(
-      email,
-      resetToken,
-      expiresAt
-    );
+    await this.userRepository.updateResetTokenByEmail(email, resetToken, expiresAt);
 
-    CookieParserAdapter.generateCookieWithOptions(
-      'reset_token',
-      resetToken,
-      res,
-      { maxAge: 1000 * 60 * 30 }
-    );
+    CookieParserAdapter.generateCookieWithOptions('reset_token', resetToken, res, {
+      maxAge: 1000 * 60 * 30,
+    });
 
     const resetLink = `http://localhost:5173/reset-senha`;
 
@@ -55,7 +48,6 @@ export class RequestPasswordReset implements RequestPasswordResetUseCase {
       htmlBody: resetPasswordEmail(user.name, resetLink),
     });
 
-    if (!emailSended)
-      throw CustomError.internalServer('Erro ao enviar o e-mail');
+    if (!emailSended) throw CustomError.internalServer('Erro ao enviar o e-mail');
   }
 }

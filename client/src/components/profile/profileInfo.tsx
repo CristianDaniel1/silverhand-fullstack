@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { UserAuth } from '../../types';
+import type { UserAuth } from '../../types';
 import { Input } from '../ui/Input.tsx';
 import { PencilIcon } from '../icons/PencilIcon.tsx';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { UpdateUserSchema, UpdateUserType } from '../../schemas/updateUser.ts';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
+import type { UpdateUserType } from '../../schemas/updateUser.ts';
+import { UpdateUserSchema } from '../../schemas/updateUser.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '../ui/Button.tsx';
 import { useUpdateUser } from '../../hooks/mutations/useUpdateUser.ts';
@@ -21,7 +23,7 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
 
   function handleClickEdit() {
     if (isEditing) reset();
-    setIsEditing(prevState => !prevState);
+    setIsEditing((prevState) => !prevState);
   }
 
   const {
@@ -41,7 +43,7 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
     },
   });
 
-  const onSubmit: SubmitHandler<UpdateUserType> = data => {
+  const onSubmit: SubmitHandler<UpdateUserType> = (data) => {
     mutate({ user: data, id: userInfo.id });
 
     setIsEditing(false);
@@ -50,11 +52,11 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
   return (
     <>
       <div className="flex justify-between">
-        <h2 className="text-xl font-merry pb-6">Seus dados</h2>
+        <h2 className="pb-6 font-merry text-xl">Seus dados</h2>
         <button
           onClick={handleClickEdit}
-          className={`flex items-center justify-center gap-2 px-5 py-2 border border-secundary/60 font-medium text-secundary/60 hover:border-black hover:text-black ${
-            isEditing ? 'text-black border-black border' : ''
+          className={`flex items-center justify-center gap-2 border border-secundary/60 px-5 py-2 font-medium text-secundary/60 hover:border-black hover:text-black ${
+            isEditing ? 'border border-black text-black' : ''
           }`}
         >
           <PencilIcon /> {isEditing ? 'Editando...' : 'Editar'}
@@ -111,9 +113,7 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
               {...register('phoneNumber')}
               placeholder="Digite o seu Telefone ou celular"
             />
-            {errors.phoneNumber && (
-              <InvalidInput text={errors.phoneNumber.message!} />
-            )}
+            {errors.phoneNumber && <InvalidInput text={errors.phoneNumber.message!} />}
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6">
@@ -143,20 +143,16 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
           </div>
         </div>
         {isEditing && (
-          <div className="flex gap-4 md:justify-end pt-10">
+          <div className="flex gap-4 pt-10 md:justify-end">
             <button
               type="button"
               disabled={isPending}
               onClick={handleClickEdit}
-              className="px-6 py-3 border duration-200 border-secundary/40 font-medium tracking-wide text-secundary/70 hover:border-secundary hover:text-secundary active:border-secundary"
+              className="border border-secundary/40 px-6 py-3 font-medium tracking-wide text-secundary/70 duration-200 hover:border-secundary hover:text-secundary active:border-secundary"
             >
               Cancelar
             </button>
-            <Button
-              disabled={isPending}
-              className="flex items-center gap-2"
-              bgColor
-            >
+            <Button disabled={isPending} className="flex items-center gap-2" bgColor>
               {isPending ? (
                 <>
                   <Spinner className="size-6" /> 'Salvando...'
@@ -168,7 +164,7 @@ export const ProfileInfo = ({ userInfo }: ProfileInfoProps) => {
           </div>
         )}
       </form>
-      <p className="text-sm pt-4 font-medium text-secundary/80">
+      <p className="pt-4 text-sm font-medium text-secundary/80">
         Última atualização: {dateStringFormatter(userInfo.updatedAt)}
       </p>
     </>

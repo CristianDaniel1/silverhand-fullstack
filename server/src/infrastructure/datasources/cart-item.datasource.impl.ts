@@ -1,7 +1,7 @@
-import { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto';
-import { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos';
+import type { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto';
+import type { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos';
 import { prisma } from '../../data/postgres';
-import { CartItemDatasource } from '../../domain/datasources/cart-item.datasource';
+import type { CartItemDatasource } from '../../domain/datasources/cart-item.datasource';
 import { CartItemEntity } from '../../domain/entities/cart-item.entity';
 import { CustomError } from '../../shared/errors/custom.error';
 
@@ -18,7 +18,7 @@ export class CartItemDatasourceImpl implements CartItemDatasource {
 
   async findByCartIdAndInstrumentId(
     cartId: number,
-    instrumentId: number
+    instrumentId: number,
   ): Promise<CartItemEntity | null> {
     const cartItem = await prisma.cartItem.findFirst({
       where: { cartId, instrumentId },
@@ -29,10 +29,7 @@ export class CartItemDatasourceImpl implements CartItemDatasource {
     return CartItemEntity.fromObject(cartItem);
   }
 
-  async create(
-    createCartItemDto: CreateCartItemDto,
-    cartId: number
-  ): Promise<CartItemEntity> {
+  async create(createCartItemDto: CreateCartItemDto, cartId: number): Promise<CartItemEntity> {
     const item = await prisma.cartItem.create({
       data: { cartId, ...createCartItemDto },
       include: {
@@ -43,9 +40,7 @@ export class CartItemDatasourceImpl implements CartItemDatasource {
     return CartItemEntity.fromObject(item);
   }
 
-  async updateById(
-    updateCartItemDto: UpdateCartItemDto
-  ): Promise<CartItemEntity> {
+  async updateById(updateCartItemDto: UpdateCartItemDto): Promise<CartItemEntity> {
     const updatedItem = await prisma.cartItem.update({
       where: { id: updateCartItemDto.id },
       data: { quantity: updateCartItemDto.quantity },

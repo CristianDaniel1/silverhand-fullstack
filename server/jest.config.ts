@@ -1,7 +1,8 @@
 import type { Config } from 'jest';
 
 const config: Config = {
-  collectCoverage: true,
+  collectCoverage: false,
+  collectCoverageFrom: ['src/**/*.ts'],
   coverageDirectory: 'coverage',
   coverageProvider: 'v8',
   moduleNameMapper: {

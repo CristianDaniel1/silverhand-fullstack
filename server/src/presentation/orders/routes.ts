@@ -20,11 +20,7 @@ export class OrderRoutes {
 
     router.post('/user', controller.createOrder);
     router.get('/user', controller.getOrdersByUserId);
-    router.get(
-      '/',
-      AuthRolesMiddleware.authorizeRoles(Role.ADMIN),
-      controller.getAllOrders
-    );
+    router.get('/', AuthRolesMiddleware.authorizeRoles(Role.ADMIN), controller.getAllOrders);
 
     return router;
   }

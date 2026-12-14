@@ -1,4 +1,4 @@
-import { CookieOptions, Response } from 'express';
+import type { CookieOptions, Response } from 'express';
 import { NODE_ENV } from './envs';
 import { ACCESS_TOKEN_COOKIE, ACCESS_TOKEN_MAX_AGE_MS } from './auth.constants';
 
@@ -22,7 +22,7 @@ export class CookieParserAdapter {
     res: Response,
     options: {
       maxAge?: number;
-    }
+    },
   ) {
     res.cookie(name, token, {
       ...baseCookieOptions(),

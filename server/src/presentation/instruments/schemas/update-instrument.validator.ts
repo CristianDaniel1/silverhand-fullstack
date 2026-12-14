@@ -3,10 +3,7 @@ import { z } from 'zod';
 export const UpdateInstrumentSchema = z.object({
   body: z.object({
     name: z.string({ invalid_type_error: 'Name must be a string' }).optional(),
-    price: z
-      .number({ invalid_type_error: 'Price must be a number' })
-      .positive()
-      .optional(),
+    price: z.number({ invalid_type_error: 'Price must be a number' }).positive().optional(),
     stringNum: z
       .number({ invalid_type_error: 'stringNum must be a number' })
       .int()

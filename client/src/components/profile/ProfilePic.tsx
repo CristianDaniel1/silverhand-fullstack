@@ -1,7 +1,8 @@
-import { ChangeEvent, useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { useState } from 'react';
 import profileIcon from '../../assets/profile.jpg';
 import { useUpdateUser } from '../../hooks/mutations/useUpdateUser.ts';
-import { UserAuth } from '../../types';
+import type { UserAuth } from '../../types';
 import { CameraIcon } from '../icons/CameraIcon.tsx';
 
 interface ProfilePicProps {
@@ -31,15 +32,15 @@ export const ProfilePic = ({ user }: ProfilePicProps) => {
   }
 
   return (
-    <div className="relative size-[6.25rem] mx-auto sm:mx-0 mb-8 sm:mb-0">
+    <div className="relative mx-auto mb-8 size-[6.25rem] sm:mx-0 sm:mb-0">
       <img
         src={user.profilePic || selectedImg || profileIcon}
         alt="Foto de perfil"
-        className="object-cover w-full h-full rounded-full"
+        className="h-full w-full rounded-full object-cover"
       />
       <label
         htmlFor="profile-image"
-        className={`absolute top-0 left-0 w-full h-full p-2 rounded-full cursor-pointer duration-200 ${
+        className={`absolute left-0 top-0 h-full w-full cursor-pointer rounded-full p-2 duration-200 ${
           isPending ? 'animate-pulse' : ''
         }`}
       >
@@ -52,7 +53,7 @@ export const ProfilePic = ({ user }: ProfilePicProps) => {
           disabled={isPending}
           aria-label="Alterar foto de perfil"
         />
-        <CameraIcon className="text-secundary bg-white rounded-full p-[6px] shadow-md size-9 absolute bottom-0 -right-2" />
+        <CameraIcon className="absolute -right-2 bottom-0 size-9 rounded-full bg-white p-[6px] text-secundary shadow-md" />
       </label>
     </div>
   );

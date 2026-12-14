@@ -1,6 +1,6 @@
 import { useDeleteItem } from '../../hooks/mutations/useDeleteItem.ts';
 import { useUpdateCartItem } from '../../hooks/mutations/useUpdateCartItem.ts';
-import { CartItemProps } from '../../types';
+import type { CartItemProps } from '../../types';
 import { currencyFormatter } from '../../utils/formatting.ts';
 import { TrashIcon } from '../icons/TrashIcon.tsx';
 import { Quantity } from '../QuantityItems.tsx';
@@ -33,37 +33,29 @@ export const CartItem = ({
   }
 
   return (
-    <li className="grid grid-cols-3 rounded-lg overflow-clip border-b border-b-secundary/20 py-6">
+    <li className="grid grid-cols-3 overflow-clip rounded-lg border-b border-b-secundary/20 py-6">
       <div
-        className={`flex items-center justify-center ${
-          mini ? 'h-[8rem]' : 'h-full row-span-2'
-        }`}
+        className={`flex items-center justify-center ${mini ? 'h-[8rem]' : 'row-span-2 h-full'}`}
       >
         <img
           src={instrument.image}
           alt={instrument.name}
-          className="aspect-square object-contain h-full w-full"
+          className="aspect-square h-full w-full object-contain"
         />
       </div>
       <div>
-        <h3 className="font-merry font-light tracking-wide mb-3 text-sm sm:text-base line-clamp-2 leading-snug pt-4">
+        <h3 className="mb-3 line-clamp-2 pt-4 font-merry text-sm font-light leading-snug tracking-wide sm:text-base">
           {instrument.name}
         </h3>
       </div>
-      <div className="text-secundary font-semibold pt-4 padding-x text-sm sm:text-base row-span-2">
-        <div className="flex justify-end pb-2">
-          {currencyFormatter(itemTotal)}
-        </div>
-        <div className="text-secundary/70 font-normal text-xs text-end grid place-items-end gap-4">
+      <div className="padding-x row-span-2 pt-4 text-sm font-semibold text-secundary sm:text-base">
+        <div className="flex justify-end pb-2">{currencyFormatter(itemTotal)}</div>
+        <div className="grid place-items-end gap-4 text-end text-xs font-normal text-secundary/70">
           <div>
             {quantity} x {currencyFormatter(instrument.price)}
           </div>
           {!mini && (
-            <button
-              disabled={isDeleting}
-              onClick={handleDelete}
-              className="block"
-            >
+            <button disabled={isDeleting} onClick={handleDelete} className="block">
               {isDeleting ? <Spinner className="size-4" /> : <TrashIcon />}
             </button>
           )}

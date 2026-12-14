@@ -29,7 +29,7 @@ export const RegisterSchema = z
     profilePic: z.string().url('A foto precisa ser uma URL válida').optional(),
     role: z.enum(['USER_ROLE', 'ADMIN_ROLE']).optional(),
   })
-  .refine(data => data.password === data.confirmPassword, {
+  .refine((data) => data.password === data.confirmPassword, {
     message: 'As senhas não coincidem',
     path: ['confirmPassword'],
   });

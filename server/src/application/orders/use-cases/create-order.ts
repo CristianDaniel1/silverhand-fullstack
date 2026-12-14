@@ -1,7 +1,6 @@
 import { Decimal } from '../../../../generated/prisma/runtime/library';
-import { OrderEntity } from '../../../domain/entities/order.entity';
-import { CartRepository } from '../../../domain/repositories/cart.repository';
-import { OrderRepository } from '../../../domain/repositories/order.repository';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { OrderRepository } from '../../../domain/repositories/order.repository';
 import { CustomError } from '../../../shared/errors/custom.error';
 
 export interface CreateOrderUseCase {
@@ -11,7 +10,7 @@ export interface CreateOrderUseCase {
 export class CreateOrder implements CreateOrderUseCase {
   constructor(
     private readonly orderRepository: OrderRepository,
-    private readonly cartRepository: CartRepository
+    private readonly cartRepository: CartRepository,
   ) {}
 
   async execute(userId: string): Promise<void> {
@@ -20,10 +19,9 @@ export class CreateOrder implements CreateOrderUseCase {
     if (!cart || !cart.items?.length)
       throw CustomError.badRequest('Carrinho vazio ou não encontrado');
 
-    const orderItems = cart.items.map(item => {
+    const orderItems = cart.items.map((item) => {
       const price = item.instrument?.price;
-      if (!price)
-        throw CustomError.internalServer('Instrumento não encontrado');
+      if (!price) throw CustomError.internalServer('Instrumento não encontrado');
 
       return {
         instrumentId: item.instrumentId,
@@ -34,7 +32,7 @@ export class CreateOrder implements CreateOrderUseCase {
 
     const total = orderItems.reduce(
       (acc, item) => acc + item.priceAtOrder.toNumber() * item.quantity,
-      0
+      0,
     );
 
     await this.orderRepository.create({

@@ -1,0 +1,9 @@
+packages:
+  - client
+  - server
+# pnpm only runs install scripts of the packages listed here.
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true

@@ -6,6 +6,6 @@ export class PaginationResponseDto<T> {
     public readonly limit: number,
     public readonly lastPage: number,
     public readonly hasNextPage: boolean,
-    public readonly hasPreviousPage: boolean
+    public readonly hasPreviousPage: boolean,
   ) {}
 }

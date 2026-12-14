@@ -23,56 +23,52 @@ const Profile = () => {
 
   if (userAuth) {
     return (
-      <main className="relative overflow-x-clip lg:pt-12 min-h-screen">
+      <main className="relative min-h-screen overflow-x-clip lg:pt-12">
         <section className="padding-y max-container w-full">
           <div className="md:padding-x flex items-center justify-center sm:py-6">
-            <div className="hidden lg:block fixed top-0 left-0 w-full z-[-1] h-full overflow-clip">
+            <div className="fixed left-0 top-0 z-[-1] hidden h-full w-full overflow-clip lg:block">
               <img
                 src={profileBackgroundImg}
                 alt="guitarra"
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
-            <div className=" px-6 md:px-12 py-12 w-full md:w-[47rem] rounded-md animate-[slide-up_0.5s_ease-in-out_backwards] bg-white z-[2]">
-              <div className="sm:flex items-center gap-8 pb-6 sm:pb-10">
+            <div className="z-[2] w-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-[47rem] md:px-12">
+              <div className="items-center gap-8 pb-6 sm:flex sm:pb-10">
                 <ProfilePic user={userAuth} />
                 <div className="relative flex-1">
                   <div>
-                    <h2 className="text-3xl sm:text-4xl font-merry flex-1 text-center sm:text-left pb-6 sm:pb-4 overflow-hidden">
+                    <h2 className="flex-1 overflow-hidden pb-6 text-center font-merry text-3xl sm:pb-4 sm:text-left sm:text-4xl">
                       Olá, {firstNameFormat(userAuth!.name)}
                     </h2>
-                    <div className="flex gap-2 text-secundary/70 items-center font-medium">
+                    <div className="flex items-center gap-2 font-medium text-secundary/70">
                       <EmailIcon />
                       e-mail:
-                      <span className="text-primary font-medium">
-                        {userAuth!.email}
-                      </span>
+                      <span className="font-medium text-primary">{userAuth!.email}</span>
                     </div>
                   </div>
-                  <div className="hidden absolute top-0 right-0 sm:grid grid-cols-1 pt-2 sm:pt-0 sm:justify-items-end">
+                  <div className="absolute right-0 top-0 hidden grid-cols-1 pt-2 sm:grid sm:justify-items-end sm:pt-0">
                     <p className="text-sm">Criado em:</p>
-                    <div className="font-medium ">
-                      {partialDateFormatter(userAuth!.createdAt)}
-                    </div>
+                    <div className="font-medium">{partialDateFormatter(userAuth!.createdAt)}</div>
                   </div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 py-10 border-t border-secundary/20">
+              <div className="grid grid-cols-2 border-t border-secundary/20 py-10">
                 <button
-                  className={`border font-medium border-secundary/20 py-3 px-4 ${
+                  className={`border border-secundary/20 px-4 py-3 font-medium ${
                     isTabInMyOrders
                       ? 'bg-primary/90 text-secundary'
-                      : 'hover:border-primary hover:text-primary duration-200'
+                      : 'duration-200 hover:border-primary hover:text-primary'
                   }`}
                   onClick={() => handleClickTab('My Orders')}
                 >
                   Meus Pedidos
                 </button>
                 <button
-                  className={`border font-medium border-secundary/20 py-3 px-4 ${
+                  className={`border border-secundary/20 px-4 py-3 font-medium ${
                     isTabInDetails
                       ? 'bg-primary/90 text-secundary'
-                      : 'hover:border-primary hover:text-primary duration-200'
+                      : 'duration-200 hover:border-primary hover:text-primary'
                   }`}
                   onClick={() => handleClickTab('Profile Details')}
                 >

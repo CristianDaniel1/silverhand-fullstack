@@ -1,10 +1,10 @@
 import { BcryptAdapter } from '../../../config/bcrypt.adapter';
 import { JwtAdapter } from '../../../config/jwt.adapter';
-import { UserEntity } from '../../../domain/entities/user.entity';
-import { UserRepository } from '../../../domain/repositories/user.repository';
+import type { UserEntity } from '../../../domain/entities/user.entity';
+import type { UserRepository } from '../../../domain/repositories/user.repository';
 import { UserResponseDto } from '../../users/dtos/user-response.dto';
 import { CustomError } from '../../../shared/errors/custom.error';
-import { RegisterUserDto } from '../dtos/register-user.dto';
+import type { RegisterUserDto } from '../dtos/register-user.dto';
 
 export interface RegisterUserUseCase {
   execute(dto: RegisterUserDto, loggedUser?: UserEntity): Promise<any>;

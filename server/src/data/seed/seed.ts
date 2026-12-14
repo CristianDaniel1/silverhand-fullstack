@@ -10,23 +10,17 @@ import { instrumentsData, usersData } from './data';
 
 async function main() {
   await Promise.all([
-    prisma.$transaction([
-      prisma.orderItem.deleteMany(),
-      prisma.order.deleteMany(),
-    ]),
-    prisma.$transaction([
-      prisma.cartItem.deleteMany(),
-      prisma.cart.deleteMany(),
-    ]),
+    prisma.$transaction([prisma.orderItem.deleteMany(), prisma.order.deleteMany()]),
+    prisma.$transaction([prisma.cartItem.deleteMany(), prisma.cart.deleteMany()]),
   ]);
 
   await Promise.all([prisma.instrument.deleteMany(), prisma.user.deleteMany()]);
 
   const users = await Promise.all(
-    usersData.map(async user => ({
+    usersData.map(async (user) => ({
       ...user,
       password: await BcryptAdapter.hashAsync(user.password),
-    }))
+    })),
   );
 
   await Promise.all([

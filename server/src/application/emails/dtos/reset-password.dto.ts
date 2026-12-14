@@ -1,7 +1,7 @@
 export class ResetPasswordDto {
   constructor(
     public readonly token: string,
-    public readonly newPassword: string
+    public readonly newPassword: string,
   ) {}
 
   static create(token: string, newPassword: string) {

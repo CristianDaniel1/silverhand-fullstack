@@ -1,23 +1,21 @@
-const InstrumentDetailsSkeleton = () => {
-  return (
-    <div className="padding-y max-container sm:padding-x min-h-screen">
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-20">
-        <div className="overflow-clip w-full h-full aspect-square skeleton rounded-md"></div>
-        <div className="py-6 md:py-8 lg:py-14 padding-x md:pl-0 md:pr-12 lg:pr-20">
-          <div className="py-8 my-2 skeleton w-[90%] rounded-md"></div>
-          <div className="py-4 my-2 skeleton w-[85%] rounded-md"></div>
-          <div className="py-3 my-2 mt-6 w-[50%] skeleton rounded-md"></div>
-          <div className="py-3 my-2 mt-6 w-[50%] skeleton rounded-md"></div>
-          <div className="py-6 my-2 mt-6 skeleton w-[50%] rounded-md"></div>
-          <div className="py-6 my-2 mt-6 skeleton rounded-md"></div>
-          <div className="py-2 my-2 skeleton w-[90%] rounded-md"></div>
-          <div className="py-2 my-2 skeleton w-[60%] rounded-md"></div>
-          <div className="py-2 my-2 skeleton w-[40%] rounded-md"></div>
-          <div className="py-6 mt-1 skeleton rounded-md"></div>
-        </div>
+const InstrumentDetailsSkeleton = () => (
+  <div className="padding-y max-container sm:padding-x min-h-screen">
+    <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-20">
+      <div className="skeleton aspect-square h-full w-full overflow-clip rounded-md"></div>
+      <div className="padding-x py-6 md:py-8 md:pl-0 md:pr-12 lg:py-14 lg:pr-20">
+        <div className="skeleton my-2 w-[90%] rounded-md py-8"></div>
+        <div className="skeleton my-2 w-[85%] rounded-md py-4"></div>
+        <div className="skeleton my-2 mt-6 w-[50%] rounded-md py-3"></div>
+        <div className="skeleton my-2 mt-6 w-[50%] rounded-md py-3"></div>
+        <div className="skeleton my-2 mt-6 w-[50%] rounded-md py-6"></div>
+        <div className="skeleton my-2 mt-6 rounded-md py-6"></div>
+        <div className="skeleton my-2 w-[90%] rounded-md py-2"></div>
+        <div className="skeleton my-2 w-[60%] rounded-md py-2"></div>
+        <div className="skeleton my-2 w-[40%] rounded-md py-2"></div>
+        <div className="skeleton mt-1 rounded-md py-6"></div>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export default InstrumentDetailsSkeleton;

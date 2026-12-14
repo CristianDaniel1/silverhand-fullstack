@@ -1,6 +1,6 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import { UserRepository } from '../../domain/repositories/user.repository';
+import type { UserRepository } from '../../domain/repositories/user.repository';
 import { CreateUserDto } from '../../application/users/dtos/create-user.dto';
 import { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
 import {
@@ -30,10 +30,7 @@ export class UserController extends ControllerHandleError {
     const loggedUser = req.user;
 
     try {
-      const user = await new GetUser(this.userRepository).execute(
-        id,
-        loggedUser
-      );
+      const user = await new GetUser(this.userRepository).execute(id, loggedUser);
       res.json(user);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -61,10 +58,7 @@ export class UserController extends ControllerHandleError {
     });
 
     try {
-      const user = await new UpdateUser(this.userRepository).execute(
-        updatedUserDto,
-        loggedUser
-      );
+      const user = await new UpdateUser(this.userRepository).execute(updatedUserDto, loggedUser);
       res.json(user);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -76,10 +70,7 @@ export class UserController extends ControllerHandleError {
     const loggedUser = req.user;
 
     try {
-      const user = await new DeleteUser(this.userRepository).execute(
-        id,
-        loggedUser
-      );
+      const user = await new DeleteUser(this.userRepository).execute(id, loggedUser);
       res.json(user);
     } catch (error: unknown) {
       this.handleError(res, error);

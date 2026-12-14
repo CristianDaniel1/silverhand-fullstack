@@ -1,4 +1,4 @@
-import { Response } from 'express';
+import type { Response } from 'express';
 import { CustomError } from './custom.error';
 
 export class ControllerHandleError {

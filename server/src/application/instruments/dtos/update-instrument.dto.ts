@@ -1,4 +1,4 @@
-import { Category } from '../../../domain/entities/instrument.entity';
+import type { Category } from '../../../domain/entities/instrument.entity';
 
 export class UpdateInstrumentDto {
   private constructor(
@@ -8,7 +8,7 @@ export class UpdateInstrumentDto {
     public readonly stringNum?: number,
     public readonly quant?: number,
     public readonly category?: Category,
-    public readonly image?: string
+    public readonly image?: string,
   ) {}
 
   get values() {
@@ -22,7 +22,7 @@ export class UpdateInstrumentDto {
     };
 
     return Object.fromEntries(
-      Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null)
+      Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null),
     );
   }
 
@@ -36,7 +36,7 @@ export class UpdateInstrumentDto {
       stringNum,
       quant,
       category?.toUpperCase() as Category,
-      image
+      image,
     );
   }
 }

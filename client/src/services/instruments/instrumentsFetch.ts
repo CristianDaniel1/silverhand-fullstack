@@ -1,6 +1,7 @@
-import axios, { AxiosResponse } from 'axios';
+import type { AxiosResponse } from 'axios';
+import axios from 'axios';
 import { axiosInstance } from '../../libs/axios';
-import { InstrumentCategory, PaginatedInstruments } from '../../types';
+import type { InstrumentCategory, PaginatedInstruments } from '../../types';
 import { CustomError } from '../../utils/CustomError';
 
 export interface FetchInstrumentsParams {
@@ -30,8 +31,7 @@ export const fetchInstruments = async ({
   if (search) url += `&search=${search}`;
 
   try {
-    const response: AxiosResponse<PaginatedInstruments> =
-      await axiosInstance.get(url, { signal });
+    const response: AxiosResponse<PaginatedInstruments> = await axiosInstance.get(url, { signal });
 
     const { page: currentPage, lastPage } = response.data;
 

@@ -1,9 +1,8 @@
 export const resetPasswordEmail = (
   userName: string,
   resetLink: string,
-  companyName: string = 'SilverHand'
-) => {
-  return `
+  companyName: string = 'SilverHand',
+) => `
   <!DOCTYPE html>
   <html lang="pt-BR">
     <head>
@@ -99,4 +98,3 @@ export const resetPasswordEmail = (
     </body>
   </html>
 `;
-};

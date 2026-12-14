@@ -26,13 +26,11 @@ const PlaceOrder = () => {
 
   if (!isSuccess && (isErrorCart || !data?.items?.length)) {
     return (
-      <main className="pt-8 sm:pt-12 bg-slate-50">
-        <div className="padding-y flex justify-center gap-14 max-container-3 lg:max-container-2 min-h-screen padding-x bg-white">
+      <main className="bg-slate-50 pt-8 sm:pt-12">
+        <div className="padding-y max-container-3 lg:max-container-2 padding-x flex min-h-screen justify-center gap-14 bg-white">
           <div>
             <ErrorMessage
-              title={`Carrinho vazio, ${firstNameFormat(
-                userAuth?.name || ''
-              )}!`}
+              title={`Carrinho vazio, ${firstNameFormat(userAuth?.name || '')}!`}
               message="Não é possível continuar com o pagamento sem instrumentos"
             />
           </div>
@@ -42,11 +40,11 @@ const PlaceOrder = () => {
   }
 
   return (
-    <main className="pt-8 sm:pt-12 bg-slate-50">
-      <div className="padding-y grid grid-cols-1 lg:grid-cols-5 gap-14 max-container-3 lg:max-container-2 min-h-screen padding-x bg-white">
-        <div className="lg:col-span-3 order-3 lg:order-1">
+    <main className="bg-slate-50 pt-8 sm:pt-12">
+      <div className="padding-y max-container-3 lg:max-container-2 padding-x grid min-h-screen grid-cols-1 gap-14 bg-white lg:grid-cols-5">
+        <div className="order-3 lg:order-1 lg:col-span-3">
           <section className="border-b border-b-secundary/20 pb-10">
-            <h1 className="font-merry text-xl pb-6 border-b-2 border-b-secundary/10 text-secundary/80">
+            <h1 className="border-b-2 border-b-secundary/10 pb-6 font-merry text-xl text-secundary/80">
               Finalizar compra
             </h1>
             {userAuth && (
@@ -61,25 +59,21 @@ const PlaceOrder = () => {
             )}
           </section>
           <section>
-            <h2 className="text-xl pt-10 pb-6 font-medium">
-              Instrumentos no carrinho
-            </h2>
-            <ul className="grid gap-3 custom-shadow-2">
+            <h2 className="pb-6 pt-10 text-xl font-medium">Instrumentos no carrinho</h2>
+            <ul className="custom-shadow-2 grid gap-3">
               {IsLoadingCart && (
-                <div className="py-8 flex justify-center">
+                <div className="flex justify-center py-8">
                   <span className="loader"></span>
                 </div>
               )}
               {newData?.items &&
                 newData.items?.length > 0 &&
-                newData.items.map(item => (
-                  <CartItem key={item.id} mini {...item} />
-                ))}
+                newData.items.map((item) => <CartItem key={item.id} mini {...item} />)}
             </ul>
           </section>
         </div>
-        <section className="lg:col-span-2 order-2">
-          <h2 className="font-merry text-xl pb-6">Resumo do pedido</h2>
+        <section className="order-2 lg:col-span-2">
+          <h2 className="pb-6 font-merry text-xl">Resumo do pedido</h2>
           {!isErrorAuth && newData?.total && newData.total > 0 && (
             <div className="grid gap-6">
               <Resume total={newData.total} />

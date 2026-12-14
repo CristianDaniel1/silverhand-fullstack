@@ -1,4 +1,4 @@
-import { UserRepository } from '../../../domain/repositories/user.repository';
+import type { UserRepository } from '../../../domain/repositories/user.repository';
 import { UserResponseDto } from '../dtos/user-response.dto';
 
 export interface GetUsersUseCase {
@@ -10,6 +10,6 @@ export class GetUsers implements GetUsersUseCase {
 
   async execute(): Promise<UserResponseDto[]> {
     const users = await this.repository.getAll();
-    return users.map(user => UserResponseDto.fromEntity(user));
+    return users.map((user) => UserResponseDto.fromEntity(user));
   }
 }

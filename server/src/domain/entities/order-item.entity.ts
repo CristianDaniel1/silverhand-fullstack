@@ -9,16 +9,13 @@ export class OrderItemEntity {
     public quantity: number,
     public priceAtOrder: Decimal,
     public instrumentName?: string,
-    public instrumentImage?: string
+    public instrumentImage?: string,
   ) {}
 
   static fromObject(object: { [key: string]: any }): OrderItemEntity {
-    const { id, orderId, instrumentId, quantity, priceAtOrder, instrument } =
-      object;
+    const { id, orderId, instrumentId, quantity, priceAtOrder, instrument } = object;
     if (quantity <= 0) {
-      throw CustomError.unprocessableEntity(
-        'Quantidade deve ser maior que zero.'
-      );
+      throw CustomError.unprocessableEntity('Quantidade deve ser maior que zero.');
     }
     if (priceAtOrder < 0) {
       throw CustomError.unprocessableEntity('Preço inválido.');
@@ -31,7 +28,7 @@ export class OrderItemEntity {
       quantity,
       new Decimal(priceAtOrder),
       instrument?.name,
-      instrument?.image
+      instrument?.image,
     );
   }
 

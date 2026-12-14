@@ -17,28 +17,28 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
   }
 
   return (
-    <li className="overflow-clip border border-secundary/10 rounded relative pb-12">
+    <li className="relative overflow-clip rounded border border-secundary/10 pb-12">
       <Link
         to={`/instrumentos-de-cordas/${slugify(`${name}-${id}`)}`}
-        className="h-full flex flex-col instrument"
+        className="instrument flex h-full flex-col"
       >
-        <div className="overflow-clip aspect-square">
+        <div className="aspect-square overflow-clip">
           <img
             src={image}
             alt={name}
             loading="lazy"
-            className="object-cover aspect-square img-instrument"
+            className="img-instrument aspect-square object-cover"
           />
         </div>
-        <div className="px-3 py-4 flex flex-col justify-between flex-1">
-          <h3 className="text-secundary lg:text-lg line-clamp-2">{name}</h3>
+        <div className="flex flex-1 flex-col justify-between px-3 py-4">
+          <h3 className="line-clamp-2 text-secundary lg:text-lg">{name}</h3>
           <div className="py-4">
-            <div className="text-secundary/60 text-sm line-through">
+            <div className="text-sm text-secundary/60 line-through">
               {calculateOriginalPrice(price)}
             </div>
-            <div className="text-amber-700 text-xl font-semibold text-balance">
+            <div className="text-balance text-xl font-semibold text-amber-700">
               {currencyFormatter(price)}{' '}
-              <span className="hidden xs:inline-block text-secundary/70 text-sm font-medium">
+              <span className="hidden text-sm font-medium text-secundary/70 xs:inline-block">
                 À vista
               </span>
             </div>
@@ -46,7 +46,7 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
         </div>
       </Link>
       <Button
-        className="absolute left-3 right-3 bottom-4 flex items-center justify-center gap-2 text-sm xs:text-base"
+        className="absolute bottom-4 left-3 right-3 flex items-center justify-center gap-2 text-sm xs:text-base"
         onClick={handleAddToCart}
         disabled={isPending}
       >

@@ -1,5 +1,5 @@
-import { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
-import { OrderEntity } from '../entities/order.entity';
+import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
+import type { OrderEntity } from '../entities/order.entity';
 
 export abstract class OrderRepository {
   abstract create(data: CreateOrderInputDto): Promise<OrderEntity>;

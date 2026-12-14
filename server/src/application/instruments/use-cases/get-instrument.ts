@@ -1,5 +1,5 @@
-import { InstrumentEntity } from '../../../domain/entities/instrument.entity';
-import { InstrumentRepository } from '../../../domain/repositories/instrument.repository';
+import type { InstrumentEntity } from '../../../domain/entities/instrument.entity';
+import type { InstrumentRepository } from '../../../domain/repositories/instrument.repository';
 
 export interface GetInstrumentUseCase {
   execute(id: number): Promise<InstrumentEntity>;

@@ -21,7 +21,7 @@ export class UserEntity {
     public profilePic?: string,
 
     public resetToken?: string,
-    public resetTokenExpiresAt?: Date
+    public resetTokenExpiresAt?: Date,
   ) {}
 
   public static fromObject(object: { [key: string]: any }): UserEntity {
@@ -60,7 +60,7 @@ export class UserEntity {
       phoneNumber,
       profilePic,
       resetToken,
-      resetTokenExpiresAt ? new Date(resetTokenExpiresAt) : undefined
+      resetTokenExpiresAt ? new Date(resetTokenExpiresAt) : undefined,
     );
   }
 }

@@ -21,19 +21,12 @@ export class UserRoutes {
 
     router.get('/:id', [validateData(UuidSchema)], controller.getUserById);
 
-    router.get(
-      '/',
-      [AuthRolesMiddleware.authorizeRoles(Role.ADMIN)],
-      controller.getUsers
-    );
+    router.get('/', [AuthRolesMiddleware.authorizeRoles(Role.ADMIN)], controller.getUsers);
 
     router.post(
       '/',
-      [
-        AuthRolesMiddleware.authorizeRoles(Role.ADMIN),
-        validateData(UserSchema),
-      ],
-      controller.createUser
+      [AuthRolesMiddleware.authorizeRoles(Role.ADMIN), validateData(UserSchema)],
+      controller.createUser,
     );
 
     router.put('/:id', [validateData(UpdateUserSchema)], controller.updateUser);

@@ -1,4 +1,4 @@
-import { Role, UserEntity } from '../../../domain/entities/user.entity';
+import type { Role, UserEntity } from '../../../domain/entities/user.entity';
 
 export class UserResponseDto {
   constructor(
@@ -12,7 +12,7 @@ export class UserResponseDto {
     public readonly createdAt: Date,
     public readonly updatedAt: Date,
     public readonly phoneNumber?: string,
-    public readonly profilePic?: string
+    public readonly profilePic?: string,
   ) {}
 
   static fromEntity(user: UserEntity): UserResponseDto {
@@ -27,7 +27,7 @@ export class UserResponseDto {
       user.createdAt,
       user.updatedAt,
       user.phoneNumber,
-      user.profilePic
+      user.profilePic,
     );
   }
 }

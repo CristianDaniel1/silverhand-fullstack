@@ -1,6 +1,6 @@
-import { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
+import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
 import { prisma } from '../../data/postgres';
-import { OrderDatasource } from '../../domain/datasources/order.datasource';
+import type { OrderDatasource } from '../../domain/datasources/order.datasource';
 import { OrderEntity } from '../../domain/entities/order.entity';
 
 export class OrderDatasourceImpl implements OrderDatasource {
@@ -14,7 +14,7 @@ export class OrderDatasourceImpl implements OrderDatasource {
         totalPrice,
         OrderItem: {
           createMany: {
-            data: items.map(item => ({
+            data: items.map((item) => ({
               instrumentId: item.instrumentId,
               quantity: item.quantity,
               priceAtOrder: item.priceAtOrder,
@@ -43,11 +43,11 @@ export class OrderDatasourceImpl implements OrderDatasource {
       orderBy: { orderedAt: 'desc' },
     });
 
-    return orders.map(order =>
+    return orders.map((order) =>
       OrderEntity.fromObject({
         ...order,
         items: order.OrderItem,
-      })
+      }),
     );
   }
 
@@ -63,11 +63,11 @@ export class OrderDatasourceImpl implements OrderDatasource {
       orderBy: { orderedAt: 'desc' },
     });
 
-    return orders.map(order =>
+    return orders.map((order) =>
       OrderEntity.fromObject({
         ...order,
         items: order.OrderItem,
-      })
+      }),
     );
   }
 }

@@ -1,8 +1,6 @@
 import { z } from 'zod';
 
-const emailSchema = z
-  .string({ required_error: 'E-mail é obrigatório' })
-  .email('E-mail inválido');
+const emailSchema = z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido');
 
 const passwordSchema = z
   .string({ required_error: 'Senha é obrigatória' })
@@ -26,7 +24,7 @@ export const PasswordSchema = z
       .min(6, 'Senha precisa ter pelo menos 6 dígitos')
       .max(40, 'Senha muito longa'),
   })
-  .refine(data => data.password === data.confirmPassword, {
+  .refine((data) => data.password === data.confirmPassword, {
     message: 'As senhas não coincidem',
     path: ['confirmPassword'],
   });

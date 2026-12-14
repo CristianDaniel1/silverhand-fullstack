@@ -1,6 +1,6 @@
-import { InstrumentEntity } from '../../../domain/entities/instrument.entity';
-import { InstrumentRepository } from '../../../domain/repositories/instrument.repository';
-import { CreateInstrumentDto } from '../dtos/create-Instrument.dto';
+import type { InstrumentEntity } from '../../../domain/entities/instrument.entity';
+import type { InstrumentRepository } from '../../../domain/repositories/instrument.repository';
+import type { CreateInstrumentDto } from '../dtos/create-Instrument.dto';
 
 export interface CreateInstrumentUseCase {
   execute(dto: CreateInstrumentDto): Promise<InstrumentEntity>;

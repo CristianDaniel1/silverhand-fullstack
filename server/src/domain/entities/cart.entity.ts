@@ -5,7 +5,7 @@ export class CartEntity {
   constructor(
     public id: number,
     public userId: string,
-    public items: CartItemEntity[]
+    public items: CartItemEntity[],
   ) {}
 
   static fromObject(object: { [key: string]: any }): CartEntity {
@@ -17,7 +17,7 @@ export class CartEntity {
     return new CartEntity(
       id,
       userId,
-      (items || []).map((item: any) => CartItemEntity.fromObject(item))
+      (items || []).map((item: any) => CartItemEntity.fromObject(item)),
     );
   }
 
@@ -25,7 +25,7 @@ export class CartEntity {
     return {
       id: this.id,
       userId: this.userId,
-      items: this.items.map(item => item.toJSON()),
+      items: this.items.map((item) => item.toJSON()),
     };
   }
 }

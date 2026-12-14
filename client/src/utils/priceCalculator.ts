@@ -1,17 +1,14 @@
-import { EnhancedShoppingCart, ShoppingCart } from '../types';
+import type { EnhancedShoppingCart, ShoppingCart } from '../types';
 import { currencyFormatter } from './formatting';
 
 export const enhanceCart = (cartData: ShoppingCart): EnhancedShoppingCart => {
-  const itemsWithTotal = cartData.items.map(item => ({
+  const itemsWithTotal = cartData.items.map((item) => ({
     ...item,
     itemTotal: item.quantity * item.instrument.price,
   }));
 
   const total = itemsWithTotal.reduce((sum, item) => sum + item.itemTotal, 0);
-  const totalItems = itemsWithTotal.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
+  const totalItems = itemsWithTotal.reduce((sum, item) => sum + item.quantity, 0);
 
   return {
     ...cartData,
@@ -23,7 +20,7 @@ export const enhanceCart = (cartData: ShoppingCart): EnhancedShoppingCart => {
 
 export const calculateOriginalPrice = (
   discountedPrice: number,
-  discountPercentage: number = 10
+  discountPercentage: number = 10,
 ): string => {
   if (discountPercentage < 0 || discountPercentage >= 100) {
     throw new Error('O desconto deve ser entre 0% e 100%');
@@ -36,7 +33,7 @@ export const calculateOriginalPrice = (
 
 export const calculateDescount = (
   originalPrice: number,
-  discountPercentage: number = 10
+  discountPercentage: number = 10,
 ): string => {
   if (discountPercentage < 0 || discountPercentage > 100) {
     throw new Error('A porcentagem de desconto deve estar entre 0% e 100%.');

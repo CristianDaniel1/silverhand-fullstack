@@ -15,22 +15,10 @@ export class AppRoutes {
     router.use(`${endpoint}/instruments`, InstrumentRoutes.routes);
     router.use(`${endpoint}/auth`, AuthRoutes.routes);
 
-    router.use(
-      `${endpoint}/users`,
-      [AuthMiddleWare.validateJWT],
-      UserRoutes.routes
-    );
-    router.use(
-      `${endpoint}/cart`,
-      [AuthMiddleWare.validateJWT],
-      CartRoutes.routes
-    );
+    router.use(`${endpoint}/users`, [AuthMiddleWare.validateJWT], UserRoutes.routes);
+    router.use(`${endpoint}/cart`, [AuthMiddleWare.validateJWT], CartRoutes.routes);
 
-    router.use(
-      `${endpoint}/orders`,
-      [AuthMiddleWare.validateJWT],
-      OrderRoutes.routes
-    );
+    router.use(`${endpoint}/orders`, [AuthMiddleWare.validateJWT], OrderRoutes.routes);
 
     return router;
   }

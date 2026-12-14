@@ -2,8 +2,10 @@ import { Link } from 'react-router';
 import { Button } from '../ui/Button.tsx';
 import { Input } from '../ui/Input.tsx';
 import { PasswordInput } from '../ui/PasswordInput.tsx';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { RegisterSchema, RegisterType } from '../../schemas/register.ts';
+import type { SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
+import type { RegisterType } from '../../schemas/register.ts';
+import { RegisterSchema } from '../../schemas/register.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRegister } from '../../hooks/mutations/useRegister.ts';
 import { InvalidInput } from '../ui/InvalidInput.tsx';
@@ -22,7 +24,7 @@ export const RegisterForm = () => {
     ...registerDefault,
   });
 
-  const onSubmit: SubmitHandler<RegisterType> = data => {
+  const onSubmit: SubmitHandler<RegisterType> = (data) => {
     const { confirmPassword, ...user } = data;
     if (confirmPassword !== user.password) return;
     mutate({ user });
@@ -31,12 +33,12 @@ export const RegisterForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className=" px-6 md:px-12 py-12 md:w-[47rem] mx-auto rounded-md animate-[slide-up_0.5s_ease-in-out_backwards] bg-white z-[2]"
+      className="z-[2] mx-auto animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-[47rem] md:px-12"
     >
-      <h2 className="text-4xl pb-6 font-merry text-center">Cadastro</h2>
+      <h2 className="pb-6 text-center font-merry text-4xl">Cadastro</h2>
       <p className="pb-10 text-center">
         Preencha os campos abaixo e aproveite variedade e estilo de{' '}
-        <span className="text-primary font-medium">SilverHand</span>
+        <span className="font-medium text-primary">SilverHand</span>
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6">
         <div>
@@ -84,9 +86,7 @@ export const RegisterForm = () => {
             {...register('phoneNumber')}
             placeholder="Digite o seu Telefone ou celular"
           />
-          {errors.phoneNumber && (
-            <InvalidInput text={errors.phoneNumber.message!} />
-          )}
+          {errors.phoneNumber && <InvalidInput text={errors.phoneNumber.message!} />}
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6">
@@ -134,14 +134,12 @@ export const RegisterForm = () => {
             {...register('confirmPassword')}
             placeholder="Confirme a sua nova senha"
           />
-          {errors.confirmPassword && (
-            <InvalidInput text={errors.confirmPassword.message!} />
-          )}
+          {errors.confirmPassword && <InvalidInput text={errors.confirmPassword.message!} />}
         </div>
       </div>
       <Button
         disabled={isPending}
-        className="text-lg my-6 w-full flex items-center gap-2 justify-center"
+        className="my-6 flex w-full items-center justify-center gap-2 text-lg"
         bgColor
       >
         {isPending ? (
@@ -152,11 +150,11 @@ export const RegisterForm = () => {
           'Cadastrar-se'
         )}
       </Button>
-      <p className="text-center mt-6 text-balance">
+      <p className="mt-6 text-balance text-center">
         Já tem uma conta em SilverHand?{' '}
         <Link
           to="/login"
-          className="text-primary font-semibold sm:hover:text-secundary duration-200 active:text-secundary"
+          className="font-semibold text-primary duration-200 active:text-secundary sm:hover:text-secundary"
         >
           Faça seu login
         </Link>

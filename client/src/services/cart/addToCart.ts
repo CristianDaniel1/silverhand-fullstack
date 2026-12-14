@@ -1,7 +1,8 @@
-import axios, { AxiosResponse } from 'axios';
+import type { AxiosResponse } from 'axios';
+import axios from 'axios';
 import { axiosInstance } from '../../libs/axios';
 import { CustomError } from '../../utils/CustomError';
-import { CartItem } from '../../types';
+import type { CartItem } from '../../types';
 
 export const addToCart = async ({ instrumentId }: { instrumentId: number }) => {
   try {

@@ -19,7 +19,7 @@ export const useRegister = () => {
       toast.success('Cadastro feito com sucesso!');
     },
 
-    onError: error => {
+    onError: (error) => {
       toast.error(error.message);
     },
   });

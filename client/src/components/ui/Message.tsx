@@ -1,7 +1,5 @@
-export const Message = ({ message }: { message: string }) => {
-  return (
-    <p className="font-semibold text-center text-primary p-3 bg-white border text-lg border-primary absolute top-0 left-1/2 -translate-x-1/2 message">
-      {message}
-    </p>
-  );
-};
+export const Message = ({ message }: { message: string }) => (
+  <p className="message absolute left-1/2 top-0 -translate-x-1/2 border border-primary bg-white p-3 text-center text-lg font-semibold text-primary">
+    {message}
+  </p>
+);

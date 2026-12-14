@@ -1,6 +1,6 @@
-import { CreateCartDto } from '../../application/carts/dtos/create-cart.dto';
+import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto';
 import { prisma } from '../../data/postgres';
-import { CartDatasource } from '../../domain/datasources/cart.datasource';
+import type { CartDatasource } from '../../domain/datasources/cart.datasource';
 import { CartEntity } from '../../domain/entities/cart.entity';
 import { CustomError } from '../../shared/errors/custom.error';
 
@@ -29,7 +29,7 @@ export class CartDatasourceImpl implements CartDatasource {
       data: {
         userId,
         items: {
-          create: items.map(item => ({
+          create: items.map((item) => ({
             instrumentId: item.instrumentId,
             quantity: item.quantity,
           })),

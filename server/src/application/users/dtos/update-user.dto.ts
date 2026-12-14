@@ -8,7 +8,7 @@ export class UpdateUserDto {
     public readonly zipCode?: string,
     public readonly address?: string,
     public readonly phoneNumber?: string,
-    public readonly profilePic?: string
+    public readonly profilePic?: string,
   ) {}
 
   get values() {
@@ -25,7 +25,7 @@ export class UpdateUserDto {
     };
 
     return Object.fromEntries(
-      Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null)
+      Object.entries(obj).filter(([_, v]) => v !== undefined && v !== null),
     );
   }
 
@@ -40,7 +40,7 @@ export class UpdateUserDto {
       props.zipCode,
       props.address,
       props.phoneNumber,
-      props.profilePic
+      props.profilePic,
     );
   }
 }

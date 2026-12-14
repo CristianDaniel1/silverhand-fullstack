@@ -1,6 +1,8 @@
 import nodemailer from 'nodemailer';
 import {
   MAILER_EMAIL,
+  MAILER_HOST,
+  MAILER_PORT,
   MAILER_SECRET_KEY,
   MAILER_SERVICE,
 } from '../../config/envs';
@@ -17,22 +19,35 @@ export interface Attachement {
   path: string;
 }
 
-export class EmailService {
-  private transporter = nodemailer.createTransport({
+/** SMTP host (local Mailpit) when configured, otherwise a named provider such as gmail. */
+const createTransporter = () => {
+  if (MAILER_HOST) {
+    return nodemailer.createTransport({
+      host: MAILER_HOST,
+      port: MAILER_PORT,
+      secure: false,
+      auth: MAILER_SECRET_KEY ? { user: MAILER_EMAIL, pass: MAILER_SECRET_KEY } : undefined,
+    });
+  }
+
+  return nodemailer.createTransport({
     service: MAILER_SERVICE,
     auth: {
       user: MAILER_EMAIL,
       pass: MAILER_SECRET_KEY,
     },
   });
+};
 
-  constructor() {}
+export class EmailService {
+  private transporter = createTransporter();
 
   async sendEmail(options: SendMailOptions): Promise<boolean> {
     const { to, subject, htmlBody, attachements = [] } = options;
 
     try {
-      const sentInformation = await this.transporter.sendMail({
+      await this.transporter.sendMail({
+        from: MAILER_EMAIL,
         to: to,
         subject: subject,
         html: htmlBody,
@@ -41,7 +56,7 @@ export class EmailService {
 
       return true;
     } catch (error) {
-      console.log(error);
+      console.error(error);
       return false;
     }
   }

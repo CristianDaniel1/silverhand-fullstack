@@ -15,12 +15,11 @@ export class OrderEntity {
     public totalPrice: number,
     public orderedAt: Date,
     public status: OrderStatus,
-    public items: OrderItemEntity[]
+    public items: OrderItemEntity[],
   ) {}
 
   static fromObject(obj: any): OrderEntity {
-    const items =
-      obj.items?.map((item: any) => OrderItemEntity.fromObject(item)) || [];
+    const items = obj.items?.map((item: any) => OrderItemEntity.fromObject(item)) || [];
 
     return new OrderEntity(
       obj.id,
@@ -29,7 +28,7 @@ export class OrderEntity {
       parseFloat(obj.totalPrice),
       new Date(obj.orderedAt),
       obj.status,
-      items
+      items,
     );
   }
 
@@ -41,7 +40,7 @@ export class OrderEntity {
       totalPrice: this.totalPrice,
       orderedAt: this.orderedAt,
       status: this.status,
-      items: this.items.map(item => item.toJSON()),
+      items: this.items.map((item) => item.toJSON()),
     };
   }
 }

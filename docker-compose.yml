@@ -1,0 +1,50 @@
+# Local infrastructure. The apps run on the host (faster hot reload on Windows).
+# Credentials and ports come from .env (copy of .env.example; `pnpm setup` creates it).
+#   pnpm db:up    → Postgres, Mailpit (http://localhost:8025) and Adminer (http://localhost:8080)
+#   pnpm db:down  → stops everything (data stays in the silverhand-pg volume)
+name: silverhand
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: silverhand-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-silverhand}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing in .env (copy .env.example or run pnpm setup)}
+      POSTGRES_DB: ${POSTGRES_DB:-silverhand}
+    ports:
+      # Bound to 127.0.0.1 so the database (simple dev password) is not reachable from the network.
+      - '127.0.0.1:${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - silverhand-pg:/var/lib/postgresql/data
+    healthcheck:
+      # $$ = variable of the container, not of docker compose
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Fake SMTP server: password reset e-mails are caught here instead of being sent.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: silverhand-mailpit
+    ports:
+      - '127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025'
+      - '127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025'
+    healthcheck:
+      test: ['CMD', '/mailpit', 'readyz']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer:5
+    container_name: silverhand-adminer
+    ports:
+      - '127.0.0.1:${ADMINER_PORT:-8080}:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  silverhand-pg:

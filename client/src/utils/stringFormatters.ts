@@ -5,8 +5,8 @@ export const firstNameFormat = (name: string) => {
   return firstName.charAt(0).toUpperCase() + firstName.slice(1);
 };
 
-export const slugify = (input: string): string => {
-  return input
+export const slugify = (input: string): string =>
+  input
     .normalize('NFD')
     .replace(/[\p{Diacritic}]/gu, '')
     .replace(/[^\p{L}\p{N}\s.-]/gu, '')
@@ -14,7 +14,6 @@ export const slugify = (input: string): string => {
     .trim()
     .replace(/[\s-]+/g, '-')
     .toLowerCase();
-};
 
 export const getLastNumberFromStr = (input: string): number => {
   const lastPart = input.split('-').at(-1);

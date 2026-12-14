@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FadersIcon } from '../icons/FadersIcon.tsx';
 import { useFilterStore } from '../../store/filterStore.ts';
-import { InstrumentCategory } from '../../types.ts';
+import type { InstrumentCategory } from '../../types.ts';
 import { categories, categoriesObj, strings } from '../../data.ts';
 
 interface FilterProps {
@@ -11,9 +11,9 @@ interface FilterProps {
 
 export const Filter = ({ currentCateg, currentStringNum }: FilterProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const setCategory = useFilterStore(state => state.setCategory);
-  const setStringNum = useFilterStore(state => state.setStringNum);
-  const clearFilters = useFilterStore(state => state.clearFilters);
+  const setCategory = useFilterStore((state) => state.setCategory);
+  const setStringNum = useFilterStore((state) => state.setStringNum);
+  const clearFilters = useFilterStore((state) => state.clearFilters);
 
   function handleCategoryClick(categ: InstrumentCategory | string) {
     let categFormatted: InstrumentCategory;
@@ -32,56 +32,53 @@ export const Filter = ({ currentCateg, currentStringNum }: FilterProps) => {
   }
 
   function handleOpenFilter() {
-    setIsOpen(prevOpen => !prevOpen);
+    setIsOpen((prevOpen) => !prevOpen);
   }
 
   return (
     <div className="relative">
-      <div className="text-secundary/70 pb-3 flex justify-between">
+      <div className="flex justify-between pb-3 text-secundary/70">
         <div
-          className="font-medium items-center gap-2 flex cursor-pointer md:cursor-auto w-22"
+          className="w-22 flex cursor-pointer items-center gap-2 font-medium md:cursor-auto"
           onClick={handleOpenFilter}
         >
           <FadersIcon /> Filtros
         </div>
         <div
           onClick={clearFilters}
-          className="font-medium hover:text-primary duration-200 cursor-pointer px-3"
+          className="cursor-pointer px-3 font-medium duration-200 hover:text-primary"
         >
           Limpar Filtros
         </div>
       </div>
       <div
-        className={`absolute left-0 bg-white translate-y-1/2 md:translate-y-0 z-10 top-0 md:static gap-2 xl:gap-3 ${
+        className={`absolute left-0 top-0 z-10 translate-y-1/2 gap-2 bg-white md:static md:translate-y-0 xl:gap-3 ${
           isOpen ? 'flex-col border border-secundary/10' : 'hidden'
-        } md:flex md:flex-row md:border-none text-sm md:text-base`}
+        } text-sm md:flex md:flex-row md:border-none md:text-base`}
       >
-        <div className="flex gap-4 px-3 py-2 md:border md:border-secundary/20 border-b flex-wrap">
-          {categories.map(categ => (
+        <div className="flex flex-wrap gap-4 border-b px-3 py-2 md:border md:border-secundary/20">
+          {categories.map((categ) => (
             <button
               key={categ}
               onClick={() => handleCategoryClick(categ)}
-              className={`hover:text-primary duration-200 tracking-wide capitalize
-           ${
-             categoriesObj[currentCateg || 'todas'] === categ
-               ? 'text-primary'
-               : 'text-secundary'
-           }`}
+              className={`capitalize tracking-wide duration-200 hover:text-primary ${
+                categoriesObj[currentCateg || 'todas'] === categ ? 'text-primary' : 'text-secundary'
+              }`}
             >
               {categ}
             </button>
           ))}
         </div>
-        <div className="filter-list flex gap-3 items-center px-3 py-2 md:border md:border-secundary/20">
+        <div className="filter-list flex items-center gap-3 px-3 py-2 md:border md:border-secundary/20">
           <div>Cordas</div>
-          {strings.map(stringNum => (
+          {strings.map((stringNum) => (
             <button
               key={stringNum}
               onClick={() => handleStringClick(stringNum)}
-              className={`hover:text-primary hover:border-primary rounded border size-6 duration-200 flex justify-center items-center tracking-wide capitalize ${
+              className={`flex size-6 items-center justify-center rounded border capitalize tracking-wide duration-200 hover:border-primary hover:text-primary ${
                 currentStringNum === stringNum
-                  ? 'text-primary border-primary'
-                  : 'text-secundary border-secundary/30'
+                  ? 'border-primary text-primary'
+                  : 'border-secundary/30 text-secundary'
               }`}
             >
               {stringNum}

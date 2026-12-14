@@ -1,4 +1,4 @@
-import { Category } from '../../../domain/entities/instrument.entity';
+import type { Category } from '../../../domain/entities/instrument.entity';
 
 export class CreateInstrumentDto {
   private constructor(
@@ -7,7 +7,7 @@ export class CreateInstrumentDto {
     public readonly stringNum: number,
     public readonly quant: number,
     public readonly category: Category,
-    public readonly image?: string
+    public readonly image?: string,
   ) {}
 
   static create(props: { [key: string]: any }): CreateInstrumentDto {
@@ -17,7 +17,7 @@ export class CreateInstrumentDto {
       props.stringNum,
       props.quant,
       props.category.toUpperCase() as Category,
-      props.image
+      props.image,
     );
   }
 }

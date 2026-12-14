@@ -1,9 +1,9 @@
 import { CartEntity } from '../../src/domain/entities/cart.entity';
 import { CartItemEntity } from '../../src/domain/entities/cart-item.entity';
 import { Role, UserEntity } from '../../src/domain/entities/user.entity';
-import { CartItemRepository } from '../../src/domain/repositories/cart-item.repository';
-import { CartRepository } from '../../src/domain/repositories/cart.repository';
-import { UserRepository } from '../../src/domain/repositories/user.repository';
+import type { CartItemRepository } from '../../src/domain/repositories/cart-item.repository';
+import type { CartRepository } from '../../src/domain/repositories/cart.repository';
+import type { UserRepository } from '../../src/domain/repositories/user.repository';
 import { CustomError } from '../../src/shared/errors/custom.error';
 
 export const ALICE_ID = '11111111-1111-4111-8111-111111111111';
@@ -36,8 +36,7 @@ export const createCartFakes = () => {
   ]);
 
   const cartRepository = {
-    findByUserId: async (userId: string) =>
-      carts.find(cart => cart.userId === userId) ?? null,
+    findByUserId: async (userId: string) => carts.find((cart) => cart.userId === userId) ?? null,
   } as unknown as CartRepository;
 
   const cartItemRepository = {
@@ -77,7 +76,7 @@ export const createUserFakes = () => {
       return user;
     },
     findByEmail: async (email: string) => {
-      const user = [...users.values()].find(candidate => candidate.email === email);
+      const user = [...users.values()].find((candidate) => candidate.email === email);
       if (!user) throw CustomError.badRequest('E-mail ou senha incorretos');
       return user;
     },
@@ -87,7 +86,7 @@ export const createUserFakes = () => {
         id: '44444444-4444-4444-8444-444444444444',
         createdAt: new Date(),
         updatedAt: new Date(),
-      })
+      }),
     ),
     updateById: jest.fn(async (dto: { id: string; values: Record<string, unknown> }) => {
       const user = users.get(dto.id);

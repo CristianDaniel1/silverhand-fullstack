@@ -7,7 +7,7 @@ export class CartItemEntity {
     public cartId: number,
     public instrumentId: number,
     public quantity: number,
-    public instrument?: InstrumentEntity
+    public instrument?: InstrumentEntity,
   ) {}
 
   static fromObject(object: { [key: string]: any }): CartItemEntity {
@@ -22,7 +22,7 @@ export class CartItemEntity {
       cartId,
       instrumentId,
       quantity,
-      instrument ? InstrumentEntity.fromObject(instrument) : undefined
+      instrument ? InstrumentEntity.fromObject(instrument) : undefined,
     );
   }
 

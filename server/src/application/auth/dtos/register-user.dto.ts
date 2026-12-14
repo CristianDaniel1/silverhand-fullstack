@@ -7,7 +7,7 @@ export class RegisterUserDto {
     public readonly zipCode: string,
     public readonly address: string,
     public readonly phoneNumber?: string,
-    public readonly profilePic?: string
+    public readonly profilePic?: string,
   ) {}
 
   static create(props: { [key: string]: any }): RegisterUserDto {
@@ -19,7 +19,7 @@ export class RegisterUserDto {
       props.zipCode,
       props.address,
       props.phoneNumber,
-      props.profilePic
+      props.profilePic,
     );
   }
 }

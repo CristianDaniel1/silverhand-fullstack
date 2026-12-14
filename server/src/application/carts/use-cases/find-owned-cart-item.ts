@@ -1,6 +1,6 @@
-import { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import { CartRepository } from '../../../domain/repositories/cart.repository';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
+import type { CartRepository } from '../../../domain/repositories/cart.repository';
 import { CustomError } from '../../../shared/errors/custom.error';
 
 interface FindOwnedCartItemParams {
@@ -26,8 +26,7 @@ export const findOwnedCartItem = async ({
   const cart = await cartRepository.findByUserId(userId);
   const item = await cartItemRepository.findById(itemId);
 
-  if (!cart || !item || item.cartId !== cart.id)
-    throw CustomError.notFound('Item não encontrado');
+  if (!cart || !item || item.cartId !== cart.id) throw CustomError.notFound('Item não encontrado');
 
   return item;
 };

@@ -16,11 +16,11 @@ export const Header = () => {
   const isHomePage = location.pathname === '/';
   const isPlaceOrderPage = location.pathname === '/fazer-pedido';
 
-  const isOpen = useCartStore(state => state.isOpen);
+  const isOpen = useCartStore((state) => state.isOpen);
   const [isVisible, setIsVisible] = useState(false);
 
   function handleToggleBar() {
-    setIsVisible(prevIsVisible => !prevIsVisible);
+    setIsVisible((prevIsVisible) => !prevIsVisible);
   }
 
   function handleAudio() {
@@ -29,46 +29,41 @@ export const Header = () => {
 
   return (
     <header
-      className={`overflow-x-clip fixed w-full z-50 ${
-        isPlaceOrderPage
-          ? 'bg-white text-secundary/80 shadow-md'
-          : 'bg-secundary text-slate-100'
+      className={`fixed z-50 w-full overflow-x-clip ${
+        isPlaceOrderPage ? 'bg-white text-secundary/80 shadow-md' : 'bg-secundary text-slate-100'
       }`}
     >
-      <div className="flex justify-between gap-4 relative font-semibold tracking-wide items-center h-[65px] lg:h-24 mx-auto my-0 padding-x max-container">
+      <div className="padding-x max-container relative mx-auto my-0 flex h-[65px] items-center justify-between gap-4 font-semibold tracking-wide lg:h-24">
         {isHomePage ? (
-          <a href="#" className="flex items-center gap-2 h-full pt-[4px]">
-            <div className="h-full aspect-video">
+          <a href="#" className="flex h-full items-center gap-2 pt-[4px]">
+            <div className="aspect-video h-full">
               <img
                 src={logo}
                 height={120}
                 width={180}
                 alt="Logo Silverhand Store"
-                className="object-contain h-full"
+                className="h-full object-contain"
               />
             </div>{' '}
           </a>
         ) : (
-          <Link to="/" className="flex items-center gap-2 h-full pt-[4px]">
-            <div className="h-full aspect-video">
+          <Link to="/" className="flex h-full items-center gap-2 pt-[4px]">
+            <div className="aspect-video h-full">
               <img
                 src={isPlaceOrderPage ? logoWhite : logo}
                 height={120}
                 width={180}
                 alt="Logo Silverhand Store"
-                className="object-contain h-full"
+                className="h-full object-contain"
               />
             </div>
           </Link>
         )}
         <div
-          className="hidden sm:block text-xl sm:text-2xl font-merry font-medium"
+          className="hidden font-merry text-xl font-medium sm:block sm:text-2xl"
           onClick={handleAudio}
         >
-          Let's{' '}
-          <span className="text-primary">
-            {isPlaceOrderPage ? 'Buy' : 'Rock'}!
-          </span>
+          Let's <span className="text-primary">{isPlaceOrderPage ? 'Buy' : 'Rock'}!</span>
         </div>
         <div className="flex items-center justify-center gap-2 sm:gap-4">
           <CartButton isVisible={isVisible} onCloseBar={handleToggleBar} />
@@ -77,7 +72,7 @@ export const Header = () => {
             <button
               onClick={handleToggleBar}
               aria-label="abrir e fechar menu"
-              className="z-50 flex text-inherit items-center lg:hidden duration-200 hover:text-primary"
+              className="z-50 flex items-center text-inherit duration-200 hover:text-primary lg:hidden"
             >
               {isVisible ? <CloseIcon /> : <HamburgerIcon />}
             </button>
@@ -85,11 +80,7 @@ export const Header = () => {
         </div>
       </div>
       {!isOpen && isHomePage && (
-        <Navigation
-          isVisible={isVisible}
-          onCloseBar={setIsVisible}
-          onToggleBar={handleToggleBar}
-        />
+        <Navigation isVisible={isVisible} onCloseBar={setIsVisible} onToggleBar={handleToggleBar} />
       )}
     </header>
   );

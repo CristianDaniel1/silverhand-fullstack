@@ -1,4 +1,4 @@
-import { Category } from '../../../domain/entities/instrument.entity';
+import type { Category } from '../../../domain/entities/instrument.entity';
 
 export class PaginationDto {
   constructor(
@@ -6,7 +6,7 @@ export class PaginationDto {
     public readonly limit: number,
     public readonly category?: Category,
     public readonly stringNum?: number,
-    public readonly search?: string
+    public readonly search?: string,
   ) {}
 
   static createFromQuery(query: any): PaginationDto {

@@ -6,8 +6,8 @@ interface BackdropProps {
 export const Backdrop = ({ isOpen, onHideBackdrop }: BackdropProps) => (
   <div
     className={`${
-      !isOpen ? 'hidden hide-backdrop' : 'open-backdrop'
-    }   absolute cart z-[55] bg-black/60 left-0 w-full min-h-full h-full pb-4 top-0`}
+      !isOpen ? 'hide-backdrop hidden' : 'open-backdrop'
+    } cart absolute left-0 top-0 z-[55] h-full min-h-full w-full bg-black/60 pb-4`}
     onClick={onHideBackdrop}
   />
 );

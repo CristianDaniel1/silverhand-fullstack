@@ -8,9 +8,7 @@ export const RegisterUserSchema = z.object({
         required_error: 'Name is required',
       })
       .min(4, 'Name must have at least 4 characters'),
-    email: z
-      .string({ required_error: 'Email is required' })
-      .email('Invalid email address'),
+    email: z.string({ required_error: 'Email is required' }).email('Invalid email address'),
     cpf: z.string({ required_error: 'CPF is required' }),
     phoneNumber: z.string().optional(),
     password: z
@@ -30,9 +28,6 @@ export const RegisterUserSchema = z.object({
       })
       .min(1)
       .max(255),
-    profilePic: z
-      .string()
-      .url('Profile picture must be a valid URL')
-      .optional(),
+    profilePic: z.string().url('Profile picture must be a valid URL').optional(),
   }),
 });

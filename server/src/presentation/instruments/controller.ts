@@ -1,7 +1,7 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
 import { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
-import { InstrumentRepository } from '../../domain/repositories/instrument.repository';
+import type { InstrumentRepository } from '../../domain/repositories/instrument.repository';
 import {
   CreateInstrument,
   DeleteInstrument,
@@ -29,9 +29,9 @@ export class InstrumentController extends ControllerHandleError {
     });
 
     try {
-      const instruments = await new GetInstruments(
-        this.instrumentRepository
-      ).execute(paginationDto);
+      const instruments = await new GetInstruments(this.instrumentRepository).execute(
+        paginationDto,
+      );
       res.json(instruments);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -41,9 +41,7 @@ export class InstrumentController extends ControllerHandleError {
   public getInstrumentById = async (req: Request, res: Response) => {
     const id = +req.params.id;
     try {
-      const instrument = await new GetInstrument(
-        this.instrumentRepository
-      ).execute(id);
+      const instrument = await new GetInstrument(this.instrumentRepository).execute(id);
       res.json(instrument);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -54,9 +52,9 @@ export class InstrumentController extends ControllerHandleError {
     const instrumentDto = CreateInstrumentDto.create(req.body);
 
     try {
-      const instrument = await new CreateInstrument(
-        this.instrumentRepository
-      ).execute(instrumentDto);
+      const instrument = await new CreateInstrument(this.instrumentRepository).execute(
+        instrumentDto,
+      );
       res.status(201).json(instrument);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -72,9 +70,9 @@ export class InstrumentController extends ControllerHandleError {
     });
 
     try {
-      const instrument = await new UpdateInstrument(
-        this.instrumentRepository
-      ).execute(updatedInstrumentDto);
+      const instrument = await new UpdateInstrument(this.instrumentRepository).execute(
+        updatedInstrumentDto,
+      );
       res.json(instrument);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -85,9 +83,7 @@ export class InstrumentController extends ControllerHandleError {
     const id = +req.params.id;
 
     try {
-      const instrument = await new DeleteInstrument(
-        this.instrumentRepository
-      ).execute(id);
+      const instrument = await new DeleteInstrument(this.instrumentRepository).execute(id);
       res.json(instrument);
     } catch (error: unknown) {
       this.handleError(res, error);

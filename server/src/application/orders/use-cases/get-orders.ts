@@ -1,5 +1,5 @@
-import { OrderEntity } from '../../../domain/entities/order.entity';
-import { OrderRepository } from '../../../domain/repositories/order.repository';
+import type { OrderEntity } from '../../../domain/entities/order.entity';
+import type { OrderRepository } from '../../../domain/repositories/order.repository';
 
 export interface GetOrdersUseCase {
   execute(): Promise<OrderEntity[]>;

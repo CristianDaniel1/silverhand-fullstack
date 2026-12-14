@@ -19,12 +19,12 @@ export const PasswordInput = ({
   const [passwordIsVisible, setPasswordIsVisible] = useState(false);
 
   function handleTogglePassword() {
-    setPasswordIsVisible(prevState => !prevState);
+    setPasswordIsVisible((prevState) => !prevState);
   }
 
   return (
-    <div className="py-4 relative">
-      <label htmlFor={id} className="block font-medium pb-[2px]">
+    <div className="relative py-4">
+      <label htmlFor={id} className="block pb-[2px] font-medium">
         {label}
       </label>
       <input
@@ -33,15 +33,15 @@ export const PasswordInput = ({
         required={isRequired}
         {...props}
         type={`${passwordIsVisible ? 'text' : 'password'}`}
-        className={`px-2 py-3 w-full text-secundary border-b border-b-secundary  ${
+        className={`w-full border-b border-b-secundary px-2 py-3 text-secundary ${
           isInValid
-            ? 'is-invalid focus-visible:outline focus:outline-red-700'
-            : 'focus-visible:outline focus:outline-neutral-600'
+            ? 'is-invalid focus:outline-red-700 focus-visible:outline'
+            : 'focus:outline-neutral-600 focus-visible:outline'
         }`}
       />
       <button
         type="button"
-        className="absolute block border-none right-4 top-1/2 text-secundary/80 xs:hover:text-primary duration-200 active:text-primary"
+        className="absolute right-4 top-1/2 block border-none text-secundary/80 duration-200 active:text-primary xs:hover:text-primary"
         onClick={handleTogglePassword}
       >
         {passwordIsVisible ? <EyeSlashIcon /> : <EyeIcon />}

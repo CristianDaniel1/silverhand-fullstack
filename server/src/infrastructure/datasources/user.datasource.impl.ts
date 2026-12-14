@@ -1,7 +1,7 @@
-import { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
 import { prisma } from '../../data/postgres';
-import { UserDatasource } from '../../domain/datasources/user.datasource';
+import type { UserDatasource } from '../../domain/datasources/user.datasource';
 import { UserEntity } from '../../domain/entities/user.entity';
 import { CustomError } from '../../shared/errors/custom.error';
 
@@ -13,8 +13,7 @@ export class UserDatasourceImpl implements UserDatasource {
       },
     });
 
-    if (usersExists)
-      throw CustomError.conflict(`Já existe um usuário com esses dados`);
+    if (usersExists) throw CustomError.conflict(`Já existe um usuário com esses dados`);
 
     const user = await prisma.user.create({
       data: registerUserDto,
@@ -26,7 +25,7 @@ export class UserDatasourceImpl implements UserDatasource {
   async getAll(): Promise<UserEntity[]> {
     const users = await prisma.user.findMany();
 
-    return users.map(user => UserEntity.fromObject(user));
+    return users.map((user) => UserEntity.fromObject(user));
   }
 
   async findById(id: string): Promise<UserEntity> {
@@ -34,8 +33,7 @@ export class UserDatasourceImpl implements UserDatasource {
       where: { id },
     });
 
-    if (!user)
-      throw CustomError.notFound(`Usuário com id ${id} não foi encontrado`);
+    if (!user) throw CustomError.notFound(`Usuário com id ${id} não foi encontrado`);
 
     return UserEntity.fromObject(user);
   }
@@ -74,9 +72,7 @@ export class UserDatasourceImpl implements UserDatasource {
       const existingEmail = await prisma.user.findUnique({ where: { email } });
 
       if (existingEmail) {
-        throw CustomError.conflict(
-          `Já existe um usuário com o e-mail ${email}`
-        );
+        throw CustomError.conflict(`Já existe um usuário com o e-mail ${email}`);
       }
     }
 
@@ -106,11 +102,7 @@ export class UserDatasourceImpl implements UserDatasource {
     return UserEntity.fromObject(deleted);
   }
 
-  async updateResetTokenByEmail(
-    email: string,
-    token: string,
-    expiresAt: Date
-  ): Promise<void> {
+  async updateResetTokenByEmail(email: string, token: string, expiresAt: Date): Promise<void> {
     await prisma.user.update({
       where: { email },
       data: {

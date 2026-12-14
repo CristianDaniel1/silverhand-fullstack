@@ -1,25 +1,21 @@
-import { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
-import { PaginationDto } from '../../application/instruments/dtos/pagination.dto';
-import { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
+import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
+import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto';
+import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
 import { prisma } from '../../data/postgres';
-import { InstrumentDatasource } from '../../domain/datasources/instrument.datasource';
+import type { InstrumentDatasource } from '../../domain/datasources/instrument.datasource';
 import { InstrumentEntity } from '../../domain/entities/instrument.entity';
-import { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto';
+import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto';
 import { CustomError } from '../../shared/errors/custom.error';
-import { Prisma } from '../../../generated/prisma';
+import type { Prisma } from '../../../generated/prisma';
 
 export class InstrumentDatasourceImpl implements InstrumentDatasource {
-  async create(
-    createInstrumentDto: CreateInstrumentDto
-  ): Promise<InstrumentEntity> {
+  async create(createInstrumentDto: CreateInstrumentDto): Promise<InstrumentEntity> {
     const instrumentExists = await prisma.instrument.findFirst({
       where: { name: createInstrumentDto.name },
     });
 
     if (instrumentExists)
-      throw CustomError.conflict(
-        `O instrumento com o nome ${createInstrumentDto.name} já existe`
-      );
+      throw CustomError.conflict(`O instrumento com o nome ${createInstrumentDto.name} já existe`);
 
     const instrument = await prisma.instrument.create({
       data: createInstrumentDto,
@@ -28,9 +24,7 @@ export class InstrumentDatasourceImpl implements InstrumentDatasource {
     return InstrumentEntity.fromObject(instrument);
   }
 
-  async getAll(
-    paginationDto: PaginationDto
-  ): Promise<PaginationResponseDto<InstrumentEntity>> {
+  async getAll(paginationDto: PaginationDto): Promise<PaginationResponseDto<InstrumentEntity>> {
     const { page, limit, category, stringNum, search } = paginationDto;
 
     const where: Prisma.InstrumentWhereInput = {
@@ -71,15 +65,12 @@ export class InstrumentDatasourceImpl implements InstrumentDatasource {
       where: { id },
     });
 
-    if (!instrument)
-      throw CustomError.notFound(`Instrumento com id ${id} não foi encontrado`);
+    if (!instrument) throw CustomError.notFound(`Instrumento com id ${id} não foi encontrado`);
 
     return InstrumentEntity.fromObject(instrument);
   }
 
-  async updateById(
-    updateInstrumentDto: UpdateInstrumentDto
-  ): Promise<InstrumentEntity> {
+  async updateById(updateInstrumentDto: UpdateInstrumentDto): Promise<InstrumentEntity> {
     const { id, values } = updateInstrumentDto;
 
     const instrument = await this.findById(id);
@@ -91,7 +82,7 @@ export class InstrumentDatasourceImpl implements InstrumentDatasource {
 
       if (existing) {
         throw CustomError.conflict(
-          `Já existe um instrumento com o nome ${updateInstrumentDto.name}, o nome precisa ser único`
+          `Já existe um instrumento com o nome ${updateInstrumentDto.name}, o nome precisa ser único`,
         );
       }
     }

@@ -1,6 +1,6 @@
-import { Request, Response } from 'express';
-import { CartItemRepository } from '../../domain/repositories/cart-item.repository';
-import { CartRepository } from '../../domain/repositories/cart.repository';
+import type { Request, Response } from 'express';
+import type { CartItemRepository } from '../../domain/repositories/cart-item.repository';
+import type { CartRepository } from '../../domain/repositories/cart.repository';
 import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
 import { AddToCart } from '../../application/carts/use-cases/add-to-cart';
 import { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto';
@@ -13,7 +13,7 @@ import { DeleteCart } from '../../application/carts/use-cases/delete-cart';
 export class CartController extends ControllerHandleError {
   constructor(
     private readonly cartRepository: CartRepository,
-    private readonly cartItemRepository: CartItemRepository
+    private readonly cartItemRepository: CartItemRepository,
   ) {
     super();
   }
@@ -23,10 +23,10 @@ export class CartController extends ControllerHandleError {
     const dto = CreateCartItemDto.create(req.body);
 
     try {
-      const cartItem = await new AddToCart(
-        this.cartRepository,
-        this.cartItemRepository
-      ).execute(dto, loggedUser!.id);
+      const cartItem = await new AddToCart(this.cartRepository, this.cartItemRepository).execute(
+        dto,
+        loggedUser!.id,
+      );
       res.status(201).json(cartItem);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -37,9 +37,7 @@ export class CartController extends ControllerHandleError {
     const loggedUser = req.user;
 
     try {
-      const items = await new GetCartitems(this.cartRepository).execute(
-        loggedUser!.id
-      );
+      const items = await new GetCartitems(this.cartRepository).execute(loggedUser!.id);
       res.json(items);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -54,7 +52,7 @@ export class CartController extends ControllerHandleError {
     try {
       const updatedItem = await new UpdateCartItem(
         this.cartItemRepository,
-        this.cartRepository
+        this.cartRepository,
       ).execute(dto, loggedUser!.id);
       res.json(updatedItem);
     } catch (error: unknown) {
@@ -69,7 +67,7 @@ export class CartController extends ControllerHandleError {
     try {
       const deletedItem = await new DeleteCartItem(
         this.cartItemRepository,
-        this.cartRepository
+        this.cartRepository,
       ).execute(id, loggedUser!.id);
       res.json(deletedItem);
     } catch (error: unknown) {

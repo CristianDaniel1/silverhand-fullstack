@@ -14,60 +14,48 @@ import { Button } from '../ui/Button.tsx';
 export const ShopContainer = () => {
   const [searchTerm, setSearchTerm] = useState<string | undefined>();
 
-  const category = useFilterStore(state => state.category);
-  const stringNum = useFilterStore(state => state.stringNum);
-  const {
-    instruments,
-    fetchNextPage,
-    hasNextPage,
-    isPending,
-    isFetchingNextPage,
-    isError,
-    error,
-  } = useInstruments({
-    category,
-    stringNum,
-    search: searchTerm,
-  });
+  const category = useFilterStore((state) => state.category);
+  const stringNum = useFilterStore((state) => state.stringNum);
+  const { instruments, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isError, error } =
+    useInstruments({
+      category,
+      stringNum,
+      search: searchTerm,
+    });
 
   const instrumentsLength = instruments.length;
   const isFetching = isPending || isFetchingNextPage;
 
   return (
     <>
-      <div className="flex justify-between items-center flex-wrap gap-6 bg-secundary h-28 sm:h-40 md:h-60 relative">
+      <div className="relative flex h-28 flex-wrap items-center justify-between gap-6 bg-secundary sm:h-40 md:h-60">
         <img
           src={img}
           loading="lazy"
           alt="guitarra legal"
-          className="object-cover h-full w-full opacity-40"
+          className="h-full w-full object-cover opacity-40"
         />
-        <h2 className="padding-y font-merry font-light text-2xl sm:text-3xl xl:text-4xl text-center w-full text-white absolute">
+        <h2 className="padding-y absolute w-full text-center font-merry text-2xl font-light text-white sm:text-3xl xl:text-4xl">
           Instrumentos de Cordas
         </h2>
       </div>
-      <section
-        id="shop"
-        className="max-container padding-y padding-x min-h-[80vh]"
-      >
-        <div className="flex flex-col gap-6 flex-wrap lg:flex-row md:justify-between border-b border-b-secundary/10 mb-12 md:pb-8">
+      <section id="shop" className="max-container padding-y padding-x min-h-[80vh]">
+        <div className="mb-12 flex flex-col flex-wrap gap-6 border-b border-b-secundary/10 md:justify-between md:pb-8 lg:flex-row">
           <Search setSearchTerm={setSearchTerm} />
           <Filter currentStringNum={stringNum} currentCateg={category} />
         </div>
         {searchTerm && (
-          <p className="pb-4 text-balance">
+          <p className="text-balance pb-4">
             Pesquisando por <span className="font-medium">{searchTerm}</span>
           </p>
         )}
         {!isFetching && !isError && !instrumentsLength && (
-          <p className="text-xl pb-6">
-            Sem resultados encontrados na sua busca.
-          </p>
+          <p className="pb-6 text-xl">Sem resultados encontrados na sua busca.</p>
         )}
 
         {instrumentsLength > 0 && (
           <ShopList>
-            {instruments.map(instrument => {
+            {instruments.map((instrument) => {
               if (instrument)
                 return (
                   <ShopItem
@@ -95,9 +83,7 @@ export const ShopContainer = () => {
           <ErrorMessage
             title="Erro ao carregar instrumentos"
             className="justify-center"
-            message={
-              error?.message || 'Ocorreu um erro inesperado, volte mais tarde.'
-            }
+            message={error?.message || 'Ocorreu um erro inesperado, volte mais tarde.'}
           />
         )}
         {hasNextPage && !isFetching && !isError && (
