@@ -32,7 +32,11 @@ export class CartRoutes {
       [validateData(IdSchema), validateData(UpdateItemSchema)],
       controller.updateCartItem
     );
-    router.delete('/items/:id', controller.deleteCartItem);
+    router.delete(
+      '/items/:id',
+      [validateData(IdSchema)],
+      controller.deleteCartItem
+    );
     router.delete('/', controller.deleteCart);
 
     return router;

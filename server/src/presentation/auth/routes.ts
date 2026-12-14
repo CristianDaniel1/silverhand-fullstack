@@ -9,6 +9,10 @@ import { AuthMiddleWare } from '../middlewares/auth.middleware';
 import { EmailService } from '../emails/email.service';
 import { RequestPasswordResetSchema } from './schemas/request-password-reset.validator';
 import { ResetPasswordSchema } from './schemas/reset-password.validator';
+import {
+  authRateLimit,
+  passwordResetRateLimit,
+} from '../middlewares/rate-limit.middleware';
 
 export class AuthRoutes {
   static get routes(): Router {
@@ -20,12 +24,17 @@ export class AuthRoutes {
 
     const controller = new AuthController(userRepository, emailService);
 
-    router.post('/login', [validateData(LoginSchema)], controller.loginUser);
-    router.post('/logout', [AuthMiddleWare.validateJWT], controller.logout);
+    router.post(
+      '/login',
+      [authRateLimit, validateData(LoginSchema)],
+      controller.loginUser
+    );
+    // Logout must work even with an expired or invalid token.
+    router.post('/logout', controller.logout);
 
     router.post(
       '/register',
-      [validateData(RegisterUserSchema)],
+      [authRateLimit, validateData(RegisterUserSchema)],
       controller.registerUser
     );
 
@@ -33,13 +42,17 @@ export class AuthRoutes {
 
     router.post(
       '/request-password-reset',
-      [validateData(RequestPasswordResetSchema)],
+      [passwordResetRateLimit, validateData(RequestPasswordResetSchema)],
       controller.requestPasswordReset
     );
 
     router.post(
       '/reset-password',
-      [AuthMiddleWare.validateResetToken, validateData(ResetPasswordSchema)],
+      [
+        passwordResetRateLimit,
+        AuthMiddleWare.validateResetToken,
+        validateData(ResetPasswordSchema),
+      ],
       controller.resetPassword
     );
 

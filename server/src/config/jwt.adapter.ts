@@ -1,10 +1,11 @@
 import jwt, { SignOptions } from 'jsonwebtoken';
 import { JWT_SEED } from './envs';
+import { ACCESS_TOKEN_DURATION } from './auth.constants';
 
 const jwtSeed = JWT_SEED;
 
 export class JwtAdapter {
-  static async generateToken(payload: any, duration: string = '7d') {
+  static async generateToken(payload: any, duration: string = ACCESS_TOKEN_DURATION) {
     return new Promise(resolve => {
       jwt.sign(
         payload,

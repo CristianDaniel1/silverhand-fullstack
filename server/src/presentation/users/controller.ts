@@ -27,9 +27,13 @@ export class UserController extends ControllerHandleError {
 
   public getUserById = async (req: Request, res: Response) => {
     const { id } = req.params;
+    const loggedUser = req.user;
 
     try {
-      const user = await new GetUser(this.userRepository).execute(id);
+      const user = await new GetUser(this.userRepository).execute(
+        id,
+        loggedUser
+      );
       res.json(user);
     } catch (error: unknown) {
       this.handleError(res, error);

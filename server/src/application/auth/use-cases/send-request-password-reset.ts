@@ -1,5 +1,6 @@
 import { Response } from 'express';
 import { CookieParserAdapter } from '../../../config/cookie-parser.adapter';
+import { UserEntity } from '../../../domain/entities/user.entity';
 import { UserRepository } from '../../../domain/repositories/user.repository';
 import { EmailService } from '../../../presentation/emails/email.service';
 import { CustomError } from '../../../shared/errors/custom.error';
@@ -15,10 +16,20 @@ export class RequestPasswordReset implements RequestPasswordResetUseCase {
     private readonly emailService: EmailService
   ) {}
 
-  public async execute(email: string, res: Response): Promise<void> {
-    const user = await this.userRepository.findByEmail(email);
+  private async findUserByEmail(email: string): Promise<UserEntity | null> {
+    try {
+      return await this.userRepository.findByEmail(email);
+    } catch (error) {
+      if (error instanceof CustomError && error.statusCode < 500) return null;
+      throw error;
+    }
+  }
 
-    if (!user) throw CustomError.notFound('Usuário não encontrado');
+  public async execute(email: string, res: Response): Promise<void> {
+    const user = await this.findUserByEmail(email);
+
+    // Unknown e-mails get the same response as known ones, so accounts cannot be enumerated.
+    if (!user) return;
 
     const resetToken = crypto.randomUUID();
     const expiresAt = new Date(Date.now() + 1000 * 60 * 30);

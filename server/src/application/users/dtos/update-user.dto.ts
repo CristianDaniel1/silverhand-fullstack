@@ -1,5 +1,3 @@
-import { Role } from '../../../domain/entities/user.entity';
-
 export class UpdateUserDto {
   private constructor(
     public readonly id: string,
@@ -9,7 +7,6 @@ export class UpdateUserDto {
     public readonly password?: string,
     public readonly zipCode?: string,
     public readonly address?: string,
-    public readonly role?: Role,
     public readonly phoneNumber?: string,
     public readonly profilePic?: string
   ) {}
@@ -23,7 +20,6 @@ export class UpdateUserDto {
       password: this.password,
       zipCode: this.zipCode,
       address: this.address,
-      role: this.role,
       phoneNumber: this.phoneNumber,
       profilePic: this.profilePic,
     };
@@ -33,6 +29,7 @@ export class UpdateUserDto {
     );
   }
 
+  // `role` is deliberately not accepted: role changes need a dedicated admin flow.
   static create(props: { [key: string]: any }): UpdateUserDto {
     return new UpdateUserDto(
       props.id,
@@ -42,7 +39,6 @@ export class UpdateUserDto {
       props.password,
       props.zipCode,
       props.address,
-      props.role,
       props.phoneNumber,
       props.profilePic
     );

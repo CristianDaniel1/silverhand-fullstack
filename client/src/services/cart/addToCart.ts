@@ -5,12 +5,9 @@ import { CartItem } from '../../types';
 
 export const addToCart = async ({ instrumentId }: { instrumentId: number }) => {
   try {
-    const response: AxiosResponse<CartItem> = await axiosInstance.post(
-      'cart/items',
-      {
-        instrumentId,
-      }
-    );
+    const response: AxiosResponse<CartItem> = await axiosInstance.post('cart/items', {
+      instrumentId,
+    });
 
     return response.data;
   } catch (error) {

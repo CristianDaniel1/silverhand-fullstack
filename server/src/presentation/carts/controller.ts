@@ -48,12 +48,14 @@ export class CartController extends ControllerHandleError {
 
   public updateCartItem = async (req: Request, res: Response) => {
     const id = +req.params.id;
+    const loggedUser = req.user;
     const dto = UpdateCartItemDto.create({ ...req.body, id });
 
     try {
       const updatedItem = await new UpdateCartItem(
-        this.cartItemRepository
-      ).execute(dto);
+        this.cartItemRepository,
+        this.cartRepository
+      ).execute(dto, loggedUser!.id);
       res.json(updatedItem);
     } catch (error: unknown) {
       this.handleError(res, error);
@@ -62,11 +64,13 @@ export class CartController extends ControllerHandleError {
 
   public deleteCartItem = async (req: Request, res: Response) => {
     const id = +req.params.id;
+    const loggedUser = req.user;
 
     try {
       const deletedItem = await new DeleteCartItem(
-        this.cartItemRepository
-      ).execute(id);
+        this.cartItemRepository,
+        this.cartRepository
+      ).execute(id, loggedUser!.id);
       res.json(deletedItem);
     } catch (error: unknown) {
       this.handleError(res, error);

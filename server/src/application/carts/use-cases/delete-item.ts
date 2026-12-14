@@ -1,17 +1,25 @@
 import { CartItemEntity } from '../../../domain/entities/cart-item.entity';
 import { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
+import { CartRepository } from '../../../domain/repositories/cart.repository';
+import { findOwnedCartItem } from './find-owned-cart-item';
 
 export interface DeleteCartItemUseCase {
-  execute(id: number): Promise<CartItemEntity>;
+  execute(id: number, userId: string): Promise<CartItemEntity>;
 }
 
 export class DeleteCartItem implements DeleteCartItemUseCase {
-  constructor(private readonly cartItemRepository: CartItemRepository) {}
+  constructor(
+    private readonly cartItemRepository: CartItemRepository,
+    private readonly cartRepository: CartRepository
+  ) {}
 
-  async execute(id: number): Promise<CartItemEntity> {
-    const existingItem = await this.cartItemRepository.findById(id);
-    if (!existingItem) throw CustomError.notFound('Item não encontrado');
+  async execute(id: number, userId: string): Promise<CartItemEntity> {
+    await findOwnedCartItem({
+      itemId: id,
+      userId,
+      cartRepository: this.cartRepository,
+      cartItemRepository: this.cartItemRepository,
+    });
 
     return this.cartItemRepository.deleteById(id);
   }

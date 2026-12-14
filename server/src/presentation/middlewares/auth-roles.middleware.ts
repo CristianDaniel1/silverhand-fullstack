@@ -5,9 +5,15 @@ export class AuthRolesMiddleware {
   static authorizeRoles(...allowedRoles: Role[]) {
     return (req: Request, res: Response, next: NextFunction) => {
       const user = req.user;
-      if (user && !allowedRoles.includes(user.role)) {
+
+      if (!user) {
+        return res.status(401).json({ error: 'Unauthorized - No user' });
+      }
+
+      if (!allowedRoles.includes(user.role)) {
         return res.status(403).json({ error: 'Acesso negado' });
       }
+
       next();
     };
   }

@@ -1,11 +1,49 @@
+import { existsSync } from 'node:fs';
 import { z } from 'zod';
+
+const DEFAULT_ACCEPTED_ORIGINS = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+
+/**
+ * Parses the accepted origins, given as a JSON array or a comma-separated list.
+ * Stray wrapping quotes and a trailing semicolon (left by older templates) are tolerated.
+ */
+const parseOrigins = (rawOrigins: string): string[] => {
+  const cleaned = rawOrigins
+    .trim()
+    .replace(/;$/, '')
+    .replace(/^'(.*)'$/, '$1');
+
+  if (cleaned.startsWith('[')) return JSON.parse(cleaned);
+
+  return cleaned
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+};
 
 const envSchema = z.object({
   PORT: z.number({ coerce: true }).default(3000),
   PUBLIC_PATH: z.string().default('public'),
   ACCEPTED_ORIGINS: z
     .string()
-    .default('["http://localhost:3000","http://localhost:5173"]'),
+    .optional()
+    .transform((rawOrigins, context) => {
+      if (!rawOrigins) return DEFAULT_ACCEPTED_ORIGINS;
+
+      try {
+        return z.array(z.string().url()).parse(parseOrigins(rawOrigins));
+      } catch {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          message:
+            'ACCEPTED_ORIGINS must be a JSON array or a comma-separated list of URLs',
+        });
+        return z.NEVER;
+      }
+    }),
   POSTGRES_URL: z.string(),
   POSTGRES_USER: z.string().default('postgres'),
   POSTGRES_PORT: z.number({ coerce: true }).default(5432),
@@ -21,7 +59,8 @@ const envSchema = z.object({
   NODE_ENV: z.string(),
 });
 
-process.loadEnvFile();
+// Tests run inside Jest's sandboxed process.env and load .env.test in setupTests.ts.
+if (process.env.NODE_ENV !== 'test' && existsSync('.env')) process.loadEnvFile();
 
 const { success, error, data } = envSchema.safeParse(process.env);
 

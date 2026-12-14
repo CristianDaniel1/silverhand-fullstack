@@ -1,12 +1,18 @@
-import { Response } from 'express';
+import { CookieOptions, Response } from 'express';
 import { NODE_ENV } from './envs';
+import { ACCESS_TOKEN_COOKIE, ACCESS_TOKEN_MAX_AGE_MS } from './auth.constants';
+
+const baseCookieOptions = (): CookieOptions => ({
+  httpOnly: true,
+  sameSite: 'strict',
+  secure: NODE_ENV === 'production',
+});
 
 export class CookieParserAdapter {
   static generateCookie(token: string, res: Response) {
-    res.cookie('access_token', token, {
-      httpOnly: true,
-      sameSite: 'strict',
-      secure: NODE_ENV === 'production',
+    res.cookie(ACCESS_TOKEN_COOKIE, token, {
+      ...baseCookieOptions(),
+      maxAge: ACCESS_TOKEN_MAX_AGE_MS,
     });
   }
 
@@ -19,10 +25,13 @@ export class CookieParserAdapter {
     }
   ) {
     res.cookie(name, token, {
-      httpOnly: true,
-      sameSite: 'strict',
-      secure: NODE_ENV === 'production',
+      ...baseCookieOptions(),
       maxAge: options.maxAge,
     });
+  }
+
+  /** Clears a cookie using the same attributes it was created with. */
+  static clearCookie(name: string, res: Response) {
+    res.clearCookie(name, baseCookieOptions());
   }
 }

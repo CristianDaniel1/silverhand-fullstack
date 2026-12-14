@@ -5,11 +5,12 @@ import { UserRoutes } from './users/routes';
 import { AuthMiddleWare } from './middlewares/auth.middleware';
 import { CartRoutes } from './carts/routes';
 import { OrderRoutes } from './orders/routes';
+import { API_PREFIX } from './api-prefix';
 
 export class AppRoutes {
   static get routes(): Router {
     const router = Router();
-    const endpoint = '/silverhand/api';
+    const endpoint = API_PREFIX;
 
     router.use(`${endpoint}/instruments`, InstrumentRoutes.routes);
     router.use(`${endpoint}/auth`, AuthRoutes.routes);

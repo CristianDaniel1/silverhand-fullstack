@@ -1,14 +1,19 @@
+import { Role, UserEntity } from '../../../domain/entities/user.entity';
 import { UserRepository } from '../../../domain/repositories/user.repository';
 import { UserResponseDto } from '../dtos/user-response.dto';
+import { CustomError } from '../../../shared/errors/custom.error';
 
 export interface GetUserUseCase {
-  execute(id: string): Promise<UserResponseDto>;
+  execute(id: string, loggedUser?: UserEntity): Promise<UserResponseDto>;
 }
 
 export class GetUser implements GetUserUseCase {
   constructor(private readonly repository: UserRepository) {}
 
-  async execute(id: string): Promise<UserResponseDto> {
+  async execute(id: string, loggedUser?: UserEntity): Promise<UserResponseDto> {
+    if (loggedUser?.role !== Role.ADMIN && loggedUser?.id !== id)
+      throw CustomError.forbidden('Ação não permitida');
+
     const user = await this.repository.findById(id);
     return UserResponseDto.fromEntity(user);
   }

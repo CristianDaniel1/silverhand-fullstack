@@ -1,18 +1,29 @@
 import { CartItemEntity } from '../../../domain/entities/cart-item.entity';
 import { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
+import { CartRepository } from '../../../domain/repositories/cart.repository';
 import { UpdateCartItemDto } from '../dtos/update-cart-item.dtos';
+import { findOwnedCartItem } from './find-owned-cart-item';
 
 export interface UpdateCartItemUseCase {
-  execute(dto: UpdateCartItemDto): Promise<CartItemEntity>;
+  execute(dto: UpdateCartItemDto, userId: string): Promise<CartItemEntity>;
 }
 
 export class UpdateCartItem implements UpdateCartItemUseCase {
-  constructor(private readonly cartItemRepository: CartItemRepository) {}
+  constructor(
+    private readonly cartItemRepository: CartItemRepository,
+    private readonly cartRepository: CartRepository
+  ) {}
 
-  async execute(dto: UpdateCartItemDto): Promise<CartItemEntity> {
-    const existingItem = await this.cartItemRepository.findById(dto.id);
-    if (!existingItem) throw CustomError.notFound('Item não encontrado');
+  async execute(
+    dto: UpdateCartItemDto,
+    userId: string
+  ): Promise<CartItemEntity> {
+    const existingItem = await findOwnedCartItem({
+      itemId: dto.id,
+      userId,
+      cartRepository: this.cartRepository,
+      cartItemRepository: this.cartItemRepository,
+    });
 
     const { quantity: quantityDto } = dto;
 

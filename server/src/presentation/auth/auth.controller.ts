@@ -6,6 +6,7 @@ import { RegisterUser } from '../../application/auth/use-cases/register-user';
 import { LoginUserDto } from '../../application/auth/dtos/login-user.dto';
 import { LoginUser } from '../../application/auth/use-cases/login-user';
 import { CookieParserAdapter } from '../../config/cookie-parser.adapter';
+import { ACCESS_TOKEN_COOKIE } from '../../config/auth.constants';
 import { UserResponseDto } from '../../application/users/dtos/user-response.dto';
 import { RequestPasswordReset } from '../../application/auth/use-cases/send-request-password-reset';
 import { ResetPassword } from '../../application/auth/use-cases/reset-password';
@@ -58,15 +59,9 @@ export class AuthController extends ControllerHandleError {
     }
   };
 
-  public logout = async (req: Request, res: Response) => {
-    try {
-      res
-        .clearCookie('access_token')
-        .status(200)
-        .json({ message: 'Deslogado com sucesso.' });
-    } catch (error: unknown) {
-      this.handleError(res, error);
-    }
+  public logout = (req: Request, res: Response) => {
+    CookieParserAdapter.clearCookie(ACCESS_TOKEN_COOKIE, res);
+    res.status(200).json({ message: 'Deslogado com sucesso.' });
   };
 
   public requestPasswordReset = async (req: Request, res: Response) => {
@@ -79,7 +74,10 @@ export class AuthController extends ControllerHandleError {
       ).execute(email, res);
       res
         .status(200)
-        .json({ message: 'E-mail de recuperação enviado com sucesso' });
+        .json({
+          message:
+            'Se o e-mail estiver cadastrado, enviaremos um link de recuperação',
+        });
     } catch (error: unknown) {
       this.handleError(res, error);
     }
