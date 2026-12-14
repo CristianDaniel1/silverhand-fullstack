@@ -26,7 +26,7 @@ export default tseslint.config(
     ignores: [
       '**/dist/**',
       '**/coverage/**',
-      'server/generated/**',
+      'server/src/generated/**',
       'client/public/**',
       '.claude/**',
     ],
@@ -54,15 +54,6 @@ export default tseslint.config(
     files: ['server/**/*.ts', 'scripts/**/*.ts', '*.js'],
     languageOptions: {
       globals: globals.node,
-    },
-  },
-  {
-    files: ['server/tests/**/*.ts', 'server/setupTests.ts'],
-    languageOptions: {
-      globals: { ...globals.node, ...globals.jest },
-    },
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off',
     },
   },
   prettier,

@@ -1,15 +1,15 @@
 import { Router } from 'express';
-import { AuthController } from './auth.controller';
-import { validateData } from '../middlewares/validation-data.middleware';
-import { UserRepositoryImpl } from '../../infrastructure/repositories/user.repository.impl';
-import { UserDatasourceImpl } from '../../infrastructure/datasources/user.datasource.impl';
-import { LoginSchema } from './schemas/login-user.validator';
-import { RegisterUserSchema } from './schemas/register-user.validator';
-import { AuthMiddleWare } from '../middlewares/auth.middleware';
-import { EmailService } from '../emails/email.service';
-import { RequestPasswordResetSchema } from './schemas/request-password-reset.validator';
-import { ResetPasswordSchema } from './schemas/reset-password.validator';
-import { authRateLimit, passwordResetRateLimit } from '../middlewares/rate-limit.middleware';
+import { AuthController } from './auth.controller.ts';
+import { validateData } from '../middlewares/validation-data.middleware.ts';
+import { UserRepositoryImpl } from '../../infrastructure/repositories/user.repository.impl.ts';
+import { UserDatasourceImpl } from '../../infrastructure/datasources/user.datasource.impl.ts';
+import { LoginSchema } from './schemas/login-user.validator.ts';
+import { RegisterUserSchema } from './schemas/register-user.validator.ts';
+import { AuthMiddleWare } from '../middlewares/auth.middleware.ts';
+import { EmailService } from '../emails/email.service.ts';
+import { RequestPasswordResetSchema } from './schemas/request-password-reset.validator.ts';
+import { ResetPasswordSchema } from './schemas/reset-password.validator.ts';
+import { authRateLimit, passwordResetRateLimit } from '../middlewares/rate-limit.middleware.ts';
 
 export class AuthRoutes {
   static get routes(): Router {

@@ -32,7 +32,7 @@ export const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto h-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md px-8 py-8 md:px-14 lg:py-16 xl:w-[40rem]"
+      className="mx-auto h-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md px-8 py-8 md:px-14 lg:py-16 xl:w-160"
     >
       <h2 className="pb-6 text-center font-merry text-4xl">Bem-vindo(a) de volta!</h2>
       <p className="pb-10 text-center">

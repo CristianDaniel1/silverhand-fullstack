@@ -18,7 +18,7 @@ export const RelatedInstruments = ({ instrumentId, currentCategory }: RelatedPro
 
   if (isPending) {
     return (
-      <div className="padding-y flex justify-center">
+      <div className="flex justify-center padding-y">
         <span className="loader"></span>
       </div>
     );
@@ -35,7 +35,7 @@ export const RelatedInstruments = ({ instrumentId, currentCategory }: RelatedPro
   }
 
   return (
-    <section className="max-container padding-x border-t border-t-secundary/20">
+    <section className="max-container border-t border-t-secundary/20 padding-x">
       <h2 className="py-14 font-merry text-2xl font-light lg:text-3xl">
         Instrumentos Relacionados
       </h2>
@@ -47,7 +47,7 @@ export const RelatedInstruments = ({ instrumentId, currentCategory }: RelatedPro
           ))}
         </ShopList>
       ) : (
-        <p className="pb-20 pt-6 text-xl font-medium">Sem instrumentos relacionados disponíveis.</p>
+        <p className="pt-6 pb-20 text-xl font-medium">Sem instrumentos relacionados disponíveis.</p>
       )}
     </section>
   );

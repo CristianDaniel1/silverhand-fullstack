@@ -18,8 +18,8 @@ export const Input = ({ label, id, isInValid = false, className = '', ...props }
       {...props}
       className={`w-full border-b border-b-secundary px-2 py-3 text-secundary disabled:border-none disabled:bg-gray-100 ${
         isInValid
-          ? 'is-invalid focus:outline-red-700 focus-visible:outline'
-          : 'focus:outline-neutral-600 focus-visible:outline'
+          ? 'is-invalid focus:outline-red-700 focus-visible:outline-solid'
+          : 'focus:outline-neutral-600 focus-visible:outline-solid'
       }`}
     />
   </div>

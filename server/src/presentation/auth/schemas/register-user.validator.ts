@@ -1,33 +1,24 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
 
 export const RegisterUserSchema = z.object({
   body: z.object({
     name: z
-      .string({
-        invalid_type_error: 'Name must be a string',
-        required_error: 'Name is required',
-      })
+      .string(fieldError('Name is required', 'Name must be a string'))
       .min(4, 'Name must have at least 4 characters'),
-    email: z.string({ required_error: 'Email is required' }).email('Invalid email address'),
-    cpf: z.string({ required_error: 'CPF is required' }),
+    email: z.email(fieldError('Email is required', 'Invalid email address')),
+    cpf: z.string(fieldError('CPF is required')),
     phoneNumber: z.string().optional(),
     password: z
-      .string({
-        invalid_type_error: 'Password must be a string',
-        required_error: 'Password is required',
-      })
+      .string(fieldError('Password is required', 'Password must be a string'))
       .min(6, 'Password must have at least 6 characters'),
     zipCode: z
-      .string({ required_error: 'zipCode is required' })
-      .min(8, 'ZIP code must have exactly 8 digits')
-      .max(8, 'ZIP code must have exactly 8 digits'),
+      .string(fieldError('zipCode is required'))
+      .length(8, 'ZIP code must have exactly 8 digits'),
     address: z
-      .string({
-        invalid_type_error: 'Address must be a string',
-        required_error: 'Address is required',
-      })
+      .string(fieldError('Address is required', 'Address must be a string'))
       .min(1)
       .max(255),
-    profilePic: z.string().url('Profile picture must be a valid URL').optional(),
+    profilePic: z.url('Profile picture must be a valid URL').optional(),
   }),
 });

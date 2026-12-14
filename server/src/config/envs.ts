@@ -22,7 +22,7 @@ const parseOrigins = (rawOrigins: string): string[] => {
 };
 
 const envSchema = z.object({
-  PORT: z.number({ coerce: true }).default(3000),
+  PORT: z.coerce.number().default(3000),
   PUBLIC_PATH: z.string().default('public'),
   ACCEPTED_ORIGINS: z
     .string()
@@ -31,10 +31,10 @@ const envSchema = z.object({
       if (!rawOrigins) return DEFAULT_ACCEPTED_ORIGINS;
 
       try {
-        return z.array(z.string().url()).parse(parseOrigins(rawOrigins));
+        return z.array(z.url()).parse(parseOrigins(rawOrigins));
       } catch {
         context.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'ACCEPTED_ORIGINS must be a JSON array or a comma-separated list of URLs',
         });
         return z.NEVER;
@@ -42,14 +42,14 @@ const envSchema = z.object({
     }),
   POSTGRES_URL: z.string(),
   POSTGRES_USER: z.string().default('postgres'),
-  POSTGRES_PORT: z.number({ coerce: true }).default(5432),
+  POSTGRES_PORT: z.coerce.number().default(5432),
   POSTGRES_PASSWORD: z.string().min(1, 'postgres password is required'),
   POSTGRES_DB: z.string().min(1, 'database name is required'),
   // SMTP host/port (e.g. Mailpit) take precedence over a named service such as gmail.
   MAILER_HOST: z.string().optional(),
-  MAILER_PORT: z.number({ coerce: true }).int().positive().default(1025),
+  MAILER_PORT: z.coerce.number().int().positive().default(1025),
   MAILER_SERVICE: z.string().default(''),
-  MAILER_EMAIL: z.string().email(),
+  MAILER_EMAIL: z.email(),
   MAILER_SECRET_KEY: z.string().default(''),
   CLOUDINARY_API_KEY: z.string(),
   CLOUDINARY_API_SECRET: z.string(),
@@ -58,18 +58,16 @@ const envSchema = z.object({
   NODE_ENV: z.string(),
 });
 
-// Tests run inside Jest's sandboxed process.env and load .env.test in setupTests.ts.
+// Tests load .env.test in tests/setup.ts instead.
 if (process.env.NODE_ENV !== 'test' && existsSync('.env')) process.loadEnvFile();
 
 const { success, error, data } = envSchema.safeParse(process.env);
 
 if (!success) {
-  if (process.env.NODE_ENV !== 'test') {
-    console.error('Error envs:', error.format());
-    process.exit(1);
-  } else {
-    console.warn('Warning: invalid envs during test:', error.format());
-  }
+  console.error('Invalid environment variables:\n' + z.prettifyError(error));
+  // Tests must fail loudly instead of killing the runner.
+  if (process.env.NODE_ENV === 'test') throw error;
+  process.exit(1);
 }
 
 export const {
@@ -91,4 +89,4 @@ export const {
   CLOUDINARY_CLOUD_NAME,
   JWT_SEED,
   NODE_ENV,
-} = data!;
+} = data;

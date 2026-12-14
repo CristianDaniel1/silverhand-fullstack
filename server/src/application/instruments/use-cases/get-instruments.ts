@@ -1,7 +1,7 @@
-import type { InstrumentEntity } from '../../../domain/entities/instrument.entity';
-import type { InstrumentRepository } from '../../../domain/repositories/instrument.repository';
-import type { PaginationResponseDto } from '../dtos/pagination-response.dto';
-import type { PaginationDto } from '../dtos/pagination.dto';
+import type { InstrumentEntity } from '../../../domain/entities/instrument.entity.ts';
+import type { InstrumentRepository } from '../../../domain/repositories/instrument.repository.ts';
+import type { PaginationResponseDto } from '../dtos/pagination-response.dto.ts';
+import type { PaginationDto } from '../dtos/pagination.dto.ts';
 
 export interface GetInstrumentsUseCase {
   execute(paginationDto: PaginationDto): Promise<PaginationResponseDto<InstrumentEntity>>;

@@ -1,10 +1,11 @@
+import { describe, test, expect } from 'vitest';
 import express from 'express';
 import request from 'supertest';
-import { validateData } from '../../src/presentation/middlewares/validation-data.middleware';
-import { AuthRolesMiddleware } from '../../src/presentation/middlewares/auth-roles.middleware';
-import { UpdateUserSchema } from '../../src/presentation/users/schemas/update-user.validator';
-import { Role } from '../../src/domain/entities/user.entity';
-import { testServer } from '../test-server';
+import { validateData } from '../../src/presentation/middlewares/validation-data.middleware.ts';
+import { AuthRolesMiddleware } from '../../src/presentation/middlewares/auth-roles.middleware.ts';
+import { UpdateUserSchema } from '../../src/presentation/users/schemas/update-user.validator.ts';
+import { Role } from '../../src/domain/entities/user.entity.ts';
+import { testServer } from '../test-server.ts';
 
 const API = '/silverhand/api';
 const USER_ID = '11111111-1111-4111-8111-111111111111';

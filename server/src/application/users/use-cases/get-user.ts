@@ -1,8 +1,8 @@
-import type { UserEntity } from '../../../domain/entities/user.entity';
-import { Role } from '../../../domain/entities/user.entity';
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { UserResponseDto } from '../dtos/user-response.dto';
-import { CustomError } from '../../../shared/errors/custom.error';
+import type { UserEntity } from '../../../domain/entities/user.entity.ts';
+import { Role } from '../../../domain/entities/user.entity.ts';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { UserResponseDto } from '../dtos/user-response.dto.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
 
 export interface GetUserUseCase {
   execute(id: string, loggedUser?: UserEntity): Promise<UserResponseDto>;

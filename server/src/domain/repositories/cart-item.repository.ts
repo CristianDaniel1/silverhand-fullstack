@@ -1,6 +1,6 @@
-import type { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto';
-import type { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos';
-import type { CartItemEntity } from '../entities/cart-item.entity';
+import type { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto.ts';
+import type { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos.ts';
+import type { CartItemEntity } from '../entities/cart-item.entity.ts';
 
 export abstract class CartItemRepository {
   abstract create(createCartItemDto: CreateCartItemDto, cartId: number): Promise<CartItemEntity>;

@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { UserController } from './controller';
-import { validateData } from '../middlewares/validation-data.middleware';
+import { UserController } from './controller.ts';
+import { validateData } from '../middlewares/validation-data.middleware.ts';
 
-import { UserDatasourceImpl } from '../../infrastructure/datasources/user.datasource.impl';
-import { UserRepositoryImpl } from '../../infrastructure/repositories/user.repository.impl';
-import { UuidSchema } from '../../shared/schemas/uuid.validator';
-import { UpdateUserSchema } from './schemas/update-user.validator';
-import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware';
-import { Role } from '../../domain/entities/user.entity';
-import { UserSchema } from './schemas/user.validator';
+import { UserDatasourceImpl } from '../../infrastructure/datasources/user.datasource.impl.ts';
+import { UserRepositoryImpl } from '../../infrastructure/repositories/user.repository.impl.ts';
+import { UuidSchema } from '../../shared/schemas/uuid.validator.ts';
+import { UpdateUserSchema } from './schemas/update-user.validator.ts';
+import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware.ts';
+import { Role } from '../../domain/entities/user.entity.ts';
+import { UserSchema } from './schemas/user.validator.ts';
 
 export class UserRoutes {
   static get routes(): Router {

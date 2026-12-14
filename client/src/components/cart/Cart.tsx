@@ -12,7 +12,7 @@ import { useDeleteCart } from '../../hooks/mutations/useDeleteCart.ts';
 import { Link } from 'react-router';
 
 const linkClasses =
-  'px-6 text-center border-2 py-3 rounded bg-primary border-transparent text-secundary sm:hover:bg-white sm:hover:text-primary sm:hover:border-primary sm:active:text-secundary sm:active:bg-primary active:text-primary active:bg-white active:border-primary font-bold tracking-wider duration-200 z-[1] block w-full';
+  'px-6 text-center border-2 py-3 rounded-sm bg-primary border-transparent text-secundary sm:hover:bg-white sm:hover:text-primary sm:hover:border-primary sm:active:text-secundary sm:active:bg-primary active:text-primary active:bg-white active:border-primary font-bold tracking-wider duration-200 z-1 block w-full';
 
 export const Cart = () => {
   const isOpen = useCartStore((state) => state.isOpen);
@@ -35,7 +35,7 @@ export const Cart = () => {
       <section
         className={`${
           !isOpen ? 'hide-cart hidden' : 'open-cart'
-        } cart fixed right-0 top-0 z-[60] h-screen w-full overflow-hidden bg-white px-4 md:w-[34rem] md:px-5 lg:px-10`}
+        } cart fixed top-0 right-0 z-60 h-screen w-full overflow-hidden bg-white px-4 md:w-136 md:px-5 lg:px-10`}
       >
         <CartHeader totalItems={newData?.totalItems || 0} onCloseCart={hideCart} />
         {newData?.items && newData.items?.length > 0 && (
@@ -57,7 +57,7 @@ export const Cart = () => {
                   <span className="text-amber-700">{currencyFormatter(newData.total)}</span>
                 </p>
                 <button
-                  className="flex items-center gap-2 rounded border-2 border-secundary/40 p-2 font-semibold text-secundary/60 duration-300 hover:border-secundary hover:text-secundary"
+                  className="flex items-center gap-2 rounded-sm border-2 border-secundary/40 p-2 font-semibold text-secundary/60 duration-300 hover:border-secundary hover:text-secundary"
                   onClick={handleClearCart}
                   disabled={isPending}
                 >

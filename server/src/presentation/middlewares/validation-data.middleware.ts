@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { AnyZodObject } from 'zod';
+import type { ZodObject } from 'zod';
 import { ZodError } from 'zod';
-import { CustomError } from '../../shared/errors/custom.error';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 type RequestPart = 'body' | 'query' | 'params';
 
@@ -15,9 +15,9 @@ const REQUEST_PARTS: RequestPart[] = ['body', 'query', 'params'];
  * @param schema - Object schema with optional `body`, `query` and `params` keys.
  */
 export const validateData =
-  (schema: AnyZodObject) => async (req: Request, res: Response, next: NextFunction) => {
+  (schema: ZodObject) => async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const parsed = await schema.parseAsync({
+      const parsed: Partial<Record<RequestPart, unknown>> = await schema.parseAsync({
         body: req.body,
         query: req.query,
         params: req.params,

@@ -5,7 +5,7 @@ import {
   MAILER_PORT,
   MAILER_SECRET_KEY,
   MAILER_SERVICE,
-} from '../../config/envs';
+} from '../../config/envs.ts';
 
 export interface SendMailOptions {
   to: string | string[];

@@ -28,12 +28,12 @@ const InstrumentDetails = () => {
   return (
     <>
       <main className="relative overflow-x-clip">
-        <section className="padding-y max-container sm:padding-x">
+        <section className="max-container padding-y sm:padding-x">
           <article className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-20">
             {instrument && (
               <>
                 <DetailsImage key={instrument.id} image={instrument.image} name={instrument.name} />
-                <div className="padding-x py-6 md:py-8 md:pl-0 md:pr-12 lg:py-14 lg:pr-20">
+                <div className="padding-x py-6 md:py-8 md:pr-12 md:pl-0 lg:py-14 lg:pr-20">
                   <div className="grid gap-4 pb-4">
                     <div>
                       <h2 className="text-3xl">{instrument.name}</h2>
@@ -44,10 +44,10 @@ const InstrumentDetails = () => {
                       </div>
                     </div>
                     <div className="py-4">
-                      <div className="text-balance text-lg font-semibold text-secundary/50 line-through">
+                      <div className="text-lg font-semibold text-balance text-secundary/50 line-through">
                         {calculateOriginalPrice(instrument.price)}
                       </div>
-                      <div className="text-balance text-2xl font-semibold text-amber-600 lg:text-3xl">
+                      <div className="text-2xl font-semibold text-balance text-amber-600 lg:text-3xl">
                         {currencyFormatter(instrument.price)}{' '}
                         <span className="text-sm font-medium text-secundary/70">À vista</span>{' '}
                         <span className="text-sm font-medium text-secundary/50">
@@ -65,7 +65,7 @@ const InstrumentDetails = () => {
                       </div>
                       <div className="border border-secundary/20 px-4 py-3">
                         Categoria:{' '}
-                        <span className="font-medium capitalize text-primary">
+                        <span className="font-medium text-primary capitalize">
                           {categoriesObj[instrument.category.toLowerCase()]}
                         </span>
                       </div>

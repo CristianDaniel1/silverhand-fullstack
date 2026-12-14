@@ -1,35 +1,24 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
+
+export const INSTRUMENT_CATEGORIES = ['guitarra', 'contrabaixo', 'violao'] as const;
 
 export const InstrumentSchema = z.object({
   body: z.object({
-    name: z.string({
-      invalid_type_error: 'Name must be a string',
-      required_error: 'Name is required',
-    }),
-    price: z
-      .number({
-        invalid_type_error: 'Price must be a number',
-        required_error: 'Price is required',
-      })
-      .positive(),
+    name: z.string(fieldError('Name is required', 'Name must be a string')),
+    price: z.number(fieldError('Price is required', 'Price must be a number')).positive(),
     stringNum: z
-      .number({
-        invalid_type_error: 'stringNum must be a integer number',
-        required_error: 'stringNum is required',
-      })
+      .number(fieldError('stringNum is required', 'stringNum must be a integer number'))
       .int()
       .positive(),
     quant: z
-      .number({
-        invalid_type_error: 'Quantity must be a integer number',
-        required_error: 'Quantity is required',
-      })
+      .number(fieldError('Quantity is required', 'Quantity must be a integer number'))
       .int()
       .nonnegative(),
     image: z.string().optional(),
-    category: z.enum(['guitarra', 'contrabaixo', 'violao'], {
-      required_error: 'Category is required',
-      invalid_type_error: 'Category must be of type enum category',
-    }),
+    category: z.enum(
+      INSTRUMENT_CATEGORIES,
+      fieldError('Category is required', 'Category must be of type enum category'),
+    ),
   }),
 });

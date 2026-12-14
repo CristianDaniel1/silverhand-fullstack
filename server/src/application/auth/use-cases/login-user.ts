@@ -1,9 +1,9 @@
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
-import { JwtAdapter } from '../../../config/jwt.adapter';
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { UserResponseDto } from '../../users/dtos/user-response.dto';
-import { CustomError } from '../../../shared/errors/custom.error';
-import type { LoginUserDto } from '../dtos/login-user.dto';
+import { BcryptAdapter } from '../../../config/bcrypt.adapter.ts';
+import { JwtAdapter } from '../../../config/jwt.adapter.ts';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { UserResponseDto } from '../../users/dtos/user-response.dto.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
+import type { LoginUserDto } from '../dtos/login-user.dto.ts';
 
 export interface LoginUserUseCase {
   execute(dto: LoginUserDto): Promise<any>;

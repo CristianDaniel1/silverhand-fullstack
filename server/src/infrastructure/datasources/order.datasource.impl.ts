@@ -1,7 +1,7 @@
-import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
-import { prisma } from '../../data/postgres';
-import type { OrderDatasource } from '../../domain/datasources/order.datasource';
-import { OrderEntity } from '../../domain/entities/order.entity';
+import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto.ts';
+import { prisma } from '../../data/postgres/index.ts';
+import type { OrderDatasource } from '../../domain/datasources/order.datasource.ts';
+import { OrderEntity } from '../../domain/entities/order.entity.ts';
 
 export class OrderDatasourceImpl implements OrderDatasource {
   async create(data: CreateOrderInputDto): Promise<OrderEntity> {

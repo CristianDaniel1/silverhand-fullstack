@@ -1,16 +1,16 @@
 import type { Request, Response } from 'express';
-import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import type { UserRepository } from '../../domain/repositories/user.repository';
-import { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import { RegisterUser } from '../../application/auth/use-cases/register-user';
-import { LoginUserDto } from '../../application/auth/dtos/login-user.dto';
-import { LoginUser } from '../../application/auth/use-cases/login-user';
-import { CookieParserAdapter } from '../../config/cookie-parser.adapter';
-import { ACCESS_TOKEN_COOKIE } from '../../config/auth.constants';
-import { UserResponseDto } from '../../application/users/dtos/user-response.dto';
-import { RequestPasswordReset } from '../../application/auth/use-cases/send-request-password-reset';
-import { ResetPassword } from '../../application/auth/use-cases/reset-password';
-import type { EmailService } from '../emails/email.service';
+import { ControllerHandleError } from '../../shared/errors/handle-custom.error.ts';
+import type { UserRepository } from '../../domain/repositories/user.repository.ts';
+import { RegisterUserDto } from '../../application/auth/dtos/register-user.dto.ts';
+import { RegisterUser } from '../../application/auth/use-cases/register-user.ts';
+import { LoginUserDto } from '../../application/auth/dtos/login-user.dto.ts';
+import { LoginUser } from '../../application/auth/use-cases/login-user.ts';
+import { CookieParserAdapter } from '../../config/cookie-parser.adapter.ts';
+import { ACCESS_TOKEN_COOKIE } from '../../config/auth.constants.ts';
+import { UserResponseDto } from '../../application/users/dtos/user-response.dto.ts';
+import { RequestPasswordReset } from '../../application/auth/use-cases/send-request-password-reset.ts';
+import { ResetPassword } from '../../application/auth/use-cases/reset-password.ts';
+import type { EmailService } from '../emails/email.service.ts';
 
 export class AuthController extends ControllerHandleError {
   constructor(

@@ -1,5 +1,5 @@
-import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto';
-import type { CartEntity } from '../entities/cart.entity';
+import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto.ts';
+import type { CartEntity } from '../entities/cart.entity.ts';
 
 export abstract class CartDatasource {
   abstract create(createCartDto: CreateCartDto): Promise<CartEntity>;

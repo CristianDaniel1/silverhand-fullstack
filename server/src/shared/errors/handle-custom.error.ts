@@ -1,5 +1,5 @@
 import type { Response } from 'express';
-import { CustomError } from './custom.error';
+import { CustomError } from './custom.error.ts';
 
 export class ControllerHandleError {
   public handleError = (res: Response, error: unknown) => {

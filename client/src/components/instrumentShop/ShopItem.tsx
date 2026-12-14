@@ -17,17 +17,17 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
   }
 
   return (
-    <li className="relative overflow-clip rounded border border-secundary/10 pb-12">
+    <li className="relative overflow-clip rounded-sm border border-secundary/10 pb-12">
       <Link
         to={`/instrumentos-de-cordas/${slugify(`${name}-${id}`)}`}
-        className="instrument flex h-full flex-col"
+        className="flex h-full instrument flex-col"
       >
         <div className="aspect-square overflow-clip">
           <img
             src={image}
             alt={name}
             loading="lazy"
-            className="img-instrument aspect-square object-cover"
+            className="aspect-square img-instrument object-cover"
           />
         </div>
         <div className="flex flex-1 flex-col justify-between px-3 py-4">
@@ -36,7 +36,7 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
             <div className="text-sm text-secundary/60 line-through">
               {calculateOriginalPrice(price)}
             </div>
-            <div className="text-balance text-xl font-semibold text-amber-700">
+            <div className="text-xl font-semibold text-balance text-amber-700">
               {currencyFormatter(price)}{' '}
               <span className="hidden text-sm font-medium text-secundary/70 xs:inline-block">
                 À vista
@@ -46,7 +46,7 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
         </div>
       </Link>
       <Button
-        className="absolute bottom-4 left-3 right-3 flex items-center justify-center gap-2 text-sm xs:text-base"
+        className="absolute right-3 bottom-4 left-3 flex items-center justify-center gap-2 text-sm xs:text-base"
         onClick={handleAddToCart}
         disabled={isPending}
       >

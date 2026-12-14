@@ -1,7 +1,7 @@
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { UserResponseDto } from '../dtos/user-response.dto';
-import { CreateUserDto } from '../dtos/create-user.dto';
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { UserResponseDto } from '../dtos/user-response.dto.ts';
+import { CreateUserDto } from '../dtos/create-user.dto.ts';
+import { BcryptAdapter } from '../../../config/bcrypt.adapter.ts';
 
 export interface CreateUserUseCase {
   execute(dto: CreateUserDto): Promise<UserResponseDto>;

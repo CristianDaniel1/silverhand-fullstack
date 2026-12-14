@@ -1,4 +1,4 @@
-import type { UserEntity } from '../../domain/entities/user.entity';
+import type { UserEntity } from '../../domain/entities/user.entity.ts';
 
 declare global {
   namespace Express {

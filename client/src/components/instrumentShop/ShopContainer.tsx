@@ -35,17 +35,17 @@ export const ShopContainer = () => {
           alt="guitarra legal"
           className="h-full w-full object-cover opacity-40"
         />
-        <h2 className="padding-y absolute w-full text-center font-merry text-2xl font-light text-white sm:text-3xl xl:text-4xl">
+        <h2 className="absolute w-full padding-y text-center font-merry text-2xl font-light text-white sm:text-3xl xl:text-4xl">
           Instrumentos de Cordas
         </h2>
       </div>
-      <section id="shop" className="max-container padding-y padding-x min-h-[80vh]">
+      <section id="shop" className="max-container min-h-[80vh] padding-x padding-y">
         <div className="mb-12 flex flex-col flex-wrap gap-6 border-b border-b-secundary/10 md:justify-between md:pb-8 lg:flex-row">
           <Search setSearchTerm={setSearchTerm} />
           <Filter currentStringNum={stringNum} currentCateg={category} />
         </div>
         {searchTerm && (
-          <p className="text-balance pb-4">
+          <p className="pb-4 text-balance">
             Pesquisando por <span className="font-medium">{searchTerm}</span>
           </p>
         )}

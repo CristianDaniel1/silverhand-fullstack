@@ -11,8 +11,8 @@ const InstrumentShop = () => (
   <main className="relative overflow-x-clip">
     <div className="min-h-screen">
       <ImageSlider />
-      <section className="padding-y max-container sm:padding-x px-0">
-        <h2 className="underline-visual relative translate-x-3 text-balance pb-5 font-merry text-3xl font-light leading-tight sm:translate-x-0 xl:text-[3rem]">
+      <section className="max-container px-0 padding-y sm:padding-x">
+        <h2 className="underline-visual relative translate-x-3 pb-5 font-merry text-3xl leading-tight font-light text-balance sm:translate-x-0 xl:text-[3rem]">
           Silver<span className="text-primary">Hand</span> Style
         </h2>
         <div className="grid grid-cols-3 gap-2 md:gap-3 lg:gap-6 lg:pt-6">

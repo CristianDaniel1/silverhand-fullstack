@@ -1,7 +1,7 @@
-import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import type { CreateCartItemDto } from '../dtos/create-cart-item.dto';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity.ts';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import type { CreateCartItemDto } from '../dtos/create-cart-item.dto.ts';
 
 export interface AddToCartUseCase {
   execute(dto: CreateCartItemDto, userId: string): Promise<CartItemEntity>;

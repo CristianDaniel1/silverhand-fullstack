@@ -1,10 +1,10 @@
 import type { Response } from 'express';
-import { CookieParserAdapter } from '../../../config/cookie-parser.adapter';
-import type { UserEntity } from '../../../domain/entities/user.entity';
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import type { EmailService } from '../../../presentation/emails/email.service';
-import { CustomError } from '../../../shared/errors/custom.error';
-import { resetPasswordEmail } from '../../../shared/templates/request-password';
+import { CookieParserAdapter } from '../../../config/cookie-parser.adapter.ts';
+import type { UserEntity } from '../../../domain/entities/user.entity.ts';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import type { EmailService } from '../../../presentation/emails/email.service.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
+import { resetPasswordEmail } from '../../../shared/templates/request-password.ts';
 
 export interface RequestPasswordResetUseCase {
   execute(email: string, res: Response): Promise<void>;

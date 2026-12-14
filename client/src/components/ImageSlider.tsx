@@ -25,19 +25,19 @@ export const ImageSlider = () => {
           <img
             src={johnnyImg}
             alt="Johnny Silverhand"
-            className="brightness-animation z-[-1] hidden aspect-video h-full w-full flex-shrink-0 flex-grow-0 bg-black object-cover duration-500 ease-in-out sm:inline-block"
+            className="brightness-animation z-[-1] hidden aspect-video h-full w-full shrink-0 grow-0 bg-black object-cover duration-500 ease-in-out sm:inline-block"
             style={{ translate: `${-100 * imageIndex}%` }}
           />
           <img
             src={johnnyImgMobile}
             alt="Johnny Silverhand Mobile"
-            className="brightness-animation z-[-1] aspect-video h-full w-full flex-shrink-0 flex-grow-0 bg-black object-cover duration-500 ease-in-out sm:hidden"
+            className="brightness-animation z-[-1] aspect-video h-full w-full shrink-0 grow-0 bg-black object-cover duration-500 ease-in-out sm:hidden"
             style={{ translate: `${-100 * imageIndex}%` }}
           />
         </>
       )}
       {isPending && (
-        <div className="z-[-1] aspect-video h-full w-full flex-shrink-0 flex-grow-0 bg-black object-cover"></div>
+        <div className="z-[-1] aspect-video h-full w-full shrink-0 grow-0 bg-black object-cover"></div>
       )}
       {!isPending &&
         images.map((image) => (
@@ -45,7 +45,7 @@ export const ImageSlider = () => {
             key={image.id}
             src={image.img}
             alt={image.alt}
-            className="z-[-1] aspect-video h-full w-full flex-shrink-0 flex-grow-0 object-cover duration-500 ease-in-out"
+            className="z-[-1] aspect-video h-full w-full shrink-0 grow-0 object-cover duration-500 ease-in-out"
             style={{ translate: `${-100 * imageIndex}%` }}
           />
         ))}
@@ -65,8 +65,8 @@ export const ImageSlider = () => {
           <CaretRightIcon />
         </button>
       </div>
-      <div className="max-container padding-x absolute bottom-0 left-0 right-0 top-0 z-[-1] grid h-full w-full items-end font-merry">
-        <div className="max-container padding-y w-full">
+      <div className="absolute top-0 right-0 bottom-0 left-0 z-[-1] max-container grid h-full w-full items-end padding-x font-merry">
+        <div className="max-container w-full padding-y">
           <div className="txt-shadow flex animate-[opacity_0.5s_ease-in-out_backwards] justify-end pb-2 text-2xl font-medium text-slate-100 sm:text-4xl">
             Hand's On
           </div>

@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import { OrderDatasourceImpl } from '../../infrastructure/datasources/order.datasource.impl';
-import { OrderRepositoryImpl } from '../../infrastructure/repositories/order.repository.impl';
-import { OrderController } from './controller';
-import { CartDatasourceImpl } from '../../infrastructure/datasources/cart.datasource.impl';
-import { CartRepositoryImpl } from '../../infrastructure/repositories/cart.repository.impl';
-import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware';
-import { Role } from '../../domain/entities/user.entity';
+import { OrderDatasourceImpl } from '../../infrastructure/datasources/order.datasource.impl.ts';
+import { OrderRepositoryImpl } from '../../infrastructure/repositories/order.repository.impl.ts';
+import { OrderController } from './controller.ts';
+import { CartDatasourceImpl } from '../../infrastructure/datasources/cart.datasource.impl.ts';
+import { CartRepositoryImpl } from '../../infrastructure/repositories/cart.repository.impl.ts';
+import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware.ts';
+import { Role } from '../../domain/entities/user.entity.ts';
 
 export class OrderRoutes {
   static get routes(): Router {

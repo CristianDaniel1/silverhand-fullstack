@@ -1,7 +1,7 @@
-import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto';
-import type { CartDatasource } from '../../domain/datasources/cart.datasource';
-import type { CartEntity } from '../../domain/entities/cart.entity';
-import type { CartRepository } from '../../domain/repositories/cart.repository';
+import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto.ts';
+import type { CartDatasource } from '../../domain/datasources/cart.datasource.ts';
+import type { CartEntity } from '../../domain/entities/cart.entity.ts';
+import type { CartRepository } from '../../domain/repositories/cart.repository.ts';
 
 export class CartRepositoryImpl implements CartRepository {
   constructor(private readonly datasource: CartDatasource) {}

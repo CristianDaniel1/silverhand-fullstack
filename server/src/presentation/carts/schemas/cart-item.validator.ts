@@ -1,19 +1,14 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
 
 export const CartItemSchema = z.object({
   body: z.object({
     instrumentId: z
-      .number({
-        invalid_type_error: 'instrument Id must be a number',
-        required_error: 'instrument Id is required',
-      })
+      .number(fieldError('instrument Id is required', 'instrument Id must be a number'))
       .int()
       .nonnegative(),
     quantity: z
-      .number({
-        invalid_type_error: 'Quantity must be a integer number',
-        required_error: 'Quantity is required',
-      })
+      .number(fieldError('Quantity is required', 'Quantity must be a integer number'))
       .int()
       .nonnegative()
       .optional(),

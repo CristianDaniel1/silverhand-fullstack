@@ -1,6 +1,6 @@
-import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
-import type { UserEntity } from '../entities/user.entity';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto.ts';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto.ts';
+import type { UserEntity } from '../entities/user.entity.ts';
 
 export abstract class UserRepository {
   abstract create(registerUserDto: RegisterUserDto): Promise<UserEntity>;

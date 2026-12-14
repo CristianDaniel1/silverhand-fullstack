@@ -8,6 +8,6 @@ export const ItemSkeleton = () => (
     <div className={`mt-3 ${classes} w-[70%]`}></div>
     <div className={`${classes} w-[60%]`}></div>
     <div className={`${classes} w-[80%]`}></div>
-    <div className="skeleton mb-2 mt-4 rounded-md py-6"></div>
+    <div className="skeleton mt-4 mb-2 rounded-md py-6"></div>
   </div>
 );

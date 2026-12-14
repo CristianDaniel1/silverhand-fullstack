@@ -1,7 +1,7 @@
-import { Decimal } from '../../../../generated/prisma/runtime/library';
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import type { OrderRepository } from '../../../domain/repositories/order.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
+import { Decimal } from '@prisma/client/runtime/client';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import type { OrderRepository } from '../../../domain/repositories/order.repository.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
 
 export interface CreateOrderUseCase {
   execute(userId: string): Promise<void>;

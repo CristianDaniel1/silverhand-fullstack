@@ -32,7 +32,7 @@ export const ProfilePic = ({ user }: ProfilePicProps) => {
   }
 
   return (
-    <div className="relative mx-auto mb-8 size-[6.25rem] sm:mx-0 sm:mb-0">
+    <div className="relative mx-auto mb-8 size-25 sm:mx-0 sm:mb-0">
       <img
         src={user.profilePic || selectedImg || profileIcon}
         alt="Foto de perfil"
@@ -40,7 +40,7 @@ export const ProfilePic = ({ user }: ProfilePicProps) => {
       />
       <label
         htmlFor="profile-image"
-        className={`absolute left-0 top-0 h-full w-full cursor-pointer rounded-full p-2 duration-200 ${
+        className={`absolute top-0 left-0 h-full w-full cursor-pointer rounded-full p-2 duration-200 ${
           isPending ? 'animate-pulse' : ''
         }`}
       >

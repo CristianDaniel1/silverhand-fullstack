@@ -1,8 +1,8 @@
-import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto';
-import { prisma } from '../../data/postgres';
-import type { CartDatasource } from '../../domain/datasources/cart.datasource';
-import { CartEntity } from '../../domain/entities/cart.entity';
-import { CustomError } from '../../shared/errors/custom.error';
+import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto.ts';
+import { prisma } from '../../data/postgres/index.ts';
+import type { CartDatasource } from '../../domain/datasources/cart.datasource.ts';
+import { CartEntity } from '../../domain/entities/cart.entity.ts';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export class CartDatasourceImpl implements CartDatasource {
   async getCartItems(id: string): Promise<CartEntity> {

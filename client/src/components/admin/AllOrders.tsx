@@ -21,10 +21,10 @@ const AllOrders = () => {
 
   return (
     <>
-      <h1 className="padding-x w-full bg-white py-8 text-center text-xl font-medium text-secundary/80">
+      <h1 className="w-full bg-white padding-x py-8 text-center text-xl font-medium text-secundary/80">
         Pedidos em Andamento
       </h1>
-      <ul className="padding-x grid grid-cols-2 gap-4">
+      <ul className="grid grid-cols-2 gap-4 padding-x">
         {data &&
           data.map((order) => (
             <li key={order.id} className="custom-shadow rounded-md">
@@ -58,8 +58,8 @@ const AllOrders = () => {
                           className="w-full -translate-y-10 object-contain"
                         />
                       </div>
-                      <div className="col-span-3 grid grid-cols-6 overflow-hidden truncate px-3 text-sm">
-                        <div className="col-span-5 gap-2 overflow-hidden truncate pt-4">
+                      <div className="col-span-3 grid grid-cols-6 truncate overflow-hidden px-3 text-sm">
+                        <div className="col-span-5 gap-2 truncate overflow-hidden pt-4">
                           {item.instrumentName}
                           <div className="pt-2 text-amber-700">
                             {currencyFormatter(item.priceAtOrder)}

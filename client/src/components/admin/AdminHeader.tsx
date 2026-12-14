@@ -14,7 +14,7 @@ export const AdminHeader = () => {
 
   return (
     <header className="fixed z-50 w-full overflow-x-clip bg-white text-secundary/80 shadow-md">
-      <div className="padding-x max-container relative mx-auto my-0 flex h-[65px] items-center justify-between gap-4 font-medium tracking-wide lg:h-24">
+      <div className="relative max-container mx-auto my-0 flex h-[65px] items-center justify-between gap-4 padding-x font-medium tracking-wide lg:h-24">
         <Link to="/" className="flex h-full items-center gap-2 pt-[4px]">
           <div className="aspect-video h-full">
             <img
@@ -44,7 +44,7 @@ export const AdminHeader = () => {
           <li>
             <button
               onClick={handleLogout}
-              className="z-[1] flex items-center justify-center gap-2 rounded border-2 border-transparent bg-primary px-8 py-2 font-bold tracking-wider text-secundary duration-200 active:border-primary active:bg-white active:text-primary sm:hover:border-primary sm:hover:bg-white sm:hover:text-primary sm:active:bg-primary sm:active:text-secundary"
+              className="z-1 flex items-center justify-center gap-2 rounded-sm border-2 border-transparent bg-primary px-8 py-2 font-bold tracking-wider text-secundary duration-200 active:border-primary active:bg-white active:text-primary sm:hover:border-primary sm:hover:bg-white sm:hover:text-primary sm:active:bg-primary sm:active:text-secundary"
             >
               <SignOutIcon />
               Sair

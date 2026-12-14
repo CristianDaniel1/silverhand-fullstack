@@ -1,12 +1,10 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
 
 export const UpdateItemSchema = z.object({
   body: z.object({
     quantity: z
-      .number({
-        invalid_type_error: 'Quantity must be a integer number',
-        required_error: 'Quantity is required',
-      })
+      .number(fieldError('Quantity is required', 'Quantity must be a integer number'))
       .int()
       .optional(),
   }),

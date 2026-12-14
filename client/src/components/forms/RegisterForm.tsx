@@ -33,7 +33,7 @@ export const RegisterForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="z-[2] mx-auto animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-[47rem] md:px-12"
+      className="z-2 mx-auto animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-188 md:px-12"
     >
       <h2 className="pb-6 text-center font-merry text-4xl">Cadastro</h2>
       <p className="pb-10 text-center">
@@ -150,7 +150,7 @@ export const RegisterForm = () => {
           'Cadastrar-se'
         )}
       </Button>
-      <p className="mt-6 text-balance text-center">
+      <p className="mt-6 text-center text-balance">
         Já tem uma conta em SilverHand?{' '}
         <Link
           to="/login"

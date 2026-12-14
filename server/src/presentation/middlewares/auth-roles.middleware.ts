@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { Role } from '../../domain/entities/user.entity';
+import type { Role } from '../../domain/entities/user.entity.ts';
 
 export class AuthRolesMiddleware {
   static authorizeRoles(...allowedRoles: Role[]) {

@@ -42,7 +42,7 @@ export const Search = ({ setSearchTerm }: SearchProps) => {
             type="search"
             name="search"
             placeholder="Pesquisar"
-            className="block w-full border border-secundary/20 bg-transparent px-4 py-2 focus-within:outline focus-within:outline-gray-200"
+            className="block w-full border border-secundary/20 bg-transparent px-4 py-2 focus-within:outline-gray-200 focus-within:outline-solid"
             onChange={handleChange}
           />
           <button

@@ -33,7 +33,7 @@ export const Header = () => {
         isPlaceOrderPage ? 'bg-white text-secundary/80 shadow-md' : 'bg-secundary text-slate-100'
       }`}
     >
-      <div className="padding-x max-container relative mx-auto my-0 flex h-[65px] items-center justify-between gap-4 font-semibold tracking-wide lg:h-24">
+      <div className="relative max-container mx-auto my-0 flex h-[65px] items-center justify-between gap-4 padding-x font-semibold tracking-wide lg:h-24">
         {isHomePage ? (
           <a href="#" className="flex h-full items-center gap-2 pt-[4px]">
             <div className="aspect-video h-full">

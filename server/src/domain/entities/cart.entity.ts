@@ -1,5 +1,5 @@
-import { CartItemEntity } from './cart-item.entity';
-import { CustomError } from '../../shared/errors/custom.error';
+import { CartItemEntity } from './cart-item.entity.ts';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export class CartEntity {
   constructor(

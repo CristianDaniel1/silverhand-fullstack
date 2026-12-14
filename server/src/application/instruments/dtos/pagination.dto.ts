@@ -1,4 +1,4 @@
-import type { Category } from '../../../domain/entities/instrument.entity';
+import type { Category } from '../../../domain/entities/instrument.entity.ts';
 
 export class PaginationDto {
   constructor(

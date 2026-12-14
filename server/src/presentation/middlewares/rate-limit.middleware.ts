@@ -1,5 +1,5 @@
 import { rateLimit } from 'express-rate-limit';
-import { NODE_ENV } from '../../config/envs';
+import { NODE_ENV } from '../../config/envs.ts';
 
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 const ONE_HOUR_MS = 60 * 60 * 1000;

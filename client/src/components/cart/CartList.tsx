@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
 
 export const CartList = ({ children }: { children: ReactNode }) => (
-  <ul className="custom-scroll cart-h-calc mb-4 flex flex-col overflow-y-auto">{children}</ul>
+  <ul className="cart-h-calc mb-4 flex custom-scroll flex-col overflow-y-auto">{children}</ul>
 );

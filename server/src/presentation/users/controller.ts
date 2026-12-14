@@ -1,15 +1,15 @@
 import type { Request, Response } from 'express';
-import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import type { UserRepository } from '../../domain/repositories/user.repository';
-import { CreateUserDto } from '../../application/users/dtos/create-user.dto';
-import { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
+import { ControllerHandleError } from '../../shared/errors/handle-custom.error.ts';
+import type { UserRepository } from '../../domain/repositories/user.repository.ts';
+import { CreateUserDto } from '../../application/users/dtos/create-user.dto.ts';
+import { UpdateUserDto } from '../../application/users/dtos/update-user.dto.ts';
 import {
   CreateUser,
   GetUser,
   GetUsers,
   UpdateUser,
   DeleteUser,
-} from '../../application/users/use-cases';
+} from '../../application/users/use-cases/index.ts';
 
 export class UserController extends ControllerHandleError {
   constructor(private readonly userRepository: UserRepository) {
@@ -26,7 +26,7 @@ export class UserController extends ControllerHandleError {
   };
 
   public getUserById = async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const id = String(req.params.id);
     const loggedUser = req.user;
 
     try {
@@ -49,7 +49,7 @@ export class UserController extends ControllerHandleError {
   };
 
   public updateUser = async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const id = String(req.params.id);
     const loggedUser = req.user;
 
     const updatedUserDto = UpdateUserDto.create({
@@ -66,7 +66,7 @@ export class UserController extends ControllerHandleError {
   };
 
   public deleteUser = async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const id = String(req.params.id);
     const loggedUser = req.user;
 
     try {

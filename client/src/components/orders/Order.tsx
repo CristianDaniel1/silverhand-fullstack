@@ -15,7 +15,7 @@ export const Order = (order: OrderType) => {
     <li className="custom-shadow">
       <button
         onClick={handleToggleCheckItem}
-        className="padding-x grid w-full grid-cols-1 items-center gap-4 py-4 text-left font-medium text-secundary/80 xs:grid-cols-2 sm:py-6"
+        className="grid w-full grid-cols-1 items-center gap-4 padding-x py-4 text-left font-medium text-secundary/80 xs:grid-cols-2 sm:py-6"
       >
         <div className="grid h-full grid-cols-1 items-center">
           <div className="text-emerald-800">{dateFormatter(order.orderedAt)}</div>

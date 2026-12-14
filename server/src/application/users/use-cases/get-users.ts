@@ -1,5 +1,5 @@
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { UserResponseDto } from '../dtos/user-response.dto';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { UserResponseDto } from '../dtos/user-response.dto.ts';
 
 export interface GetUsersUseCase {
   execute(): Promise<UserResponseDto[]>;

@@ -1,6 +1,6 @@
 import cors from 'cors';
-import { ACCEPTED_ORIGINS } from '../../config/envs';
-import { CustomError } from '../../shared/errors/custom.error';
+import { ACCEPTED_ORIGINS } from '../../config/envs.ts';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export const corsMiddleware = ({ acceptedOrigins = ACCEPTED_ORIGINS } = {}) =>
   cors({

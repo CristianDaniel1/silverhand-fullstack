@@ -1,8 +1,9 @@
+import { describe, test, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import request from 'supertest';
-import { testServer } from '../../test-server';
-import { prisma } from '../../../src/data/postgres';
-import { JwtAdapter } from '../../../src/config/jwt.adapter';
-import { BcryptAdapter } from '../../../src/config/bcrypt.adapter';
+import { testServer } from '../../test-server.ts';
+import { prisma } from '../../../src/data/postgres/index.ts';
+import { JwtAdapter } from '../../../src/config/jwt.adapter.ts';
+import { BcryptAdapter } from '../../../src/config/bcrypt.adapter.ts';
 
 const API = '/silverhand/api/instruments';
 

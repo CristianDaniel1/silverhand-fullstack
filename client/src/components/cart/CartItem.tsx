@@ -34,9 +34,7 @@ export const CartItem = ({
 
   return (
     <li className="grid grid-cols-3 overflow-clip rounded-lg border-b border-b-secundary/20 py-6">
-      <div
-        className={`flex items-center justify-center ${mini ? 'h-[8rem]' : 'row-span-2 h-full'}`}
-      >
+      <div className={`flex items-center justify-center ${mini ? 'h-32' : 'row-span-2 h-full'}`}>
         <img
           src={instrument.image}
           alt={instrument.name}
@@ -44,11 +42,11 @@ export const CartItem = ({
         />
       </div>
       <div>
-        <h3 className="mb-3 line-clamp-2 pt-4 font-merry text-sm font-light leading-snug tracking-wide sm:text-base">
+        <h3 className="mb-3 line-clamp-2 pt-4 font-merry text-sm leading-snug font-light tracking-wide sm:text-base">
           {instrument.name}
         </h3>
       </div>
-      <div className="padding-x row-span-2 pt-4 text-sm font-semibold text-secundary sm:text-base">
+      <div className="row-span-2 padding-x pt-4 text-sm font-semibold text-secundary sm:text-base">
         <div className="flex justify-end pb-2">{currencyFormatter(itemTotal)}</div>
         <div className="grid place-items-end gap-4 text-end text-xs font-normal text-secundary/70">
           <div>

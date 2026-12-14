@@ -17,15 +17,15 @@ export const DetailsImage = ({ image, name }: DetailsImageProps) => {
 
   return (
     <div className="relative aspect-square h-full w-full animate-[opacity_0.5s_ease-in-out_backwards] shadow-lg">
-      <div className="absolute left-4 top-4 z-10 flex flex-col gap-2">
+      <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
         <button className={classesBtn} onClick={() => changeImgClick('')}>
           <img src={image} alt={name} className="aspect-square" />
         </button>
         <button className={classesBtn} onClick={() => changeImgClick('instrument-2')}>
-          <img src={image} alt={name} className="instrument-btn-2 aspect-square" />
+          <img src={image} alt={name} className="aspect-square instrument-btn-2" />
         </button>
         <button className={classesBtn} onClick={() => changeImgClick('instrument-3')}>
-          <img src={image} alt={name} className="instrument-btn-3 aspect-square" />
+          <img src={image} alt={name} className="aspect-square instrument-btn-3" />
         </button>
       </div>
       <div className="h-full w-full overflow-clip">

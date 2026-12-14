@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
-const emailSchema = z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido');
+const emailSchema = z.email({
+  error: (issue) => (issue.input === undefined ? 'E-mail é obrigatório' : 'E-mail inválido'),
+});
 
 const passwordSchema = z
-  .string({ required_error: 'Senha é obrigatória' })
+  .string({ error: 'Senha é obrigatória' })
   .min(6, 'Senha precisa ter pelo menos 6 dígitos')
   .max(40, 'Também não exagera né');
 

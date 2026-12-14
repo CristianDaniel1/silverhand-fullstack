@@ -31,17 +31,17 @@ const ForgotPassword = () => {
 
   return (
     <main className="relative min-h-screen">
-      <div className="absolute bottom-0 left-0 right-0 top-0 hidden aspect-video h-full w-full overflow-clip rounded-lg lg:block">
+      <div className="absolute top-0 right-0 bottom-0 left-0 hidden aspect-video h-full w-full overflow-clip rounded-lg lg:block">
         <img src={johnnyImg} alt="Johnny Silverhand" className="h-full w-full object-cover" />
-        <div className="absolute bottom-0 left-0 w-full text-balance pb-10 pt-6 text-center text-2xl text-sky-400">
+        <div className="absolute bottom-0 left-0 w-full pt-6 pb-10 text-center text-2xl text-balance text-sky-400">
           <p>Da próxima, tenta anotar a senha, pode ser?</p>
         </div>
       </div>
-      <div className="max-container absolute right-0 top-0 flex h-full w-full items-center justify-center">
-        <div className="padding-x bg-transparent">
+      <div className="absolute top-0 right-0 max-container flex h-full w-full items-center justify-center">
+        <div className="bg-transparent padding-x">
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mx-auto block animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-8 py-8 md:px-14 lg:py-16 xl:w-[40rem]"
+            className="mx-auto block animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-8 py-8 md:px-14 lg:py-16 xl:w-160"
           >
             <h2 className="pb-6 text-center font-merry text-4xl">
               {isSuccess ? 'E-mail enviado!' : 'Esqueceu a senha?'}

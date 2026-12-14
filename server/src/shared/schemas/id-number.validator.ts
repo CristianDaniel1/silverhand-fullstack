@@ -1,14 +1,8 @@
 import { z } from 'zod';
+import { fieldError } from './field-error.ts';
 
 export const IdSchema = z.object({
   params: z.object({
-    id: z
-      .number({
-        coerce: true,
-        invalid_type_error: 'Id must be a number',
-        required_error: 'Id is required',
-      })
-      .int()
-      .nonnegative(),
+    id: z.coerce.number(fieldError('Id is required', 'Id must be a number')).int().nonnegative(),
   }),
 });

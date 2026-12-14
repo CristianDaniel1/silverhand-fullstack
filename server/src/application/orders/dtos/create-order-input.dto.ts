@@ -1,4 +1,4 @@
-import type { Decimal } from '../../../../generated/prisma/runtime/library';
+import type { Decimal } from '@prisma/client/runtime/client';
 
 export class CreateOrderInputDto {
   constructor(

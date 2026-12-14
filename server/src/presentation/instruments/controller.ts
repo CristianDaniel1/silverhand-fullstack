@@ -1,16 +1,16 @@
 import type { Request, Response } from 'express';
-import { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
-import { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
-import type { InstrumentRepository } from '../../domain/repositories/instrument.repository';
+import { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto.ts';
+import { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto.ts';
+import type { InstrumentRepository } from '../../domain/repositories/instrument.repository.ts';
 import {
   CreateInstrument,
   DeleteInstrument,
   GetInstrument,
   GetInstruments,
   UpdateInstrument,
-} from '../../application/instruments/use-cases';
-import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import { PaginationDto } from '../../application/instruments/dtos/pagination.dto';
+} from '../../application/instruments/use-cases/index.ts';
+import { ControllerHandleError } from '../../shared/errors/handle-custom.error.ts';
+import { PaginationDto } from '../../application/instruments/dtos/pagination.dto.ts';
 
 export class InstrumentController extends ControllerHandleError {
   constructor(private readonly instrumentRepository: InstrumentRepository) {
@@ -39,7 +39,7 @@ export class InstrumentController extends ControllerHandleError {
   };
 
   public getInstrumentById = async (req: Request, res: Response) => {
-    const id = +req.params.id;
+    const id = Number(req.params.id);
     try {
       const instrument = await new GetInstrument(this.instrumentRepository).execute(id);
       res.json(instrument);
@@ -62,7 +62,7 @@ export class InstrumentController extends ControllerHandleError {
   };
 
   public updateInstrument = async (req: Request, res: Response) => {
-    const id = +req.params.id;
+    const id = Number(req.params.id);
 
     const updatedInstrumentDto = UpdateInstrumentDto.create({
       ...req.body,
@@ -80,7 +80,7 @@ export class InstrumentController extends ControllerHandleError {
   };
 
   public deleteInstrument = async (req: Request, res: Response) => {
-    const id = +req.params.id;
+    const id = Number(req.params.id);
 
     try {
       const instrument = await new DeleteInstrument(this.instrumentRepository).execute(id);

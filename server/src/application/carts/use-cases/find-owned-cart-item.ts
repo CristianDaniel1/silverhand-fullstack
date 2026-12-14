@@ -1,7 +1,7 @@
-import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity.ts';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
 
 interface FindOwnedCartItemParams {
   itemId: number;

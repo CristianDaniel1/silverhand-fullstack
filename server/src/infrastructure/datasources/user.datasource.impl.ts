@@ -1,9 +1,9 @@
-import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
-import { prisma } from '../../data/postgres';
-import type { UserDatasource } from '../../domain/datasources/user.datasource';
-import { UserEntity } from '../../domain/entities/user.entity';
-import { CustomError } from '../../shared/errors/custom.error';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto.ts';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto.ts';
+import { prisma } from '../../data/postgres/index.ts';
+import type { UserDatasource } from '../../domain/datasources/user.datasource.ts';
+import { UserEntity } from '../../domain/entities/user.entity.ts';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export class UserDatasourceImpl implements UserDatasource {
   async create(registerUserDto: RegisterUserDto): Promise<UserEntity> {

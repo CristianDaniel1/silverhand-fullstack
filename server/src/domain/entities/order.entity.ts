@@ -1,4 +1,4 @@
-import { OrderItemEntity } from './order-item.entity';
+import { OrderItemEntity } from './order-item.entity.ts';
 
 export enum OrderStatus {
   COMPLETED = 'COMPLETED',

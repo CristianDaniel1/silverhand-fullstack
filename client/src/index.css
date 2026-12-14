@@ -1,92 +1,218 @@
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-.color {
-  color: #fdb24f;
+/* Design tokens. The palette and typography are redesigned in stage 5 (design system). */
+@theme {
+  --color-primary: #ff4949;
+  --color-secundary: #010012;
+  --color-tertiary: #2bbde7;
+
+  --breakpoint-xs: 480px;
+
+  --font-merry: 'Merriweather', serif;
+
+  --animate-underline: underline 0.2s ease-in-out backwards;
+  --animate-slide-up: slide-up 0.5s ease-in-out backwards;
+  --animate-slide-down: slide-down 0.5s ease-in-out backwards;
+  --animate-slide-left: slide-left 0.5s ease-in-out forwards;
+  --animate-slide-right: slide-right 0.5s ease-in-out forwards;
+  --animate-appear-transform: appear-transform 0.5s ease-in-out both;
+  --animate-opacity: opacity 0.3s ease-in-out backwards;
+  --animate-opacity-pulse: opacity-pulse 0.4s ease-in-out backwards;
+}
+
+/* Global so arbitrary values such as animate-[slide-up_0.5s] can use them. */
+@keyframes underline {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes slide-left {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes slide-right {
+  0% {
+    transform: translateX(-10rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  0% {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes slide-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes opacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes opacity-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.75;
+  }
+}
+@keyframes appear-transform {
+  0% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 no longer sets a pointer cursor on buttons; keep the v3 behavior. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility max-container {
+  @apply mx-auto my-0 max-w-7xl;
+}
+
+@utility max-container-2 {
+  @apply mx-auto my-0 max-w-5xl;
+}
+
+@utility max-container-3 {
+  @apply mx-auto my-0 max-w-3xl;
+}
+
+@utility img-instrument {
+  @apply duration-300;
+
+  .instrument:hover & {
+    @apply sm:-translate-y-12 sm:scale-125 sm:opacity-75;
+  }
+}
+
+@utility instrument {
+  @apply duration-300;
+
+  &:hover .img-instrument {
+    @apply sm:-translate-y-12 sm:scale-125 sm:opacity-75;
+  }
+}
+
+@utility instrument-btn-2 {
+  @apply translate-x-4 -translate-y-4 scale-150 rotate-45;
+}
+
+@utility instrument-2 {
+  @apply translate-x-4 -translate-y-4 scale-125 rotate-45;
+}
+
+@utility instrument-btn-3 {
+  @apply -translate-x-5 translate-y-20 scale-[3] rotate-12;
+}
+
+@utility instrument-3 {
+  @apply -translate-x-12 translate-y-80 scale-[2] rotate-12;
+}
+
+@utility padding-x {
+  @apply px-4 md:px-5 lg:px-6;
+}
+
+@utility padding-y {
+  @apply py-18 lg:py-25;
+}
+
+@utility underline-visual {
+  &::before {
+    @apply absolute bottom-4 left-0 h-[3px] w-20 bg-primary content-[''] xl:h-[4px];
+  }
+}
+
+@utility btn-animation {
+  &:hover {
+    @apply bg-primary text-secundary;
+  }
+}
+
+@utility custom-scroll {
+  &::-webkit-scrollbar {
+    @apply w-[0.4rem] bg-neutral-200;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-4xl bg-secundary/40;
+  }
+}
+
+@utility is-valid {
+  @apply border-b border-green-400;
+}
+
+@utility is-invalid {
+  @apply border-b border-transparent outline-2 outline-red-400 outline-solid focus:outline-red-400;
+}
+
+@layer utilities {
+  .color {
+    color: #fdb24f;
+  }
 }
 
 @layer base {
   * {
     @apply m-0 box-border list-none scroll-smooth p-0;
-  }
-}
-
-@layer components {
-  .max-container {
-    @apply mx-auto my-0 max-w-7xl;
-  }
-
-  .max-container-2 {
-    @apply mx-auto my-0 max-w-5xl;
-  }
-
-  .max-container-3 {
-    @apply mx-auto my-0 max-w-3xl;
-  }
-
-  .img-instrument {
-    @apply duration-300;
-  }
-
-  .instrument {
-    @apply duration-300;
-  }
-
-  .instrument:hover .img-instrument {
-    @apply sm:-translate-y-12 sm:scale-125 sm:opacity-75;
-  }
-
-  .instrument-btn-2 {
-    @apply -translate-y-4 translate-x-4 rotate-45 scale-150;
-  }
-
-  .instrument-2 {
-    @apply -translate-y-4 translate-x-4 rotate-45 scale-125;
-  }
-
-  .instrument-btn-3 {
-    @apply -translate-x-5 translate-y-[5rem] rotate-12 scale-[3];
-  }
-
-  .instrument-3 {
-    @apply -translate-x-12 translate-y-[20rem] rotate-12 scale-[2];
-  }
-}
-
-@layer utilities {
-  .padding-x {
-    @apply px-4 md:px-5 lg:px-6;
-  }
-
-  .padding-y {
-    @apply py-[4.5rem] lg:py-[6.25rem];
-  }
-
-  .underline-visual::before {
-    @apply absolute bottom-4 left-0 h-[3px] w-20 bg-primary content-[''] xl:h-[4px];
-  }
-
-  .btn-animation:hover {
-    @apply bg-primary text-secundary;
-  }
-
-  .custom-scroll::-webkit-scrollbar {
-    @apply w-[0.4rem] bg-neutral-200;
-  }
-
-  .custom-scroll::-webkit-scrollbar-thumb {
-    @apply rounded-[2rem] bg-secundary/40;
-  }
-
-  .is-valid {
-    @apply border-b border-green-400;
-  }
-
-  .is-invalid {
-    @apply border-b border-transparent outline outline-2 outline-red-400 focus:outline-red-400;
   }
 }
 

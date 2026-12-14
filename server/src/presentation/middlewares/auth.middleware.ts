@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
-import { JwtAdapter } from '../../config/jwt.adapter';
-import { prisma } from '../../data/postgres';
-import { UserEntity } from '../../domain/entities/user.entity';
+import { JwtAdapter } from '../../config/jwt.adapter.ts';
+import { prisma } from '../../data/postgres/index.ts';
+import { UserEntity } from '../../domain/entities/user.entity.ts';
 
 export class AuthMiddleWare {
   static async validateJWT(req: Request, res: Response, next: NextFunction) {

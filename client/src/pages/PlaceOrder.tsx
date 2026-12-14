@@ -27,7 +27,7 @@ const PlaceOrder = () => {
   if (!isSuccess && (isErrorCart || !data?.items?.length)) {
     return (
       <main className="bg-slate-50 pt-8 sm:pt-12">
-        <div className="padding-y max-container-3 lg:max-container-2 padding-x flex min-h-screen justify-center gap-14 bg-white">
+        <div className="max-container-3 flex min-h-screen justify-center gap-14 bg-white padding-x padding-y lg:max-container-2">
           <div>
             <ErrorMessage
               title={`Carrinho vazio, ${firstNameFormat(userAuth?.name || '')}!`}
@@ -41,7 +41,7 @@ const PlaceOrder = () => {
 
   return (
     <main className="bg-slate-50 pt-8 sm:pt-12">
-      <div className="padding-y max-container-3 lg:max-container-2 padding-x grid min-h-screen grid-cols-1 gap-14 bg-white lg:grid-cols-5">
+      <div className="max-container-3 grid min-h-screen grid-cols-1 gap-14 bg-white padding-x padding-y lg:max-container-2 lg:grid-cols-5">
         <div className="order-3 lg:order-1 lg:col-span-3">
           <section className="border-b border-b-secundary/20 pb-10">
             <h1 className="border-b-2 border-b-secundary/10 pb-6 font-merry text-xl text-secundary/80">
@@ -59,7 +59,7 @@ const PlaceOrder = () => {
             )}
           </section>
           <section>
-            <h2 className="pb-6 pt-10 text-xl font-medium">Instrumentos no carrinho</h2>
+            <h2 className="pt-10 pb-6 text-xl font-medium">Instrumentos no carrinho</h2>
             <ul className="custom-shadow-2 grid gap-3">
               {IsLoadingCart && (
                 <div className="flex justify-center py-8">

@@ -1,5 +1,5 @@
-import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto';
-import type { OrderEntity } from '../entities/order.entity';
+import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto.ts';
+import type { OrderEntity } from '../entities/order.entity.ts';
 
 export abstract class OrderDatasource {
   abstract create(data: CreateOrderInputDto): Promise<OrderEntity>;

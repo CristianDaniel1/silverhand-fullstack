@@ -1,7 +1,7 @@
-import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import { findOwnedCartItem } from './find-owned-cart-item';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity.ts';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import { findOwnedCartItem } from './find-owned-cart-item.ts';
 
 export interface DeleteCartItemUseCase {
   execute(id: number, userId: string): Promise<CartItemEntity>;

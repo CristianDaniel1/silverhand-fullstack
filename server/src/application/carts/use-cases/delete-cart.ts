@@ -1,5 +1,5 @@
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
 
 export interface DeleteCartUseCase {
   execute(userId: string): Promise<void>;

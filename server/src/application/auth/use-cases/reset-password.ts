@@ -1,6 +1,6 @@
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { CustomError } from '../../../shared/errors/custom.error';
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
+import { BcryptAdapter } from '../../../config/bcrypt.adapter.ts';
 
 export interface ResetPasswordUseCase {
   execute(email: string, newPassword: string, token: string): Promise<void>;

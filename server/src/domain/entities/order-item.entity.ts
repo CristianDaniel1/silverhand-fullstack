@@ -1,5 +1,5 @@
-import { Decimal } from '../../../generated/prisma/runtime/library';
-import { CustomError } from '../../shared/errors/custom.error';
+import { Decimal } from '@prisma/client/runtime/client';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export class OrderItemEntity {
   constructor(

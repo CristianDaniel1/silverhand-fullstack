@@ -1,22 +1,24 @@
+import { describe, test, expect, vi } from 'vitest';
+import type { Mock } from 'vitest';
 import type { Response } from 'express';
-import { RequestPasswordReset } from '../../src/application/auth/use-cases/send-request-password-reset';
-import { DeleteCartItem } from '../../src/application/carts/use-cases/delete-item';
-import { UpdateCartItem } from '../../src/application/carts/use-cases/update-item';
-import { UpdateCartItemDto } from '../../src/application/carts/dtos/update-cart-item.dtos';
-import { CreateUserDto } from '../../src/application/users/dtos/create-user.dto';
-import { UpdateUserDto } from '../../src/application/users/dtos/update-user.dto';
-import { CreateUser } from '../../src/application/users/use-cases/create-user';
-import { GetUser } from '../../src/application/users/use-cases/get-user';
-import { UpdateUser } from '../../src/application/users/use-cases/update-user';
-import { BcryptAdapter } from '../../src/config/bcrypt.adapter';
-import { Role } from '../../src/domain/entities/user.entity';
-import type { EmailService } from '../../src/presentation/emails/email.service';
-import { CustomError } from '../../src/shared/errors/custom.error';
-import { ADMIN_ID, ALICE_ID, BOB_ID, createCartFakes, createUserFakes } from '../helpers/fakes';
+import { RequestPasswordReset } from '../../src/application/auth/use-cases/send-request-password-reset.ts';
+import { DeleteCartItem } from '../../src/application/carts/use-cases/delete-item.ts';
+import { UpdateCartItem } from '../../src/application/carts/use-cases/update-item.ts';
+import { UpdateCartItemDto } from '../../src/application/carts/dtos/update-cart-item.dtos.ts';
+import { CreateUserDto } from '../../src/application/users/dtos/create-user.dto.ts';
+import { UpdateUserDto } from '../../src/application/users/dtos/update-user.dto.ts';
+import { CreateUser } from '../../src/application/users/use-cases/create-user.ts';
+import { GetUser } from '../../src/application/users/use-cases/get-user.ts';
+import { UpdateUser } from '../../src/application/users/use-cases/update-user.ts';
+import { BcryptAdapter } from '../../src/config/bcrypt.adapter.ts';
+import { Role } from '../../src/domain/entities/user.entity.ts';
+import type { EmailService } from '../../src/presentation/emails/email.service.ts';
+import { CustomError } from '../../src/shared/errors/custom.error.ts';
+import { ADMIN_ID, ALICE_ID, BOB_ID, createCartFakes, createUserFakes } from '../helpers/fakes.ts';
 
-jest.mock('../../src/config/cloudinary', () => ({
+vi.mock('../../src/config/cloudinary.ts', () => ({
   __esModule: true,
-  default: { uploader: { upload: jest.fn() } },
+  default: { uploader: { upload: vi.fn() } },
 }));
 
 const expectStatus = async (promise: Promise<unknown>, statusCode: number) => {
@@ -133,7 +135,7 @@ describe('User access rules', () => {
       }),
     );
 
-    const [[storedDto]] = (userRepository.create as jest.Mock).mock.calls;
+    const storedDto = (userRepository.create as Mock).mock.calls[0]?.[0];
     expect(storedDto.password).not.toBe('samurai77');
     expect(created).not.toHaveProperty('password');
   });
@@ -141,8 +143,8 @@ describe('User access rules', () => {
 
 describe('Password reset request', () => {
   const createEmailService = () =>
-    ({ sendEmail: jest.fn(async () => true) }) as unknown as EmailService;
-  const createResponse = () => ({ cookie: jest.fn() }) as unknown as Response;
+    ({ sendEmail: vi.fn(async () => true) }) as unknown as EmailService;
+  const createResponse = () => ({ cookie: vi.fn() }) as unknown as Response;
 
   test('an unknown e-mail resolves silently without sending anything', async () => {
     const { userRepository } = createUserFakes();

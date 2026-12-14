@@ -1,14 +1,11 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
 
 export const LoginSchema = z.object({
   body: z.object({
-    email: z.string({ required_error: 'Email is required' }).email('Invalid email address'),
+    email: z.email(fieldError('Email is required', 'Invalid email address')),
     password: z
-      .string({
-        invalid_type_error: 'Password must be a string',
-        required_error: 'Password is required',
-      })
+      .string(fieldError('Password is required', 'Password must be a string'))
       .min(6, 'Password must have at least 6 characters'),
-    role: z.enum(['ADMIN_ROLE', 'USER_ROLE']).optional(),
   }),
 });

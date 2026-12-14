@@ -1,12 +1,10 @@
 import { z } from 'zod';
+import { fieldError } from '../../../shared/schemas/field-error.ts';
 
 export const ResetPasswordSchema = z.object({
   body: z.object({
     newPassword: z
-      .string({
-        invalid_type_error: 'Password must be a string',
-        required_error: 'Password is required',
-      })
+      .string(fieldError('Password is required', 'Password must be a string'))
       .min(6, 'Password must have at least 6 characters'),
   }),
 });

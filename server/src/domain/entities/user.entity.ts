@@ -1,4 +1,4 @@
-import { CustomError } from '../../shared/errors/custom.error';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 export enum Role {
   ADMIN = 'ADMIN_ROLE',

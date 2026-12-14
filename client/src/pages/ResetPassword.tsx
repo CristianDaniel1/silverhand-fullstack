@@ -32,11 +32,11 @@ const ResetPassword = () => {
 
   return (
     <main className="bg-slate-50 pt-8 sm:pt-12">
-      <div className="padding-y max-container-3 lg:max-container-2 padding-x flex min-h-screen justify-center gap-14 bg-white">
+      <div className="max-container-3 flex min-h-screen justify-center gap-14 bg-white padding-x padding-y lg:max-container-2">
         <div>
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="mx-auto block animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-8 py-8 md:px-14 lg:py-16 xl:w-[40rem]"
+            className="mx-auto block animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-8 py-8 md:px-14 lg:py-16 xl:w-160"
           >
             <h2 className="pb-6 text-center font-merry text-4xl">Informe a sua nova senha</h2>
             <p className="pb-10 text-center">

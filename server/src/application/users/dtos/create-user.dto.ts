@@ -1,4 +1,4 @@
-import type { Role } from '../../../domain/entities/user.entity';
+import type { Role } from '../../../domain/entities/user.entity.ts';
 
 export class CreateUserDto {
   private constructor(

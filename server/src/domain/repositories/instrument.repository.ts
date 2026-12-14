@@ -1,8 +1,8 @@
-import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
-import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto';
-import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
-import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto';
-import type { InstrumentEntity } from '../entities/instrument.entity';
+import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto.ts';
+import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto.ts';
+import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto.ts';
+import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto.ts';
+import type { InstrumentEntity } from '../entities/instrument.entity.ts';
 
 export abstract class InstrumentRepository {
   abstract create(createInstrumentDto: CreateInstrumentDto): Promise<InstrumentEntity>;

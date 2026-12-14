@@ -2,8 +2,8 @@ import logo from '../../assets/logo-white.png';
 
 export const AdminFooter = () => (
   <footer className="border-t bg-white py-20 text-secundary/80">
-    <div className="max-container padding-x flex flex-col gap-8 md:block">
-      <div className="order-2 mx-auto w-28 md:ml-auto md:mr-0 md:w-36">
+    <div className="max-container flex flex-col gap-8 padding-x md:block">
+      <div className="order-2 mx-auto w-28 md:mr-0 md:ml-auto md:w-36">
         <img
           src={logo}
           height={120}
@@ -93,7 +93,7 @@ export const AdminFooter = () => (
             </a>
           </li>
         </ul>
-        <p className="text-balance text-center">
+        <p className="text-center text-balance">
           &copy; 2024 SilverHand. Desenvolvido por{' '}
           <span className="font-medium">Cristian Daniel</span>
         </p>

@@ -1,8 +1,8 @@
-import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto';
-import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto';
-import type { UserDatasource } from '../../domain/datasources/user.datasource';
-import type { UserEntity } from '../../domain/entities/user.entity';
-import type { UserRepository } from '../../domain/repositories/user.repository';
+import type { RegisterUserDto } from '../../application/auth/dtos/register-user.dto.ts';
+import type { UpdateUserDto } from '../../application/users/dtos/update-user.dto.ts';
+import type { UserDatasource } from '../../domain/datasources/user.datasource.ts';
+import type { UserEntity } from '../../domain/entities/user.entity.ts';
+import type { UserRepository } from '../../domain/repositories/user.repository.ts';
 
 export class UserRepositoryImpl implements UserRepository {
   constructor(private readonly datasource: UserDatasource) {}

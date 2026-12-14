@@ -35,13 +35,13 @@ export const PasswordInput = ({
         type={`${passwordIsVisible ? 'text' : 'password'}`}
         className={`w-full border-b border-b-secundary px-2 py-3 text-secundary ${
           isInValid
-            ? 'is-invalid focus:outline-red-700 focus-visible:outline'
-            : 'focus:outline-neutral-600 focus-visible:outline'
+            ? 'is-invalid focus:outline-red-700 focus-visible:outline-solid'
+            : 'focus:outline-neutral-600 focus-visible:outline-solid'
         }`}
       />
       <button
         type="button"
-        className="absolute right-4 top-1/2 block border-none text-secundary/80 duration-200 active:text-primary xs:hover:text-primary"
+        className="absolute top-1/2 right-4 block border-none text-secundary/80 duration-200 active:text-primary xs:hover:text-primary"
         onClick={handleTogglePassword}
       >
         {passwordIsVisible ? <EyeSlashIcon /> : <EyeIcon />}

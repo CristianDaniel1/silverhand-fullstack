@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import { InstrumentRoutes } from './instruments/routes';
-import { AuthRoutes } from './auth/routes';
-import { UserRoutes } from './users/routes';
-import { AuthMiddleWare } from './middlewares/auth.middleware';
-import { CartRoutes } from './carts/routes';
-import { OrderRoutes } from './orders/routes';
-import { API_PREFIX } from './api-prefix';
+import { InstrumentRoutes } from './instruments/routes.ts';
+import { AuthRoutes } from './auth/routes.ts';
+import { UserRoutes } from './users/routes.ts';
+import { AuthMiddleWare } from './middlewares/auth.middleware.ts';
+import { CartRoutes } from './carts/routes.ts';
+import { OrderRoutes } from './orders/routes.ts';
+import { API_PREFIX } from './api-prefix.ts';
 
 export class AppRoutes {
   static get routes(): Router {

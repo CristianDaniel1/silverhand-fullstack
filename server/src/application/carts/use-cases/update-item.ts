@@ -1,8 +1,8 @@
-import type { CartItemEntity } from '../../../domain/entities/cart-item.entity';
-import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../../domain/repositories/cart.repository';
-import type { UpdateCartItemDto } from '../dtos/update-cart-item.dtos';
-import { findOwnedCartItem } from './find-owned-cart-item';
+import type { CartItemEntity } from '../../../domain/entities/cart-item.entity.ts';
+import type { CartItemRepository } from '../../../domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../../domain/repositories/cart.repository.ts';
+import type { UpdateCartItemDto } from '../dtos/update-cart-item.dtos.ts';
+import { findOwnedCartItem } from './find-owned-cart-item.ts';
 
 export interface UpdateCartItemUseCase {
   execute(dto: UpdateCartItemDto, userId: string): Promise<CartItemEntity>;

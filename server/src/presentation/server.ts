@@ -4,9 +4,9 @@ import express from 'express';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { corsMiddleware } from './middlewares/cors.middleware';
-import { errorHandler, notFoundHandler } from './middlewares/error-handler.middleware';
-import { API_PREFIX } from './api-prefix';
+import { corsMiddleware } from './middlewares/cors.middleware.ts';
+import { errorHandler, notFoundHandler } from './middlewares/error-handler.middleware.ts';
+import { API_PREFIX } from './api-prefix.ts';
 
 /** Default JSON body limit for every endpoint. */
 const JSON_BODY_LIMIT = '100kb';

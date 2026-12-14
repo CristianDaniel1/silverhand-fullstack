@@ -47,7 +47,7 @@ export const LoggedMenu = () => {
           )}
           <span className="hidden sm:inline-block">{name && name.length > 15 ? '' : name}</span>
         </button>
-        <ul className="menu-list absolute bottom-0 right-0 z-10 grid w-[12rem] translate-y-full grid-cols-1 bg-inherit pt-4 text-left font-normal text-secundary/90 shadow-lg duration-300 sm:right-0">
+        <ul className="menu-list absolute right-0 bottom-0 z-10 grid w-48 translate-y-full grid-cols-1 bg-inherit pt-4 text-left font-normal text-secundary/90 shadow-lg duration-300 sm:right-0">
           {!isPending && userAuth && userAuth.role === 'ADMIN_ROLE' && (
             <li>
               <Link

@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
-import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import { CreateOrder } from '../../application/orders/use-cases/create-order';
-import type { CartRepository } from '../../domain/repositories/cart.repository';
-import type { OrderRepository } from '../../domain/repositories/order.repository';
-import { GetOrdersOfUser } from '../../application/orders/use-cases/get-orders-of-user';
-import { GetOrders } from '../../application/orders/use-cases/get-orders';
+import { ControllerHandleError } from '../../shared/errors/handle-custom.error.ts';
+import { CreateOrder } from '../../application/orders/use-cases/create-order.ts';
+import type { CartRepository } from '../../domain/repositories/cart.repository.ts';
+import type { OrderRepository } from '../../domain/repositories/order.repository.ts';
+import { GetOrdersOfUser } from '../../application/orders/use-cases/get-orders-of-user.ts';
+import { GetOrders } from '../../application/orders/use-cases/get-orders.ts';
 
 export class OrderController extends ControllerHandleError {
   constructor(

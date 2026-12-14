@@ -1,7 +1,7 @@
 import type { SignOptions } from 'jsonwebtoken';
 import jwt from 'jsonwebtoken';
-import { JWT_SEED } from './envs';
-import { ACCESS_TOKEN_DURATION } from './auth.constants';
+import { JWT_SEED } from './envs.ts';
+import { ACCESS_TOKEN_DURATION } from './auth.constants.ts';
 
 const jwtSeed = JWT_SEED;
 

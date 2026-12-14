@@ -27,12 +27,12 @@ export const Navigation = ({ isVisible, onCloseBar, onToggleBar }: NavigationPro
         <div
           className={`${
             !isVisible ? 'hide-backdrop hidden' : 'open-backdrop lg:hidden'
-          } absolute left-0 top-0 z-30 min-h-screen w-full bg-black/60 pb-4`}
+          } absolute top-0 left-0 z-30 min-h-screen w-full bg-black/60 pb-4`}
           onClick={onToggleBar}
         ></div>
       )}
       <ul
-        className={`absolute right-0 top-0 z-40 flex h-screen w-60 flex-col items-center gap-6 bg-[#131313] px-4 pb-10 pt-40 transition-all duration-500 sm:w-80 lg:static lg:h-auto lg:w-screen lg:translate-x-0 lg:flex-row lg:justify-center lg:gap-8 lg:py-4 lg:transition-none ${
+        className={`absolute top-0 right-0 z-40 flex h-screen w-60 flex-col items-center gap-6 bg-[#131313] px-4 pt-40 pb-10 transition-all duration-500 sm:w-80 lg:static lg:h-auto lg:w-screen lg:translate-x-0 lg:flex-row lg:justify-center lg:gap-8 lg:py-4 lg:transition-none ${
           isVisible ? 'translate-x-0' : 'translate-x-full'
         }`}
       >

@@ -23,7 +23,7 @@ export const EmptyCart = ({ onCloseCart }: EmptyCartProps) => {
       </div>
       {isError && (
         <>
-          <p className="text-balance pb-6 pt-10 text-lg">
+          <p className="pt-10 pb-6 text-lg text-balance">
             Faça seu login para preencher o carrinho
           </p>
           <Link

@@ -24,16 +24,16 @@ const Profile = () => {
   if (userAuth) {
     return (
       <main className="relative min-h-screen overflow-x-clip lg:pt-12">
-        <section className="padding-y max-container w-full">
-          <div className="md:padding-x flex items-center justify-center sm:py-6">
-            <div className="fixed left-0 top-0 z-[-1] hidden h-full w-full overflow-clip lg:block">
+        <section className="max-container w-full padding-y">
+          <div className="flex items-center justify-center sm:py-6 md:padding-x">
+            <div className="fixed top-0 left-0 z-[-1] hidden h-full w-full overflow-clip lg:block">
               <img
                 src={profileBackgroundImg}
                 alt="guitarra"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="z-[2] w-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-[47rem] md:px-12">
+            <div className="z-2 w-full animate-[slide-up_0.5s_ease-in-out_backwards] rounded-md bg-white px-6 py-12 md:w-188 md:px-12">
               <div className="items-center gap-8 pb-6 sm:flex sm:pb-10">
                 <ProfilePic user={userAuth} />
                 <div className="relative flex-1">
@@ -47,7 +47,7 @@ const Profile = () => {
                       <span className="font-medium text-primary">{userAuth!.email}</span>
                     </div>
                   </div>
-                  <div className="absolute right-0 top-0 hidden grid-cols-1 pt-2 sm:grid sm:justify-items-end sm:pt-0">
+                  <div className="absolute top-0 right-0 hidden grid-cols-1 pt-2 sm:grid sm:justify-items-end sm:pt-0">
                     <p className="text-sm">Criado em:</p>
                     <div className="font-medium">{partialDateFormatter(userAuth!.createdAt)}</div>
                   </div>

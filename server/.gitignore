@@ -5,7 +5,7 @@ keys/
 
 dist/
 
-generated/prisma/
+src/generated/
 /postgres
 
 /mongo

@@ -7,9 +7,9 @@ interface ErrorMessageProps {
 }
 
 export const ErrorMessage = ({ title, message, className = '' }: ErrorMessageProps) => (
-  <div className={`${className} padding-x flex w-full gap-4 bg-primary/15 py-8`}>
+  <div className={`${className} flex w-full gap-4 bg-primary/15 padding-x py-8`}>
     <div className="flex items-center justify-center">
-      <WarningCircleIcon className="size-16 text-red-700 xs:size-[4.5rem]" />
+      <WarningCircleIcon className="size-16 text-red-700 xs:size-18" />
     </div>
     <div>
       <h2 className="pb-2 text-xl font-medium text-primary xs:text-2xl">{title}</h2>

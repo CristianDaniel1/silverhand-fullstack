@@ -1,14 +1,14 @@
 import type { Request, Response } from 'express';
-import type { CartItemRepository } from '../../domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../domain/repositories/cart.repository';
-import { ControllerHandleError } from '../../shared/errors/handle-custom.error';
-import { AddToCart } from '../../application/carts/use-cases/add-to-cart';
-import { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto';
-import { GetCartitems } from '../../application/carts/use-cases/get-cart-items';
-import { UpdateCartItem } from '../../application/carts/use-cases/update-item';
-import { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos';
-import { DeleteCartItem } from '../../application/carts/use-cases/delete-item';
-import { DeleteCart } from '../../application/carts/use-cases/delete-cart';
+import type { CartItemRepository } from '../../domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../domain/repositories/cart.repository.ts';
+import { ControllerHandleError } from '../../shared/errors/handle-custom.error.ts';
+import { AddToCart } from '../../application/carts/use-cases/add-to-cart.ts';
+import { CreateCartItemDto } from '../../application/carts/dtos/create-cart-item.dto.ts';
+import { GetCartitems } from '../../application/carts/use-cases/get-cart-items.ts';
+import { UpdateCartItem } from '../../application/carts/use-cases/update-item.ts';
+import { UpdateCartItemDto } from '../../application/carts/dtos/update-cart-item.dtos.ts';
+import { DeleteCartItem } from '../../application/carts/use-cases/delete-item.ts';
+import { DeleteCart } from '../../application/carts/use-cases/delete-cart.ts';
 
 export class CartController extends ControllerHandleError {
   constructor(
@@ -45,7 +45,7 @@ export class CartController extends ControllerHandleError {
   };
 
   public updateCartItem = async (req: Request, res: Response) => {
-    const id = +req.params.id;
+    const id = Number(req.params.id);
     const loggedUser = req.user;
     const dto = UpdateCartItemDto.create({ ...req.body, id });
 
@@ -61,7 +61,7 @@ export class CartController extends ControllerHandleError {
   };
 
   public deleteCartItem = async (req: Request, res: Response) => {
-    const id = +req.params.id;
+    const id = Number(req.params.id);
     const loggedUser = req.user;
 
     try {

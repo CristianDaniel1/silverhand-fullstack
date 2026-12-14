@@ -1,6 +1,6 @@
-import { PORT, PUBLIC_PATH } from './config/envs';
-import { AppRoutes } from './presentation/routes';
-import { Server } from './presentation/server';
+import { PORT, PUBLIC_PATH } from './config/envs.ts';
+import { AppRoutes } from './presentation/routes.ts';
+import { Server } from './presentation/server.ts';
 
 (async () => {
   main();

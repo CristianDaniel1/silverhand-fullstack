@@ -1,11 +1,11 @@
-import type { UserEntity } from '../../../domain/entities/user.entity';
-import { Role } from '../../../domain/entities/user.entity';
-import type { UserRepository } from '../../../domain/repositories/user.repository';
-import { UserResponseDto } from '../dtos/user-response.dto';
-import { CustomError } from '../../../shared/errors/custom.error';
-import { UpdateUserDto } from '../dtos/update-user.dto';
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
-import cloudinary from '../../../config/cloudinary';
+import type { UserEntity } from '../../../domain/entities/user.entity.ts';
+import { Role } from '../../../domain/entities/user.entity.ts';
+import type { UserRepository } from '../../../domain/repositories/user.repository.ts';
+import { UserResponseDto } from '../dtos/user-response.dto.ts';
+import { CustomError } from '../../../shared/errors/custom.error.ts';
+import { UpdateUserDto } from '../dtos/update-user.dto.ts';
+import { BcryptAdapter } from '../../../config/bcrypt.adapter.ts';
+import cloudinary from '../../../config/cloudinary.ts';
 
 export interface UpdateUserUseCase {
   execute(dto: UpdateUserDto, loggedUser?: UserEntity): Promise<UserResponseDto>;

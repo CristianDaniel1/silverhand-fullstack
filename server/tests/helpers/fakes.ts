@@ -1,10 +1,11 @@
-import { CartEntity } from '../../src/domain/entities/cart.entity';
-import { CartItemEntity } from '../../src/domain/entities/cart-item.entity';
-import { Role, UserEntity } from '../../src/domain/entities/user.entity';
-import type { CartItemRepository } from '../../src/domain/repositories/cart-item.repository';
-import type { CartRepository } from '../../src/domain/repositories/cart.repository';
-import type { UserRepository } from '../../src/domain/repositories/user.repository';
-import { CustomError } from '../../src/shared/errors/custom.error';
+import { vi } from 'vitest';
+import { CartEntity } from '../../src/domain/entities/cart.entity.ts';
+import { CartItemEntity } from '../../src/domain/entities/cart-item.entity.ts';
+import { Role, UserEntity } from '../../src/domain/entities/user.entity.ts';
+import type { CartItemRepository } from '../../src/domain/repositories/cart-item.repository.ts';
+import type { CartRepository } from '../../src/domain/repositories/cart.repository.ts';
+import type { UserRepository } from '../../src/domain/repositories/user.repository.ts';
+import { CustomError } from '../../src/shared/errors/custom.error.ts';
 
 export const ALICE_ID = '11111111-1111-4111-8111-111111111111';
 export const BOB_ID = '22222222-2222-4222-8222-222222222222';
@@ -45,12 +46,12 @@ export const createCartFakes = () => {
       if (!item) throw CustomError.notFound('Não foi encontrado o item');
       return item;
     },
-    deleteById: jest.fn(async (id: number) => {
+    deleteById: vi.fn(async (id: number) => {
       const item = items.get(id);
       items.delete(id);
       return item;
     }),
-    updateById: jest.fn(async ({ id, quantity }: { id: number; quantity: number }) => {
+    updateById: vi.fn(async ({ id, quantity }: { id: number; quantity: number }) => {
       const item = items.get(id);
       if (!item) throw CustomError.notFound('Não foi encontrado o item');
       item.quantity = quantity;
@@ -80,7 +81,7 @@ export const createUserFakes = () => {
       if (!user) throw CustomError.badRequest('E-mail ou senha incorretos');
       return user;
     },
-    create: jest.fn(async (dto: Record<string, unknown>) =>
+    create: vi.fn(async (dto: Record<string, unknown>) =>
       UserEntity.fromObject({
         ...dto,
         id: '44444444-4444-4444-8444-444444444444',
@@ -88,13 +89,13 @@ export const createUserFakes = () => {
         updatedAt: new Date(),
       }),
     ),
-    updateById: jest.fn(async (dto: { id: string; values: Record<string, unknown> }) => {
+    updateById: vi.fn(async (dto: { id: string; values: Record<string, unknown> }) => {
       const user = users.get(dto.id);
       if (!user) throw CustomError.notFound('Usuário não encontrado');
       Object.assign(user, dto.values);
       return user;
     }),
-    updateResetTokenByEmail: jest.fn(async () => undefined),
+    updateResetTokenByEmail: vi.fn(async () => undefined),
   } as unknown as UserRepository;
 
   return { userRepository, users };

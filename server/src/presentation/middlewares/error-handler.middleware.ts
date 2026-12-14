@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { CustomError } from '../../shared/errors/custom.error';
+import { CustomError } from '../../shared/errors/custom.error.ts';
 
 interface BodyParserError extends Error {
   type?: string;

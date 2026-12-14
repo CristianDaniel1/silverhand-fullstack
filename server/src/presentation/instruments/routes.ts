@@ -1,15 +1,15 @@
 import { Router } from 'express';
-import { InstrumentController } from './controller';
-import { validateData } from '../middlewares/validation-data.middleware';
-import { InstrumentSchema } from './schemas/instrument.validator';
-import { UpdateInstrumentSchema } from './schemas/update-instrument.validator';
-import { IdSchema } from '../../shared/schemas/id-number.validator';
-import { InstrumentDatasourceImpl } from '../../infrastructure/datasources/instrument.datasource.impl';
-import { InstrumentRepositoryImpl } from '../../infrastructure/repositories/instrument.repository.impl';
-import { PaginationSchema } from './schemas/pagination.validator';
-import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware';
-import { Role } from '../../domain/entities/user.entity';
-import { AuthMiddleWare } from '../middlewares/auth.middleware';
+import { InstrumentController } from './controller.ts';
+import { validateData } from '../middlewares/validation-data.middleware.ts';
+import { InstrumentSchema } from './schemas/instrument.validator.ts';
+import { UpdateInstrumentSchema } from './schemas/update-instrument.validator.ts';
+import { IdSchema } from '../../shared/schemas/id-number.validator.ts';
+import { InstrumentDatasourceImpl } from '../../infrastructure/datasources/instrument.datasource.impl.ts';
+import { InstrumentRepositoryImpl } from '../../infrastructure/repositories/instrument.repository.impl.ts';
+import { PaginationSchema } from './schemas/pagination.validator.ts';
+import { AuthRolesMiddleware } from '../middlewares/auth-roles.middleware.ts';
+import { Role } from '../../domain/entities/user.entity.ts';
+import { AuthMiddleWare } from '../middlewares/auth.middleware.ts';
 
 export class InstrumentRoutes {
   static get routes(): Router {

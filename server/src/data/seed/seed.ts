@@ -1,6 +1,6 @@
-import { BcryptAdapter } from '../../config/bcrypt.adapter';
-import { prisma } from '../postgres';
-import { instrumentsData, usersData } from './data';
+import { BcryptAdapter } from '../../config/bcrypt.adapter.ts';
+import { prisma } from '../postgres/index.ts';
+import { instrumentsData, usersData } from './data.ts';
 
 (async () => {
   await main();

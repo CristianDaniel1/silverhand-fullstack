@@ -1,12 +1,12 @@
-import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto';
-import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto';
-import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto';
-import { prisma } from '../../data/postgres';
-import type { InstrumentDatasource } from '../../domain/datasources/instrument.datasource';
-import { InstrumentEntity } from '../../domain/entities/instrument.entity';
-import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto';
-import { CustomError } from '../../shared/errors/custom.error';
-import type { Prisma } from '../../../generated/prisma';
+import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto.ts';
+import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto.ts';
+import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto.ts';
+import { prisma } from '../../data/postgres/index.ts';
+import type { InstrumentDatasource } from '../../domain/datasources/instrument.datasource.ts';
+import { InstrumentEntity } from '../../domain/entities/instrument.entity.ts';
+import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto.ts';
+import { CustomError } from '../../shared/errors/custom.error.ts';
+import type { Prisma } from '../../generated/prisma/client.ts';
 
 export class InstrumentDatasourceImpl implements InstrumentDatasource {
   async create(createInstrumentDto: CreateInstrumentDto): Promise<InstrumentEntity> {
