@@ -3,11 +3,7 @@ import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
 import { FormField } from './FormField';
 import { controlClasses, describedByIds } from './form-control.utils';
-
-export interface SelectOption {
-  value: string;
-  label: string;
-}
+import type { SelectOption } from './interfaces/select-option.interface';
 
 interface SelectProps extends ComponentPropsWithRef<'select'> {
   id: string;

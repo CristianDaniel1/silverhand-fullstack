@@ -1,31 +1,24 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { JohnnyQuote } from '../../shared/components/johnny/JohnnyQuote';
-import { Badge } from '../../shared/components/ui/Badge';
-import { Button } from '../../shared/components/ui/Button';
-import { Dialog } from '../../shared/components/ui/Dialog';
-import { EmptyState } from '../../shared/components/ui/EmptyState';
-import { ErrorState } from '../../shared/components/ui/ErrorState';
-import { Input } from '../../shared/components/ui/Input';
-import { PasswordInput } from '../../shared/components/ui/PasswordInput';
-import { Select } from '../../shared/components/ui/Select';
-import { Sheet } from '../../shared/components/ui/Sheet';
-import { Skeleton } from '../../shared/components/ui/Skeleton';
-import { Spinner } from '../../shared/components/ui/Spinner';
-import { Tabs } from '../../shared/components/ui/Tabs';
-import { Textarea } from '../../shared/components/ui/Textarea';
-import { JOHNNY_LINES, type JohnnyContext } from '../../shared/data/johnny-lines';
-import type { Surface } from '../../shared/interfaces/surface.interface';
-import { cn } from '../../shared/lib/cn';
-import { COLOR_TOKENS } from './design-tokens.data';
-
-const CATEGORY_OPTIONS = [
-  { value: 'GUITARRA', label: 'Guitarra' },
-  { value: 'CONTRABAIXO', label: 'Contrabaixo' },
-  { value: 'VIOLAO', label: 'Violão' },
-];
-
-const JOHNNY_CONTEXTS = Object.keys(JOHNNY_LINES) as JohnnyContext[];
+import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
+import { Badge } from '@/shared/components/ui/Badge';
+import { Button } from '@/shared/components/ui/Button';
+import { Dialog } from '@/shared/components/ui/Dialog';
+import { EmptyState } from '@/shared/components/ui/EmptyState';
+import { ErrorState } from '@/shared/components/ui/ErrorState';
+import { Input } from '@/shared/components/ui/Input';
+import { PasswordInput } from '@/shared/components/ui/PasswordInput';
+import { Select } from '@/shared/components/ui/Select';
+import { Sheet } from '@/shared/components/ui/Sheet';
+import { Skeleton } from '@/shared/components/ui/Skeleton';
+import { Spinner } from '@/shared/components/ui/Spinner';
+import { Tabs } from '@/shared/components/ui/Tabs';
+import { Textarea } from '@/shared/components/ui/Textarea';
+import { JOHNNY_LINES } from '@/shared/data/johnny-lines.data';
+import type { Surface } from '@/shared/interfaces/surface.interface';
+import { cn } from '@/shared/lib/cn';
+import { COLOR_TOKENS } from './data/design-tokens.data';
+import { CATEGORY_OPTIONS, JOHNNY_CONTEXTS } from './data/showcase.data';
 
 interface ShowcaseSectionProps {
   title: string;

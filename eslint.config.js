@@ -18,8 +18,8 @@ const FRAMEWORK_IMPORTS = [
   'zod',
 ];
 
-// Rules from the typescript-code-style skill. They start as warnings because the existing code
-// predates them; they become errors as the refactor stages (6 and 4) bring each area up to date.
+// Rules from the typescript-code-style skill: errors in the refactored code (server in stage 4,
+// client in stage 6), warnings only for root scripts and configs.
 const codeStyleRules = {
   'func-style': ['warn', 'expression'],
   'prefer-arrow-callback': 'warn',
@@ -32,6 +32,18 @@ const codeStyleRules = {
     'error',
     { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' },
   ],
+};
+
+/** Client layers (frontend-architecture skill): app → pages → features → shared. */
+const clientBoundary = (patterns) => ({
+  'no-restricted-imports': ['error', { patterns }],
+});
+
+/** Public entry points are the files at a feature's root (index.ts, forms.ts…), not its folders. */
+const FEATURE_INTERNALS = {
+  group: ['@/features/*/*/**'],
+  message:
+    'Import a feature through its public entry points (@/features/<name> or a file at its root), not its folders.',
 };
 
 export default tseslint.config(
@@ -70,8 +82,7 @@ export default tseslint.config(
     },
   },
   {
-    // The server was refactored in stage 4: the code style rules are mandatory there.
-    files: ['server/**/*.ts'],
+    files: ['server/**/*.ts', 'client/**/*.{ts,tsx}'],
     rules: Object.fromEntries(
       Object.entries(codeStyleRules).map(([rule, setting]) => [
         rule,
@@ -131,6 +142,36 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    files: ['client/src/shared/**/*.{ts,tsx}'],
+    rules: clientBoundary([
+      {
+        group: ['@/features/**', '@/pages/**', '@/app/**', '**/features/**', '**/pages/**'],
+        message: 'Shared code is business-neutral: it must not import features, pages or the app.',
+      },
+    ]),
+  },
+  {
+    files: ['client/src/features/**/*.{ts,tsx}'],
+    rules: clientBoundary([
+      {
+        group: ['@/features/**', '@/pages/**', '@/app/**', '**/pages/**', '**/app/**'],
+        message:
+          'A feature must not import other features, pages or the app; compose them in a page. Inside the feature, use relative imports.',
+      },
+    ]),
+  },
+  {
+    files: ['client/src/pages/**/*.{ts,tsx}'],
+    rules: clientBoundary([
+      FEATURE_INTERNALS,
+      { group: ['@/app/**', '**/app/**'], message: 'Pages must not import the app layer.' },
+    ]),
+  },
+  {
+    files: ['client/src/app/**/*.{ts,tsx}'],
+    rules: clientBoundary([FEATURE_INTERNALS]),
   },
   prettier,
 );

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
-
-export type DialogPlacement = 'center' | 'right';
+import type { DialogPlacement } from './interfaces/dialog.interface';
+import { PLACEMENT_CLASSES } from './styles/dialog.styles';
 
 export interface DialogProps {
   isOpen: boolean;
@@ -12,11 +12,6 @@ export interface DialogProps {
   className?: string;
   children: ReactNode;
 }
-
-const PLACEMENT_CLASSES: Record<DialogPlacement, string> = {
-  center: 'm-auto w-[min(32rem,calc(100%-2rem))] rounded-control',
-  right: 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-[min(28rem,100%)]',
-};
 
 /**
  * Modal built on the native `<dialog>`: the browser traps focus, closes on Esc and

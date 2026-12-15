@@ -1,11 +1,6 @@
 import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
-
-interface DescribedByOptions {
-  id: string;
-  hint?: string;
-  error?: string;
-}
+import type { DescribedByOptions } from './interfaces/described-by-options.interface';
 
 /** Ids that link a control to its hint and error message, for `aria-describedby`. */
 export const describedByIds = ({ id, hint, error }: DescribedByOptions) => {

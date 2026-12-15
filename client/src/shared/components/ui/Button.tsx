@@ -1,10 +1,9 @@
 import type { ComponentPropsWithRef } from 'react';
 import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
+import type { ButtonSize, ButtonVariant } from './interfaces/button.interface';
 import { Spinner } from './Spinner';
-
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
-type ButtonSize = 'sm' | 'md' | 'lg';
+import { SIZE_CLASSES, VARIANT_CLASSES } from './styles/button.styles';
 
 interface ButtonProps extends ComponentPropsWithRef<'button'> {
   variant?: ButtonVariant;
@@ -13,31 +12,6 @@ interface ButtonProps extends ComponentPropsWithRef<'button'> {
   /** Shows a spinner and blocks clicks while an action runs. */
   isLoading?: boolean;
 }
-
-const VARIANT_CLASSES: Record<ButtonVariant, Record<Surface, string>> = {
-  primary: {
-    light: 'bg-ember text-ink hover:bg-ember-deep hover:text-paper',
-    dark: 'bg-ember text-ink hover:bg-bone',
-  },
-  secondary: {
-    light: 'border-ink text-ink hover:bg-ink hover:text-paper',
-    dark: 'border-bone text-bone hover:bg-bone hover:text-ink',
-  },
-  ghost: {
-    light: 'text-ink hover:bg-paper-muted',
-    dark: 'text-bone hover:bg-stage-raised',
-  },
-  danger: {
-    light: 'bg-danger text-paper hover:bg-oxblood',
-    dark: 'bg-danger-bright text-ink hover:bg-bone',
-  },
-};
-
-const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-sm',
-  md: 'h-11 px-6',
-  lg: 'h-13 px-8 text-lg',
-};
 
 export const Button = ({
   variant = 'primary',

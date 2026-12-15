@@ -32,7 +32,7 @@ Não aparece em formulários, tabelas, preços, confirmações destrutivas e men
 
 ## Como funciona
 
-- As falas ficam em `client/src/shared/data/johnny-lines.ts`, separadas por contexto, com 3 a 6 variações cada.
+- As falas ficam em `client/src/shared/data/johnny-lines.data.ts`, separadas por contexto, com 3 a 6 variações cada.
 - `useJohnnyLine(contexto)` escolhe uma fala por visita: muda entre visitas, mas não "pisca" entre renders.
 - `JohnnyQuote` mostra a fala como as legendas do jogo: texto em azul (`relic`, #2BBDE7), fonte mono, num painel escuro translúcido, assinada "— J." e com um cursor piscando (parado com movimento reduzido). O painel garante o contraste AA em qualquer fundo, inclusive sobre fotos claras (5.95:1 no pior caso).
 - A fala é texto real, lido por leitores de tela; só o cursor é decorativo (`aria-hidden`).

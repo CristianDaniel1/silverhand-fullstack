@@ -1,0 +1,41 @@
+import { http, HttpResponse } from 'msw';
+import { describe, expect, test } from 'vitest';
+import { buildUser } from '@/shared/testing/fixtures';
+import { API_URL, server } from '@/shared/testing/msw/server';
+import { createAuthLoader, guestLoader } from './auth.loader';
+
+const answerSessionWith = (response: () => Response) => {
+  server.use(http.get(`${API_URL}/auth/check`, response));
+};
+
+const visitorSession = () => HttpResponse.json({ error: 'Faça login' }, { status: 401 });
+
+const redirectTarget = (result: unknown) =>
+  result instanceof Response ? result.headers.get('Location') : null;
+
+describe('route loaders', () => {
+  test('send visitors of protected pages to the login', async () => {
+    answerSessionWith(visitorSession);
+    expect(redirectTarget(await createAuthLoader()())).toBe('/login');
+  });
+
+  test('send users without the required role to the home page', async () => {
+    answerSessionWith(() => HttpResponse.json(buildUser({ role: 'USER_ROLE' })));
+    expect(redirectTarget(await createAuthLoader(['ADMIN_ROLE'])())).toBe('/');
+  });
+
+  test('let allowed users in', async () => {
+    answerSessionWith(() => HttpResponse.json(buildUser({ role: 'ADMIN_ROLE' })));
+    expect(await createAuthLoader(['ADMIN_ROLE'])()).toMatchObject({ role: 'ADMIN_ROLE' });
+  });
+
+  test('keep signed-in users out of the login and sign-up pages', async () => {
+    answerSessionWith(() => HttpResponse.json(buildUser()));
+    expect(redirectTarget(await guestLoader())).toBe('/perfil');
+  });
+
+  test('let visitors open the login', async () => {
+    answerSessionWith(visitorSession);
+    expect(await guestLoader()).toBeNull();
+  });
+});

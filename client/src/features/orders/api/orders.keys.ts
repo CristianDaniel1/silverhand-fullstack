@@ -1,0 +1,11 @@
+import type { OrderQuoteParams } from '../interfaces/order-quote.interface';
+
+/** Query keys of the orders. */
+export const orderKeys = {
+  all: ['orders'] as const,
+  mine: () => [...orderKeys.all, 'mine'] as const,
+  store: () => [...orderKeys.all, 'store'] as const,
+  /** `cartSignature` changes with the cart, so the quote is refetched. */
+  quote: (params: OrderQuoteParams, cartSignature: string) =>
+    [...orderKeys.all, 'quote', params, cartSignature] as const,
+};

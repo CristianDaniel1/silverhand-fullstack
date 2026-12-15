@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
-import { AuthLayout } from '../../app/layouts/AuthLayout';
-import { Button } from '../../shared/components/ui/Button';
-import { Input } from '../../shared/components/ui/Input';
-import { PasswordInput } from '../../shared/components/ui/PasswordInput';
-import { useJohnnyLine } from '../../shared/hooks/useJohnnyLine';
+import { AuthLayout } from '@/shared/components/layout/AuthLayout';
+import { Button } from '@/shared/components/ui/Button';
+import { Input } from '@/shared/components/ui/Input';
+import { PasswordInput } from '@/shared/components/ui/PasswordInput';
+import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
 /** Development-only preview of the account pages layout (/dev/ui/auth). */
 const DevAuthPreviewPage = () => {

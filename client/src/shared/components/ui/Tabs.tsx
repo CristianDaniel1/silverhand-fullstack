@@ -1,12 +1,8 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
-
-export interface TabItem {
-  id: string;
-  label: string;
-  content: ReactNode;
-}
+import { KEY_MOVES } from './data/tab-key-moves.data';
+import type { TabItem } from './interfaces/tab-item.interface';
 
 interface TabsProps {
   /** Accessible name of the tab list, such as "Seções do perfil". */
@@ -16,14 +12,6 @@ interface TabsProps {
   surface?: Surface;
   className?: string;
 }
-
-/** Key → how the focused tab index moves. */
-const KEY_MOVES: Record<string, (index: number, count: number) => number> = {
-  ArrowRight: (index, count) => (index + 1) % count,
-  ArrowLeft: (index, count) => (index - 1 + count) % count,
-  Home: () => 0,
-  End: (_, count) => count - 1,
-};
 
 /** WAI-ARIA tabs: arrows, Home and End move between tabs; only the active tab is tabbable. */
 export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }: TabsProps) => {
