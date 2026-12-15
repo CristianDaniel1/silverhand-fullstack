@@ -1,3 +1,4 @@
+import type { CustomError } from '../../utils/CustomError';
 import { useMutation } from '@tanstack/react-query';
 import { updateCartItem } from '../../services/cart/updateCartItem';
 import { toast } from 'sonner';
@@ -9,8 +10,8 @@ export const useUpdateCartItem = () => {
     onSuccess: (updatedItem) => {
       updateCartItemInCache(updatedItem!);
     },
-    onError: () => {
-      toast.error('Não foi possível atualizar o item');
+    onError: (error: CustomError) => {
+      toast.error(error.message || 'Não foi possível atualizar o item');
     },
   });
 

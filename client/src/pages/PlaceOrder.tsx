@@ -1,7 +1,9 @@
+import type { PaymentMethod } from '../types';
 import { CartItem } from '../components/cart/CartItem.tsx';
 import { DestinationInfo } from '../components/placeOrder/DestinationInfo.tsx';
 import { Payment } from '../components/placeOrder/Payment.tsx';
 import { Resume } from '../components/placeOrder/Resume.tsx';
+import { useOrderQuote } from '../hooks/queries/useOrderQuote.ts';
 import { ErrorMessage } from '../components/ui/ErrorMessage.tsx';
 import { Spinner } from '../components/ui/Spinner.tsx';
 import { useCreateOrder } from '../hooks/mutations/useCreateOrder.ts';
@@ -15,13 +17,19 @@ const PlaceOrder = () => {
   const { userAuth, isError: isErrorAuth } = useAuth();
   const { data, isPending: IsLoadingCart, isError: isErrorCart } = useCart();
 
+  const { data: quote } = useOrderQuote({
+    zipCode: userAuth?.zipCode,
+    paymentMethod: 'PIX',
+    cartSignature: data?.items.map((item) => `${item.id}:${item.quantity}`).join(',') ?? '',
+  });
+
   let newData;
   if (data && data.items?.length) {
     newData = enhanceCart(data);
   }
 
-  function handleConfirmOrder() {
-    mutate();
+  function handleConfirmOrder(paymentMethod: PaymentMethod) {
+    mutate({ paymentMethod });
   }
 
   if (!isSuccess && (isErrorCart || !data?.items?.length)) {
@@ -76,7 +84,7 @@ const PlaceOrder = () => {
           <h2 className="pb-6 font-merry text-xl">Resumo do pedido</h2>
           {!isErrorAuth && newData?.total && newData.total > 0 && (
             <div className="grid gap-6">
-              <Resume total={newData.total} />
+              {quote && <Resume quote={quote} />}
               {isLoadingPay ? (
                 <Spinner className="mx-0 size-12 text-primary" />
               ) : (

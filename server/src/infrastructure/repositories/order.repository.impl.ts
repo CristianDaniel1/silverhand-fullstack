@@ -1,19 +1,89 @@
-import type { CreateOrderInputDto } from '../../application/orders/dtos/create-order-input.dto.ts';
-import type { OrderDatasource } from '../../domain/datasources/order.datasource.ts';
-import type { OrderEntity } from '../../domain/entities/order.entity.ts';
-import type { OrderRepository } from '../../domain/repositories/order.repository.ts';
+import type { OrderStatus } from '../../domain/orders/constants/order-status.constants.ts';
+import type { OrderEntity } from '../../domain/orders/entities/order.entity.ts';
+import type { NewOrder } from '../../domain/orders/interfaces/new-order.interface.ts';
+import type { OrderFilters } from '../../domain/orders/interfaces/order-filters.interface.ts';
+import type { OrderRepository } from '../../domain/orders/repositories/order.repository.ts';
+import type { PaymentUpdate } from '../../domain/payments/interfaces/payment-update.interface.ts';
+import type { Page } from '../../domain/shared/interfaces/page.interface.ts';
+import type { PrismaDb } from '../../data/postgres/index.ts';
+import { ORDER_INCLUDE } from '../constants/prisma-includes.constants.ts';
+import { MoneyMapper } from '../mappers/money.mapper.ts';
+import { OrderMapper } from '../mappers/order.mapper.ts';
 
 export class OrderRepositoryImpl implements OrderRepository {
-  constructor(private readonly datasource: OrderDatasource) {}
+  constructor(private readonly db: PrismaDb) {}
 
-  create(data: CreateOrderInputDto): Promise<OrderEntity> {
-    return this.datasource.create(data);
-  }
-  getOrdersByUserId(userId: string): Promise<OrderEntity[]> {
-    return this.datasource.getOrdersByUserId(userId);
+  async create(order: NewOrder): Promise<OrderEntity> {
+    const row = await this.db.order.create({
+      data: {
+        userId: order.userId,
+        subtotal: MoneyMapper.toDecimalString(order.subtotal),
+        shippingCost: MoneyMapper.toDecimalString(order.shippingCost),
+        discount: MoneyMapper.toDecimalString(order.discount),
+        total: MoneyMapper.toDecimalString(order.total),
+        recipientName: order.shipping.recipientName,
+        shippingZipCode: order.shipping.zipCode,
+        shippingAddress: order.shipping.address,
+        items: {
+          create: order.items.map((orderItem) => ({
+            instrumentId: orderItem.instrumentId,
+            instrumentName: orderItem.instrumentName,
+            instrumentImage: orderItem.instrumentImage,
+            unitPrice: MoneyMapper.toDecimalString(orderItem.unitPrice),
+            quantity: orderItem.quantity,
+          })),
+        },
+        payment: {
+          create: {
+            method: order.payment.method,
+            amount: MoneyMapper.toDecimalString(order.payment.amount),
+            installments: order.payment.installments,
+          },
+        },
+      },
+      include: ORDER_INCLUDE,
+    });
+    return OrderMapper.toEntity(row);
   }
 
-  getAll(): Promise<OrderEntity[]> {
-    return this.datasource.getAll();
+  async findById(id: string): Promise<OrderEntity | null> {
+    const row = await this.db.order.findUnique({ where: { id }, include: ORDER_INCLUDE });
+    return row && OrderMapper.toEntity(row);
+  }
+
+  async findMany(filters: OrderFilters): Promise<Page<OrderEntity>> {
+    const where = {
+      ...(filters.status && { status: filters.status }),
+      ...(filters.userId && { userId: filters.userId }),
+    };
+    const [rows, total] = await Promise.all([
+      this.db.order.findMany({
+        where,
+        include: ORDER_INCLUDE,
+        orderBy: [{ orderedAt: 'desc' }, { id: 'asc' }],
+        skip: (filters.page - 1) * filters.limit,
+        take: filters.limit,
+      }),
+      this.db.order.count({ where }),
+    ]);
+    return { items: rows.map((row) => OrderMapper.toEntity(row)), total };
+  }
+
+  async updateStatus(id: string, status: OrderStatus): Promise<OrderEntity> {
+    const row = await this.db.order.update({
+      where: { id },
+      data: { status },
+      include: ORDER_INCLUDE,
+    });
+    return OrderMapper.toEntity(row);
+  }
+
+  async updatePayment(orderId: string, update: PaymentUpdate): Promise<OrderEntity> {
+    await this.db.payment.update({ where: { orderId }, data: update });
+    const row = await this.db.order.findUniqueOrThrow({
+      where: { id: orderId },
+      include: ORDER_INCLUDE,
+    });
+    return OrderMapper.toEntity(row);
   }
 }

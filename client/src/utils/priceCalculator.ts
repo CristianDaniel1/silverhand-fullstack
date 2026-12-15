@@ -30,15 +30,3 @@ export const calculateOriginalPrice = (
 
   return currencyFormatter(originalPrice);
 };
-
-export const calculateDescount = (
-  originalPrice: number,
-  discountPercentage: number = 10,
-): string => {
-  if (discountPercentage < 0 || discountPercentage > 100) {
-    throw new Error('A porcentagem de desconto deve estar entre 0% e 100%.');
-  }
-
-  const discountedPrice = (originalPrice * discountPercentage) / 100;
-  return currencyFormatter(discountedPrice);
-};

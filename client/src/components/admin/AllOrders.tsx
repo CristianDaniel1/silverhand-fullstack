@@ -1,3 +1,4 @@
+import { statusObj } from '../../data';
 import { useOrders } from '../../hooks/queries/useOrders';
 import { currencyFormatter, dateStringComplete } from '../../utils/formatting';
 import { ErrorMessage } from '../ui/ErrorMessage';
@@ -35,17 +36,14 @@ const AllOrders = () => {
                   </div>
                   <div className="flex flex-col items-end font-medium">
                     <div className="pb-3 text-sm text-primary">Status Atual</div>
-                    <div className="text-base">
-                      {order.status === 'PENDING' && 'Em andamento'}
-                      {order.status === 'COMPLETED' && 'Concluído'}
-                    </div>
+                    <div className="text-base">{statusObj[order.status]}</div>
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-b border-b-secundary/10 px-5 py-3">
                   <div>{order.items?.length && <div>Itens ({order.items?.length})</div>}</div>
                   <div>
                     Valor total:{' '}
-                    <span className="font-medium">{currencyFormatter(order.totalPrice)}</span>
+                    <span className="font-medium">{currencyFormatter(order.total)}</span>
                   </div>
                 </div>
                 <div className="col-span-full grid gap-3 px-5 py-6">
@@ -53,7 +51,7 @@ const AllOrders = () => {
                     <div className="grid grid-cols-4 truncate rounded-md border py-2">
                       <div className="aspect-square h-20 w-full overflow-clip">
                         <img
-                          src={item.instrumentImage}
+                          src={item.instrumentImage ?? undefined}
                           alt={item.instrumentName}
                           className="w-full -translate-y-10 object-contain"
                         />
@@ -62,7 +60,7 @@ const AllOrders = () => {
                         <div className="col-span-5 gap-2 truncate overflow-hidden pt-4">
                           {item.instrumentName}
                           <div className="pt-2 text-amber-700">
-                            {currencyFormatter(item.priceAtOrder)}
+                            {currencyFormatter(item.unitPrice)}
                           </div>
                         </div>
                         <div className="px-2 py-4 text-end font-medium">x {item.quantity}</div>

@@ -1,3 +1,4 @@
+import type { OrderStatus } from './types';
 import img1 from './assets/playing-guitar.webp';
 import img2 from './assets/playing-guitar-2.webp';
 import img3 from './assets/guitar-img-1.webp';
@@ -30,11 +31,14 @@ export const images = [
   },
 ];
 
-export const statusObj = {
-  COMPLETED: 'Completado',
-  PENDING: 'Em Andamento',
+/** Order status labels shown to customers and admins. */
+export const statusObj: Record<OrderStatus, string> = {
+  PENDING_PAYMENT: 'Aguardando pagamento',
+  PAID: 'Pago',
+  SHIPPED: 'Enviado',
+  DELIVERED: 'Entregue',
   CANCELED: 'Cancelado',
-  RETURNED: 'Devolvido',
+  REFUNDED: 'Reembolsado',
 };
 
 export const categoriesObj: { [key: string]: string } = {

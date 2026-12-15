@@ -32,7 +32,11 @@ const InstrumentDetails = () => {
           <article className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-20">
             {instrument && (
               <>
-                <DetailsImage key={instrument.id} image={instrument.image} name={instrument.name} />
+                <DetailsImage
+                  key={instrument.id}
+                  image={instrument.image ?? ''}
+                  name={instrument.name}
+                />
                 <div className="padding-x py-6 md:py-8 md:pr-12 md:pl-0 lg:py-14 lg:pr-20">
                   <div className="grid gap-4 pb-4">
                     <div>

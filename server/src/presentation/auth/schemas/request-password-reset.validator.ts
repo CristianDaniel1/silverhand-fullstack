@@ -1,8 +1,4 @@
 import { z } from 'zod';
-import { fieldError } from '../../../shared/schemas/field-error.ts';
+import { UserFieldsSchema } from '../../users/schemas/user-fields.validator.ts';
 
-export const RequestPasswordResetSchema = z.object({
-  body: z.object({
-    email: z.email(fieldError('Email is required', 'Invalid email address')),
-  }),
-});
+export const RequestPasswordResetSchema = z.object({ email: UserFieldsSchema.email });

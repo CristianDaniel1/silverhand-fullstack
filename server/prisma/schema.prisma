@@ -11,19 +11,46 @@ datasource db {
   provider = "postgresql"
 }
 
+/// A string instrument for sale. Archived instruments leave the catalog but keep their orders.
 model Instrument {
-  id        Int                @id @default(autoincrement())
-  name      String             @unique @db.VarChar(100)
-  price     Decimal            @db.Decimal(10, 2)
-  stringNum Int                @map("string_num")
-  quant     Int
-  image     String?
-  category  InstrumentCategory
+  id          Int                @id @default(autoincrement())
+  slug        String             @unique @db.VarChar(120)
+  name        String             @unique @db.VarChar(100)
+  brand       String             @db.VarChar(60)
+  description String?
+  /// Short story about the instrument, written in Johnny's voice
+  legend      String?
+  /// Technical details shown as a table (body, neck, pickups, scale…)
+  specs       Json?
+  price       Decimal            @db.Decimal(10, 2)
+  stringNum   Int                @map("string_num")
+  stock       Int                @default(0)
+  category    InstrumentCategory
+  isFeatured  Boolean            @default(false) @map("is_featured")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @default(now()) @updatedAt @map("updated_at")
+  archivedAt  DateTime?          @map("archived_at")
 
-  cartItem  CartItem[]
-  OrderItem OrderItem[]
+  images     InstrumentImage[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
 
+  @@index([category])
+  @@index([price])
   @@map("instruments")
+}
+
+model InstrumentImage {
+  id           Int     @id @default(autoincrement())
+  instrumentId Int     @map("instrument_id")
+  url          String
+  alt          String?
+  position     Int     @default(0)
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@index([instrumentId])
+  @@map("instrument_images")
 }
 
 enum InstrumentCategory {
@@ -45,16 +72,18 @@ model User {
   address     String
   profilePic  String? @map("profile_pic")
 
-  resetToken          String?
-  resetTokenExpiresAt DateTime?
+  /// SHA-256 of the password reset token sent by e-mail (the token itself is never stored)
+  resetTokenHash      String?   @map("reset_token_hash")
+  resetTokenExpiresAt DateTime? @map("reset_token_expires_at")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   role Role @default(USER_ROLE)
 
-  cart   Cart?
-  orders Order[]
+  cart     Cart?
+  orders   Order[]
+  sessions Session[]
 
   @@map("users")
 }
@@ -66,12 +95,28 @@ enum Role {
   @@map("role")
 }
 
+/// A login session, identified by a rotating refresh token (stored as a SHA-256 hash).
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  revokedAt DateTime? @map("revoked_at")
+  userAgent String?   @map("user_agent")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
 model Cart {
   id     Int        @id @default(autoincrement())
   userId String     @unique @map("user_id") @db.Uuid
   items  CartItem[]
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("carts")
 }
@@ -83,46 +128,101 @@ model CartItem {
   quantity     Int @default(1)
 
   instrument Instrument @relation(fields: [instrumentId], references: [id])
-  Cart       Cart       @relation(fields: [cartId], references: [id])
+  cart       Cart       @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
   @@unique([cartId, instrumentId])
   @@map("cart_items")
 }
 
 model Order {
-  id         String   @id @default(uuid()) @db.Uuid
-  userId     String   @map("user_id") @db.Uuid
-  cartId     Int      @unique @map("cart_id")
-  totalPrice Decimal  @db.Decimal(10, 2)
-  orderedAt  DateTime @default(now()) @map("ordered_at")
+  id     String      @id @default(uuid()) @db.Uuid
+  userId String      @map("user_id") @db.Uuid
+  status OrderStatus @default(PENDING_PAYMENT)
 
-  status OrderStatus @default(PENDING)
+  subtotal     Decimal @db.Decimal(10, 2)
+  shippingCost Decimal @default(0) @map("shipping_cost") @db.Decimal(10, 2)
+  discount     Decimal @default(0) @db.Decimal(10, 2)
+  total        Decimal @db.Decimal(10, 2)
 
-  user      User        @relation(fields: [userId], references: [id])
-  OrderItem OrderItem[]
+  /// Delivery data copied at checkout, so later profile changes do not alter the order
+  recipientName   String @map("recipient_name")
+  shippingZipCode String @map("shipping_zip_code")
+  shippingAddress String @map("shipping_address")
 
+  orderedAt DateTime @default(now()) @map("ordered_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  user    User        @relation(fields: [userId], references: [id])
+  items   OrderItem[]
+  payment Payment?
+
+  @@index([userId])
+  @@index([status])
   @@map("orders")
 }
 
 enum OrderStatus {
-  COMPLETED
-  PENDING
+  PENDING_PAYMENT
+  PAID
+  SHIPPED
+  DELIVERED
   CANCELED
-  RETURNED
+  REFUNDED
 
   @@map("order_status")
 }
 
+/// A line of an order. Name, image and price are copied so the order never changes afterwards.
 model OrderItem {
-  id           Int     @id @default(autoincrement())
-  orderId      String  @map("order_id") @db.Uuid
-  instrumentId Int     @map("instrument_id")
-  quantity     Int     @default(1)
-  priceAtOrder Decimal @map("price_at_order") @db.Decimal(10, 2)
+  id              Int     @id @default(autoincrement())
+  orderId         String  @map("order_id") @db.Uuid
+  instrumentId    Int     @map("instrument_id")
+  instrumentName  String  @map("instrument_name")
+  instrumentImage String? @map("instrument_image")
+  unitPrice       Decimal @map("unit_price") @db.Decimal(10, 2)
+  quantity        Int     @default(1)
 
-  order      Order      @relation(fields: [orderId], references: [id])
+  order      Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
   instrument Instrument @relation(fields: [instrumentId], references: [id])
 
   @@unique([orderId, instrumentId])
   @@map("order_items")
+}
+
+/// Payment of an order. Processed by a simulated gateway (no real money involved).
+model Payment {
+  id           String        @id @default(uuid()) @db.Uuid
+  orderId      String        @unique @map("order_id") @db.Uuid
+  method       PaymentMethod
+  status       PaymentStatus @default(PENDING)
+  amount       Decimal       @db.Decimal(10, 2)
+  installments Int           @default(1)
+  /// Pix "copia e cola" code (fake)
+  pixCode      String?       @map("pix_code")
+  cardLast4    String?       @map("card_last4") @db.VarChar(4)
+  providerRef  String?       @map("provider_ref")
+  paidAt       DateTime?     @map("paid_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @default(now()) @updatedAt @map("updated_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+enum PaymentMethod {
+  PIX
+  CARD
+
+  @@map("payment_method")
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  REFUNDED
+  CANCELED
+
+  @@map("payment_status")
 }

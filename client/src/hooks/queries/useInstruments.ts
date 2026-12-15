@@ -27,6 +27,6 @@ export const useInstruments = ({ category, stringNum, search }: FetchInstruments
     isFetchingNextPage,
     isError,
     error,
-    instruments: data?.pages.flatMap((page) => page?.data.instruments) ?? [],
+    instruments: data?.pages.flatMap((page) => page?.data.items) ?? [],
   };
 };

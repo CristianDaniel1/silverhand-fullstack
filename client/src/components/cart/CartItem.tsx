@@ -21,11 +21,16 @@ export const CartItem = ({
   const { mutate: mutateDelete, isPending: isDeleting } = useDeleteItem();
 
   function handleDecrease() {
-    mutate({ id, quantity: -1 });
+    // The API keeps quantities at 1 or more: going below removes the item.
+    if (quantity <= 1) {
+      mutateDelete({ id });
+      return;
+    }
+    mutate({ id, quantity: quantity - 1 });
   }
 
   function handleIncrease() {
-    mutate({ id, quantity: 1 });
+    mutate({ id, quantity: quantity + 1 });
   }
 
   function handleDelete() {
@@ -36,7 +41,7 @@ export const CartItem = ({
     <li className="grid grid-cols-3 overflow-clip rounded-lg border-b border-b-secundary/20 py-6">
       <div className={`flex items-center justify-center ${mini ? 'h-32' : 'row-span-2 h-full'}`}>
         <img
-          src={instrument.image}
+          src={instrument.image ?? undefined}
           alt={instrument.name}
           className="aspect-square h-full w-full object-contain"
         />

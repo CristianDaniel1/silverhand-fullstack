@@ -56,19 +56,7 @@ export const ShopContainer = () => {
         {instrumentsLength > 0 && (
           <ShopList>
             {instruments.map((instrument) => {
-              if (instrument)
-                return (
-                  <ShopItem
-                    key={instrument.id}
-                    id={instrument.id}
-                    price={instrument.price}
-                    name={instrument.name}
-                    image={instrument.image}
-                    stringNum={instrument.stringNum}
-                    category={instrument.category}
-                    quant={instrument.quant}
-                  />
-                );
+              if (instrument) return <ShopItem key={instrument.id} {...instrument} />;
             })}
           </ShopList>
         )}

@@ -8,9 +8,12 @@ import type { PasswordType } from '../schemas/login';
 import { PasswordSchema } from '../schemas/login';
 import { useResetPassword } from '../hooks/mutations/useResetPassword';
 import { Spinner } from '../components/ui/Spinner';
+import { Link, useSearchParams } from 'react-router';
 
 const ResetPassword = () => {
   const { mutate, isPending } = useResetPassword();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get('token');
 
   const {
     register,
@@ -25,10 +28,26 @@ const ResetPassword = () => {
   });
 
   const onSubmit: SubmitHandler<PasswordType> = (data) => {
-    if (data.confirmPassword !== data.password) return;
+    if (!token || data.confirmPassword !== data.password) return;
 
-    mutate({ newPassword: data.password });
+    mutate({ token, newPassword: data.password });
   };
+
+  if (!token) {
+    return (
+      <main className="bg-slate-50 pt-8 sm:pt-12">
+        <div className="max-container-3 flex min-h-screen flex-col items-center gap-6 bg-white padding-x padding-y lg:max-container-2">
+          <h2 className="text-center font-merry text-3xl">Link de redefinição inválido</h2>
+          <p className="text-center">
+            Abra esta página pelo link enviado ao seu e-mail ou peça um novo link.
+          </p>
+          <Link to="/esqueci-minha-senha" className="font-semibold text-primary">
+            Pedir novo link
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="bg-slate-50 pt-8 sm:pt-12">

@@ -1,0 +1,132 @@
+import request from 'supertest';
+import { beforeEach, describe, expect, test } from 'vitest';
+import { createInstrument, signIn } from './factories.ts';
+import { API, app, imageStorage, resetDatabase } from './test-app.ts';
+
+const PNG_BYTES = Buffer.from('89504e470d0a1a0a', 'hex');
+
+describe('Catalog', () => {
+  beforeEach(resetDatabase);
+
+  test('lists with filters, search and sorting', async () => {
+    await createInstrument({ name: 'Guitarra Fender Strat', price: 9000, brand: 'Fender' });
+    await createInstrument({ name: 'Guitarra Tagima T-635', price: 1200, brand: 'Tagima' });
+    await createInstrument({
+      name: 'Contrabaixo Fender Jazz',
+      price: 7000,
+      category: 'CONTRABAIXO',
+    });
+
+    const guitars = await request(app)
+      .get(`${API}/instruments?category=guitarra&sort=price_asc`)
+      .expect(200);
+    expect(guitars.body.items.map((item: { brand: string }) => item.brand)).toEqual([
+      'Tagima',
+      'Fender',
+    ]);
+
+    const search = await request(app).get(`${API}/instruments?search=jazz`).expect(200);
+    expect(search.body.total).toBe(1);
+
+    const priced = await request(app)
+      .get(`${API}/instruments?minPrice=5000&maxPrice=8000`)
+      .expect(200);
+    expect(priced.body.items).toHaveLength(1);
+    expect(priced.body.items[0].price).toBe(7000);
+  });
+
+  test('paginates without repeating items', async () => {
+    for (let index = 0; index < 5; index++) await createInstrument({ price: 1000 });
+
+    const first = await request(app).get(`${API}/instruments?limit=3&sort=price_asc`).expect(200);
+    const second = await request(app)
+      .get(`${API}/instruments?limit=3&page=2&sort=price_asc`)
+      .expect(200);
+    const ids = [...first.body.items, ...second.body.items].map((item: { id: number }) => item.id);
+
+    expect(new Set(ids).size).toBe(5);
+    expect(first.body).toMatchObject({ total: 5, lastPage: 2, hasNextPage: true });
+    expect(second.body.hasNextPage).toBe(false);
+  });
+
+  test('finds an instrument by slug or id and hides archived ones', async () => {
+    const instrument = await createInstrument({ name: 'Violão Giannini Clássico' });
+    const archived = await createInstrument({ archived: true });
+
+    const bySlug = await request(app)
+      .get(`${API}/instruments/violao-giannini-classico`)
+      .expect(200);
+    expect(bySlug.body).toMatchObject({
+      id: instrument.id,
+      image: expect.stringContaining('https://'),
+    });
+
+    await request(app).get(`${API}/instruments/${instrument.id}`).expect(200);
+    await request(app).get(`${API}/instruments/${archived.id}`).expect(404);
+
+    const list = await request(app).get(`${API}/instruments`).expect(200);
+    expect(list.body.total).toBe(1);
+  });
+
+  test('lets only admins manage the catalog', async () => {
+    const payload = {
+      name: 'Guitarra Gibson Les Paul',
+      brand: 'Gibson',
+      price: 21999.9,
+      stringNum: 6,
+      stock: 3,
+      category: 'guitarra',
+      specs: { Corpo: 'Mogno', Captadores: 'Humbucker' },
+    };
+
+    await request(app).post(`${API}/instruments`).send(payload).expect(401);
+    const { session: customer } = await signIn();
+    await customer.post(`${API}/instruments`).send(payload).expect(403);
+
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const created = await admin.post(`${API}/instruments`).send(payload).expect(201);
+    expect(created.body).toMatchObject({
+      slug: 'guitarra-gibson-les-paul',
+      category: 'GUITARRA',
+      price: 21999.9,
+      specs: { Corpo: 'Mogno' },
+    });
+
+    await admin.post(`${API}/instruments`).send(payload).expect(409);
+
+    const updated = await admin
+      .put(`${API}/instruments/${created.body.id}`)
+      .send({ price: 19999, stock: 10 })
+      .expect(200);
+    expect(updated.body).toMatchObject({ price: 19999, stock: 10 });
+
+    await admin.delete(`${API}/instruments/${created.body.id}`).expect(200);
+    await request(app).get(`${API}/instruments/${created.body.id}`).expect(404);
+    await admin.post(`${API}/instruments/${created.body.id}/restore`).expect(200);
+  });
+
+  test('validates instrument data with field messages', async () => {
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const { body } = await admin.post(`${API}/instruments`).send({ name: 'Teste' }).expect(422);
+    expect(body.details.map((detail: { message: string }) => detail.message)).toEqual(
+      expect.arrayContaining([
+        'Price is required',
+        'stringNum is required',
+        'Category is required',
+      ]),
+    );
+  });
+
+  test('uploads gallery images for admins', async () => {
+    const instrument = await createInstrument();
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+
+    const { body } = await admin
+      .post(`${API}/instruments/${instrument.id}/images`)
+      .attach('image', PNG_BYTES, { filename: 'foto.png', contentType: 'image/png' })
+      .expect(201);
+
+    expect(body.images).toHaveLength(2);
+    expect(imageStorage.uploads).toEqual([{ folder: 'instruments', size: PNG_BYTES.length }]);
+  });
+});

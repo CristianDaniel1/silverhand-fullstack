@@ -4,9 +4,10 @@ import { CustomError } from '../../utils/CustomError';
 import { axiosInstance } from '../../libs/axios';
 import type { CartItem } from '../../types';
 
+/** Sets the absolute quantity of a cart line. */
 export const updateCartItem = async ({ id, quantity }: { id: number; quantity: number }) => {
   try {
-    const response: AxiosResponse<CartItem> = await axiosInstance.put(`cart/items/${id}`, {
+    const response: AxiosResponse<CartItem> = await axiosInstance.patch(`cart/items/${id}`, {
       quantity,
     });
 

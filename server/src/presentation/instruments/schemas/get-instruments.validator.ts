@@ -1,0 +1,26 @@
+import { z } from 'zod';
+import { INSTRUMENT_SORTS } from '../../../domain/instruments/constants/instrument.constants.ts';
+import { PaginationQuerySchema } from '../../shared/schemas/pagination.validator.ts';
+import { CategorySchema } from './category.validator.ts';
+
+export const GetInstrumentsQuerySchema = PaginationQuerySchema.extend({
+  category: CategorySchema.optional(),
+  stringNum: z.coerce.number().int().positive().optional(),
+  brand: z.string().trim().min(1).optional(),
+  search: z.string().trim().min(1).optional(),
+  minPrice: z.coerce
+    .number()
+    .nonnegative()
+    .optional()
+    .meta({ description: 'Preço mínimo em reais' }),
+  maxPrice: z.coerce
+    .number()
+    .nonnegative()
+    .optional()
+    .meta({ description: 'Preço máximo em reais' }),
+  featured: z
+    .enum(['true', 'false'])
+    .transform((featured) => featured === 'true')
+    .optional(),
+  sort: z.enum(INSTRUMENT_SORTS).default('newest'),
+});

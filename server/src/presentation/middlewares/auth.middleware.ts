@@ -1,66 +1,40 @@
 import type { NextFunction, Request, Response } from 'express';
-import { JwtAdapter } from '../../config/jwt.adapter.ts';
-import { prisma } from '../../data/postgres/index.ts';
-import { UserEntity } from '../../domain/entities/user.entity.ts';
+import type { TokenService } from '../../application/ports/token.port.ts';
+import { CustomError } from '../../domain/shared/errors/custom.error.ts';
+import type { UserRepository } from '../../domain/users/repositories/user.repository.ts';
+import { ACCESS_TOKEN_COOKIE } from '../auth/constants/auth-cookie.constants.ts';
 
-export class AuthMiddleWare {
-  static async validateJWT(req: Request, res: Response, next: NextFunction) {
-    let token = req.cookies['access_token'];
+export class AuthMiddleware {
+  constructor(
+    private readonly tokenService: TokenService,
+    private readonly userRepository: UserRepository,
+  ) {}
 
-    if (!token) {
-      const authorization = req.header('Authorization');
-      if (!authorization || !authorization.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'Unauthorized - No token provided' });
-      }
-      token = authorization.split(' ').at(1) || '';
-    }
+  private static readAccessToken(req: Request): string | undefined {
+    const cookieToken: unknown = req.cookies?.[ACCESS_TOKEN_COOKIE];
+    if (typeof cookieToken === 'string' && cookieToken) return cookieToken;
 
-    try {
-      const payload = await JwtAdapter.validateToken<{ id: string }>(token);
-      if (!payload) {
-        return res.status(401).json({ error: 'Unauthorized - Invalid token' });
-      }
-
-      const user = await prisma.user.findFirst({
-        where: { id: payload.id },
-      });
-
-      if (!user) {
-        return res.status(401).json({ error: 'Invalid token - user' });
-      }
-
-      req.user = UserEntity.fromObject(user);
-      next();
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: 'Internal Server Error' });
-    }
+    const authorization = req.header('authorization');
+    if (authorization?.startsWith('Bearer ')) return authorization.slice('Bearer '.length);
+    return undefined;
   }
 
-  static async validateResetToken(req: Request, res: Response, next: NextFunction) {
-    const resetToken = req.cookies['reset_token'];
-
-    if (!resetToken) {
-      return res.status(401).json({ error: 'Reset token não encontrado' });
-    }
-
-    try {
-      const user = await prisma.user.findFirst({
-        where: {
-          resetToken,
-          resetTokenExpiresAt: { gte: new Date() },
-        },
-      });
-
-      if (!user) {
-        return res.status(401).json({ error: 'Token inválido ou expirado' });
-      }
-
-      req.user = UserEntity.fromObject(user);
-      next();
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: 'Internal Server Error' });
-    }
+  private static invalidToken() {
+    return CustomError.unauthorized('INVALID_TOKEN', 'Sessão expirada, faça login novamente');
   }
+
+  /** Requires a valid access token (cookie or Bearer header) and loads the user into req.user. */
+  validateJWT = async (req: Request, res: Response, next: NextFunction) => {
+    const token = AuthMiddleware.readAccessToken(req);
+    if (!token) throw CustomError.unauthorized('NOT_AUTHENTICATED', 'Faça login para continuar');
+
+    const payload = this.tokenService.verifyAccessToken(token);
+    if (!payload) throw AuthMiddleware.invalidToken();
+
+    const user = await this.userRepository.findById(payload.userId);
+    if (!user) throw AuthMiddleware.invalidToken();
+
+    req.user = user;
+    next();
+  };
 }

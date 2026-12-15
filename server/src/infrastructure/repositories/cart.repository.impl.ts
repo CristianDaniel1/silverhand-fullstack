@@ -1,20 +1,43 @@
-import type { CreateCartDto } from '../../application/carts/dtos/create-cart.dto.ts';
-import type { CartDatasource } from '../../domain/datasources/cart.datasource.ts';
-import type { CartEntity } from '../../domain/entities/cart.entity.ts';
-import type { CartRepository } from '../../domain/repositories/cart.repository.ts';
+import type { CartItemEntity } from '../../domain/carts/entities/cart-item.entity.ts';
+import type { CartEntity } from '../../domain/carts/entities/cart.entity.ts';
+import type { CartRepository } from '../../domain/carts/repositories/cart.repository.ts';
+import type { PrismaDb } from '../../data/postgres/index.ts';
+import { CART_INCLUDE } from '../constants/prisma-includes.constants.ts';
+import { CartMapper } from '../mappers/cart.mapper.ts';
 
 export class CartRepositoryImpl implements CartRepository {
-  constructor(private readonly datasource: CartDatasource) {}
-  getCartItems(userId: string): Promise<CartEntity> {
-    return this.datasource.getCartItems(userId);
+  constructor(private readonly db: PrismaDb) {}
+
+  async getOrCreate(userId: string): Promise<CartEntity> {
+    const row = await this.db.cart.upsert({
+      where: { userId },
+      create: { userId },
+      update: {},
+      include: CART_INCLUDE,
+    });
+    return CartMapper.toEntity(row);
   }
-  create(createCartDto: CreateCartDto): Promise<CartEntity> {
-    return this.datasource.create(createCartDto);
+
+  async findByUserId(userId: string): Promise<CartEntity | null> {
+    const row = await this.db.cart.findUnique({ where: { userId }, include: CART_INCLUDE });
+    return row && CartMapper.toEntity(row);
   }
-  findByUserId(userId: string): Promise<CartEntity | null> {
-    return this.datasource.findByUserId(userId);
+
+  async saveItem(cartId: number, cartItem: CartItemEntity): Promise<CartItemEntity> {
+    const instrumentId = cartItem.instrument.id;
+    const row = await this.db.cartItem.upsert({
+      where: { cartId_instrumentId: { cartId, instrumentId } },
+      create: { cartId, instrumentId, quantity: cartItem.quantity },
+      update: { quantity: cartItem.quantity },
+    });
+    return cartItem.withId(row.id);
   }
-  deleteByUserId(userId: string, cartId: number): Promise<CartEntity> {
-    return this.datasource.deleteByUserId(userId, cartId);
+
+  async deleteItem(itemId: number): Promise<void> {
+    await this.db.cartItem.delete({ where: { id: itemId } });
+  }
+
+  async clear(cartId: number): Promise<void> {
+    await this.db.cartItem.deleteMany({ where: { cartId } });
   }
 }

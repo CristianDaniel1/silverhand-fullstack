@@ -11,3 +11,6 @@ src/generated/
 /mongo
 build/
 coverage/
+
+# Images uploaded in development (local storage)
+/uploads

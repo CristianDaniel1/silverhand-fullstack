@@ -1,24 +1,25 @@
 import { Router } from 'express';
-import { InstrumentRoutes } from './instruments/routes.ts';
-import { AuthRoutes } from './auth/routes.ts';
-import { UserRoutes } from './users/routes.ts';
-import { AuthMiddleWare } from './middlewares/auth.middleware.ts';
-import { CartRoutes } from './carts/routes.ts';
-import { OrderRoutes } from './orders/routes.ts';
-import { API_PREFIX } from './api-prefix.ts';
+import type { AuthMiddleware } from './middlewares/auth.middleware.ts';
+import { API_PREFIX } from './shared/constants/api.constants.ts';
+import type { AppRouteModules } from './shared/interfaces/app-route-modules.interface.ts';
 
 export class AppRoutes {
-  static get routes(): Router {
+  constructor(
+    private readonly modules: AppRouteModules,
+    private readonly authMiddleware: AuthMiddleware,
+  ) {}
+
+  get routes(): Router {
     const router = Router();
-    const endpoint = API_PREFIX;
+    const { modules } = this;
+    const { validateJWT } = this.authMiddleware;
 
-    router.use(`${endpoint}/instruments`, InstrumentRoutes.routes);
-    router.use(`${endpoint}/auth`, AuthRoutes.routes);
+    router.use(`${API_PREFIX}/auth`, modules.auth.routes);
+    router.use(`${API_PREFIX}/instruments`, modules.instruments.routes);
 
-    router.use(`${endpoint}/users`, [AuthMiddleWare.validateJWT], UserRoutes.routes);
-    router.use(`${endpoint}/cart`, [AuthMiddleWare.validateJWT], CartRoutes.routes);
-
-    router.use(`${endpoint}/orders`, [AuthMiddleWare.validateJWT], OrderRoutes.routes);
+    router.use(`${API_PREFIX}/users`, [validateJWT], modules.users.routes);
+    router.use(`${API_PREFIX}/cart`, [validateJWT], modules.cart.routes);
+    router.use(`${API_PREFIX}/orders`, [validateJWT], modules.orders.routes);
 
     return router;
   }

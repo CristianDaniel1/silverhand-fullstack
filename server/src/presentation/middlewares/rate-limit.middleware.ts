@@ -1,29 +1,36 @@
+import type { RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { NODE_ENV } from '../../config/envs.ts';
+import {
+  AUTH_RATE_LIMIT,
+  PASSWORD_RESET_RATE_LIMIT,
+} from '../shared/constants/rate-limit.constants.ts';
 
-const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
-const ONE_HOUR_MS = 60 * 60 * 1000;
+/** Brute-force protection for credentials and costly e-mails. */
+export class RateLimitMiddleware {
+  readonly auth: RequestHandler;
+  readonly passwordReset: RequestHandler;
 
-const isTestEnvironment = () => NODE_ENV === 'test';
+  /** @param isEnabled - False in tests, which make many requests in a row. */
+  constructor(isEnabled: boolean) {
+    const common = {
+      standardHeaders: 'draft-8' as const,
+      legacyHeaders: false,
+      skip: () => !isEnabled,
+    };
 
-/** Limits brute-force attempts on login and registration. */
-export const authRateLimit = rateLimit({
-  windowMs: FIFTEEN_MINUTES_MS,
-  limit: 20,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  skip: isTestEnvironment,
-  message: { error: 'Muitas tentativas. Tente novamente em alguns minutos.' },
-});
+    this.auth = rateLimit({
+      ...common,
+      ...AUTH_RATE_LIMIT,
+      message: {
+        error: 'Muitas tentativas. Tente novamente em alguns minutos.',
+        code: 'RATE_LIMITED',
+      },
+    });
 
-/** Limits password reset e-mails, which are costly and abusable. */
-export const passwordResetRateLimit = rateLimit({
-  windowMs: ONE_HOUR_MS,
-  limit: 5,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  skip: isTestEnvironment,
-  message: {
-    error: 'Muitos pedidos de redefinição. Tente novamente mais tarde.',
-  },
-});
+    this.passwordReset = rateLimit({
+      ...common,
+      ...PASSWORD_RESET_RATE_LIMIT,
+      message: { error: 'Muitos pedidos de redefinição. Tente mais tarde.', code: 'RATE_LIMITED' },
+    });
+  }
+}

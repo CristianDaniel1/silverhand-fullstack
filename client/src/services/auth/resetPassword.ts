@@ -2,9 +2,16 @@ import axios from 'axios';
 import { axiosInstance } from '../../libs/axios';
 import { CustomError } from '../../utils/CustomError';
 
-export const resetPassword = async ({ newPassword }: { newPassword: string }) => {
+interface ResetPasswordParams {
+  /** Token from the link sent by e-mail. */
+  token: string;
+  newPassword: string;
+}
+
+export const resetPassword = async ({ token, newPassword }: ResetPasswordParams) => {
   try {
     const response = await axiosInstance.post('auth/reset-password', {
+      token,
       newPassword,
     });
 

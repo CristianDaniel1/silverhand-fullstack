@@ -7,25 +7,41 @@ export interface InstrumentPreview {
 
 export type InstrumentCategory = 'contrabaixo' | 'guitarra' | 'violao';
 
-export interface Instrument {
+export interface InstrumentImage {
   id: number;
-  name: string;
-  price: number;
-  stringNum: number;
-  quant: number;
-  category: InstrumentCategory;
-  image: string;
+  url: string;
+  alt: string | null;
 }
 
-export interface PaginatedInstruments {
+export interface Instrument {
+  id: number;
+  slug: string;
+  name: string;
+  brand: string;
+  description: string | null;
+  legend: string | null;
+  specs: Record<string, string> | null;
+  price: number;
+  stringNum: number;
+  stock: number;
+  category: 'GUITARRA' | 'CONTRABAIXO' | 'VIOLAO';
+  isFeatured: boolean;
+  /** Cover image (first of the gallery). */
+  image: string | null;
+  images: InstrumentImage[];
+}
+
+export interface Page<Item> {
+  items: Item[];
   page: number;
   limit: number;
   total: number;
   lastPage: number;
   hasNextPage: boolean;
   hasPreviousPage: boolean;
-  instruments: Instrument[];
 }
+
+export type PaginatedInstruments = Page<Instrument>;
 
 export interface BodyLogin {
   email: string;
@@ -51,31 +67,40 @@ export interface UserAuth {
   profilePic?: string;
 }
 
-export enum OrderStatus {
-  COMPLETED = 'COMPLETED',
-  PENDING = 'PENDING',
-  CANCELED = 'CANCELED',
-  RETURNED = 'RETURNED',
-}
+export type OrderStatus =
+  'PENDING_PAYMENT' | 'PAID' | 'SHIPPED' | 'DELIVERED' | 'CANCELED' | 'REFUNDED';
+
+export type PaymentMethod = 'PIX' | 'CARD';
 
 export interface OrderItem {
   id: number;
-  orderId: string;
   instrumentId: number;
+  instrumentName: string;
+  instrumentImage: string | null;
+  unitPrice: number;
   quantity: number;
-  priceAtOrder: number;
-  instrumentName?: string;
-  instrumentImage?: string;
-  instrumentDetails?: Instrument;
+  lineTotal: number;
 }
 
 export interface Order {
   id: string;
   userId: string;
-  cartId: number;
-  totalPrice: number;
-  orderedAt: Date | string;
   status: OrderStatus;
+  orderedAt: string;
+  subtotal: number;
+  shippingCost: number;
+  discount: number;
+  total: number;
+  shipping: { recipientName: string; zipCode: string; address: string };
+  payment: {
+    method: PaymentMethod;
+    status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'REFUNDED' | 'CANCELED';
+    amount: number;
+    installments: number;
+    pixCode: string | null;
+    cardLast4: string | null;
+    paidAt: string | null;
+  } | null;
   items: OrderItem[];
 }
 
@@ -98,18 +123,17 @@ export interface UserRegister {
 
 export interface CartItem {
   id: number;
-  cartId: number;
-  quantity: number;
   instrumentId: number;
+  quantity: number;
+  lineTotal: number;
   instrument: Instrument;
 }
 
 export interface ShoppingCart {
   id: number;
-  userId: string;
   items: CartItem[];
-  totalItems?: number;
-  subtotal?: number;
+  totalItems: number;
+  subtotal: number;
 }
 
 export type CartResponse = ShoppingCart;

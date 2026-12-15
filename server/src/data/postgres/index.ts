@@ -1,7 +1,11 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { POSTGRES_URL } from '../../config/envs.ts';
-import { PrismaClient } from '../../generated/prisma/client.ts';
+import { PrismaClient, type Prisma } from '../../generated/prisma/client.ts';
 
-const adapter = new PrismaPg({ connectionString: POSTGRES_URL });
+/** The client itself or a transaction client: repositories work with either. */
+export type PrismaDb = PrismaClient | Prisma.TransactionClient;
 
-export const prisma = new PrismaClient({ adapter });
+export class PostgresDatabase {
+  static createClient(connectionString: string): PrismaClient {
+    return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  }
+}

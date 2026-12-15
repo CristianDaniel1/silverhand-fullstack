@@ -1,3 +1,4 @@
+import type { CustomError } from '../../utils/CustomError';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { queryClient } from '../../libs/tanstackQuery';
@@ -26,10 +27,10 @@ export const useCreateOrder = () => {
 
       navigate('/');
       deleteCartCache();
-      toast.success('Pedido realizado com sucesso');
+      toast.success('Pedido realizado! O pagamento via Pix aparece em Meus Pedidos.');
     },
-    onError: () => {
-      toast.error('Dados incorretos!');
+    onError: (error: CustomError) => {
+      toast.error(error.message || 'Não foi possível finalizar o pedido');
     },
   });
 

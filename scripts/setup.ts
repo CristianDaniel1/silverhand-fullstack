@@ -1,12 +1,11 @@
 // One-time (and idempotent) local setup: .env files, Docker infrastructure, migrations and seed.
 // Usage: pnpm setup   (requires Docker running)
-import { execFileSync, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   databaseUrlFromInfra,
-  POSTGRES_CONTAINER,
   readEnvFile,
   readInfraEnv,
   root,
@@ -15,8 +14,6 @@ import {
 } from './local-env.ts';
 
 const run = (command: string, cwd = root) => execSync(command, { cwd, stdio: 'inherit' });
-
-const INFRA_KEYS = ['POSTGRES_USER', 'POSTGRES_PASSWORD', 'POSTGRES_DB', 'POSTGRES_PORT'];
 
 /** Docker credentials taken from the connection URL the API already uses, if any. */
 const infraValuesFromServerEnv = (): Record<string, string> => {
@@ -47,7 +44,6 @@ if (existsSync(infraEnvPath)) {
 }
 
 const infraEnv = readInfraEnv();
-const infraValues = Object.fromEntries(INFRA_KEYS.map((key) => [key, infraEnv[key]]));
 
 // 2. server/.env: API configuration pointing at the Docker database, with a random JWT secret.
 const serverEnvPath = resolve(serverDir, '.env');
@@ -58,7 +54,6 @@ if (existsSync(serverEnvPath)) {
   writeFileSync(
     serverEnvPath,
     setEnvValues(template, {
-      ...infraValues,
       POSTGRES_URL: databaseUrlFromInfra(),
       JWT_SEED: randomBytes(32).toString('hex'),
     }),
@@ -76,8 +71,6 @@ if (existsSync(testEnvPath)) {
   writeFileSync(
     testEnvPath,
     setEnvValues(template, {
-      ...infraValues,
-      POSTGRES_DB: testDatabase,
       POSTGRES_URL: databaseUrlFromInfra(testDatabase),
     }),
   );
@@ -98,28 +91,8 @@ run('pnpm exec prisma generate', serverDir);
 run('pnpm exec prisma migrate deploy', serverDir);
 run('node scripts/prepare-test-db.ts');
 
-// 6. Seed only an empty database: the seed script wipes existing data.
-const instrumentCount = execFileSync(
-  'docker',
-  [
-    'exec',
-    POSTGRES_CONTAINER,
-    'psql',
-    '-U',
-    infraEnv.POSTGRES_USER,
-    '-d',
-    infraEnv.POSTGRES_DB,
-    '-tAc',
-    'SELECT count(*) FROM instruments',
-  ],
-  { encoding: 'utf8' },
-).trim();
-
-if (instrumentCount === '0') {
-  run('pnpm exec prisma db seed', serverDir);
-  console.log('✓ Database seeded');
-} else {
-  console.log(`✓ Database already has data (${instrumentCount} instruments), seed skipped`);
-}
+// 6. Demo users and instruments (idempotent: existing data is kept).
+run('pnpm exec prisma db seed', serverDir);
+console.log('✓ Demo data ensured');
 
 console.log('\nAll set. Run `pnpm dev` and open http://localhost:5173');

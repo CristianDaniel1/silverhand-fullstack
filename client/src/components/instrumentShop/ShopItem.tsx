@@ -24,7 +24,7 @@ export const ShopItem = ({ id, name, price, image }: Instrument) => {
       >
         <div className="aspect-square overflow-clip">
           <img
-            src={image}
+            src={image ?? undefined}
             alt={name}
             loading="lazy"
             className="aspect-square img-instrument object-cover"

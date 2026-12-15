@@ -18,7 +18,7 @@ export const useAddToCart = () => {
     },
     onError: (error: CustomError) => {
       if (error.status === 401) toast.error('É necessário fazer o login');
-      else toast.error('Não foi possível adicionar no carrinho');
+      else toast.error(error.message || 'Não foi possível adicionar no carrinho');
     },
   });
 

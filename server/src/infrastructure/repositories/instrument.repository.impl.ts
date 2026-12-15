@@ -1,27 +1,176 @@
-import type { CreateInstrumentDto } from '../../application/instruments/dtos/create-Instrument.dto.ts';
-import type { PaginationDto } from '../../application/instruments/dtos/pagination.dto.ts';
-import type { UpdateInstrumentDto } from '../../application/instruments/dtos/update-instrument.dto.ts';
-import type { InstrumentDatasource } from '../../domain/datasources/instrument.datasource.ts';
-import type { InstrumentEntity } from '../../domain/entities/instrument.entity.ts';
-import type { InstrumentRepository } from '../../domain/repositories/instrument.repository.ts';
-import type { PaginationResponseDto } from '../../application/instruments/dtos/pagination-response.dto.ts';
+import type { InstrumentSort } from '../../domain/instruments/constants/instrument.constants.ts';
+import type { InstrumentEntity } from '../../domain/instruments/entities/instrument.entity.ts';
+import type { InstrumentData } from '../../domain/instruments/interfaces/instrument-data.interface.ts';
+import type { InstrumentFilters } from '../../domain/instruments/interfaces/instrument-filters.interface.ts';
+import type { NewInstrumentImage } from '../../domain/instruments/interfaces/new-instrument-image.interface.ts';
+import type { InstrumentRepository } from '../../domain/instruments/repositories/instrument.repository.ts';
+import type { Page } from '../../domain/shared/interfaces/page.interface.ts';
+import type { PrismaDb } from '../../data/postgres/index.ts';
+import { Prisma } from '../../generated/prisma/client.ts';
+import { INSTRUMENT_INCLUDE } from '../constants/prisma-includes.constants.ts';
+import { InstrumentMapper } from '../mappers/instrument.mapper.ts';
+import { MoneyMapper } from '../mappers/money.mapper.ts';
 
 export class InstrumentRepositoryImpl implements InstrumentRepository {
-  constructor(private readonly datasource: InstrumentDatasource) {}
+  // `id` breaks ties so pagination is stable (no repeated or skipped items between pages)
+  private static readonly ORDER_BY: Record<
+    InstrumentSort,
+    Prisma.InstrumentOrderByWithRelationInput[]
+  > = {
+    newest: [{ createdAt: 'desc' }, { id: 'desc' }],
+    price_asc: [{ price: 'asc' }, { id: 'asc' }],
+    price_desc: [{ price: 'desc' }, { id: 'asc' }],
+    name: [{ name: 'asc' }, { id: 'asc' }],
+  };
 
-  create(createInstrumentDto: CreateInstrumentDto): Promise<InstrumentEntity> {
-    return this.datasource.create(createInstrumentDto);
+  constructor(private readonly db: PrismaDb) {}
+
+  private static toWhere(filters: InstrumentFilters): Prisma.InstrumentWhereInput {
+    const { minPrice, maxPrice, search } = filters;
+    const hasPriceRange = Boolean(minPrice || maxPrice);
+
+    return {
+      ...(!filters.includeArchived && { archivedAt: null }),
+      ...(filters.category && { category: filters.category }),
+      ...(filters.stringNum && { stringNum: filters.stringNum }),
+      ...(filters.brand && { brand: { equals: filters.brand, mode: 'insensitive' } }),
+      ...(filters.featured !== undefined && { isFeatured: filters.featured }),
+      ...(hasPriceRange && {
+        price: {
+          ...(minPrice && { gte: MoneyMapper.toDecimalString(minPrice) }),
+          ...(maxPrice && { lte: MoneyMapper.toDecimalString(maxPrice) }),
+        },
+      }),
+      ...(search && {
+        OR: [
+          { name: { contains: search, mode: 'insensitive' } },
+          { brand: { contains: search, mode: 'insensitive' } },
+        ],
+      }),
+    };
   }
-  getAll(paginationDto: PaginationDto): Promise<PaginationResponseDto<InstrumentEntity>> {
-    return this.datasource.getAll(paginationDto);
+
+  private static toUpdateData({
+    price,
+    specs,
+    ...data
+  }: Partial<InstrumentData>): Prisma.InstrumentUpdateInput {
+    return {
+      ...data,
+      ...(price && { price: MoneyMapper.toDecimalString(price) }),
+      // A JSON column needs Prisma.DbNull to be set to SQL NULL
+      ...(specs !== undefined && { specs: specs ?? Prisma.DbNull }),
+    };
   }
-  findById(id: number): Promise<InstrumentEntity> {
-    return this.datasource.findById(id);
+
+  async findMany(filters: InstrumentFilters): Promise<Page<InstrumentEntity>> {
+    const where = InstrumentRepositoryImpl.toWhere(filters);
+    const [rows, total] = await Promise.all([
+      this.db.instrument.findMany({
+        where,
+        include: INSTRUMENT_INCLUDE,
+        orderBy: InstrumentRepositoryImpl.ORDER_BY[filters.sort],
+        skip: (filters.page - 1) * filters.limit,
+        take: filters.limit,
+      }),
+      this.db.instrument.count({ where }),
+    ]);
+
+    return { items: rows.map((row) => InstrumentMapper.toEntity(row)), total };
   }
-  updateById(updateInstrumentDto: UpdateInstrumentDto): Promise<InstrumentEntity> {
-    return this.datasource.updateById(updateInstrumentDto);
+
+  async findById(id: number): Promise<InstrumentEntity | null> {
+    const row = await this.db.instrument.findUnique({
+      where: { id },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return row && InstrumentMapper.toEntity(row);
   }
-  deleteById(id: number): Promise<InstrumentEntity> {
-    return this.datasource.deleteById(id);
+
+  async findBySlug(slug: string): Promise<InstrumentEntity | null> {
+    const row = await this.db.instrument.findUnique({
+      where: { slug },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return row && InstrumentMapper.toEntity(row);
+  }
+
+  async findBrands(): Promise<string[]> {
+    const rows = await this.db.instrument.findMany({
+      where: { archivedAt: null },
+      select: { brand: true },
+      distinct: ['brand'],
+      orderBy: { brand: 'asc' },
+    });
+    return rows.map((row) => row.brand);
+  }
+
+  async existsWithName(name: string, exceptId?: number): Promise<boolean> {
+    const count = await this.db.instrument.count({
+      where: {
+        name: { equals: name, mode: 'insensitive' },
+        ...(exceptId && { id: { not: exceptId } }),
+      },
+    });
+    return count > 0;
+  }
+
+  async create(data: InstrumentData, images: NewInstrumentImage[]): Promise<InstrumentEntity> {
+    const row = await this.db.instrument.create({
+      data: {
+        ...data,
+        price: MoneyMapper.toDecimalString(data.price),
+        specs: data.specs ?? Prisma.DbNull,
+        images: {
+          create: images.map((image, position) => ({ url: image.url, alt: image.alt, position })),
+        },
+      },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return InstrumentMapper.toEntity(row);
+  }
+
+  async update(id: number, data: Partial<InstrumentData>): Promise<InstrumentEntity> {
+    const row = await this.db.instrument.update({
+      where: { id },
+      data: InstrumentRepositoryImpl.toUpdateData(data),
+      include: INSTRUMENT_INCLUDE,
+    });
+    return InstrumentMapper.toEntity(row);
+  }
+
+  async addImage(id: number, image: NewInstrumentImage): Promise<InstrumentEntity> {
+    const position = await this.db.instrumentImage.count({ where: { instrumentId: id } });
+    await this.db.instrumentImage.create({
+      data: { instrumentId: id, url: image.url, alt: image.alt, position },
+    });
+
+    const row = await this.db.instrument.findUniqueOrThrow({
+      where: { id },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return InstrumentMapper.toEntity(row);
+  }
+
+  async setArchived(id: number, archivedAt: Date | null): Promise<InstrumentEntity> {
+    const row = await this.db.instrument.update({
+      where: { id },
+      data: { archivedAt },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return InstrumentMapper.toEntity(row);
+  }
+
+  async decrementStock(id: number, quantity: number): Promise<boolean> {
+    // A conditional UPDATE: concurrent checkouts cannot both take the last unit.
+    const { count } = await this.db.instrument.updateMany({
+      where: { id, archivedAt: null, stock: { gte: quantity } },
+      data: { stock: { decrement: quantity } },
+    });
+    return count === 1;
+  }
+
+  async incrementStock(id: number, quantity: number): Promise<void> {
+    await this.db.instrument.update({ where: { id }, data: { stock: { increment: quantity } } });
   }
 }

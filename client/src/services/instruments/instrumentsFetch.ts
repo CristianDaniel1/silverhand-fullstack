@@ -24,14 +24,14 @@ export const fetchInstruments = async ({
   search,
   signal,
 }: FetchInstruments) => {
-  let url = `instruments?page=${page}&limit=${limit}`;
-
-  if (category) url += `&category=${category}`;
-  if (stringNum) url += `&stringNum=${stringNum}`;
-  if (search) url += `&search=${search}`;
+  // axios encodes the params (a search like "Jazz & Blues" must not break the URL)
+  const params = { page, limit, category: category ?? undefined, stringNum, search };
 
   try {
-    const response: AxiosResponse<PaginatedInstruments> = await axiosInstance.get(url, { signal });
+    const response: AxiosResponse<PaginatedInstruments> = await axiosInstance.get('instruments', {
+      params,
+      signal,
+    });
 
     const { page: currentPage, lastPage } = response.data;
 

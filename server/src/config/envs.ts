@@ -21,9 +21,20 @@ const parseOrigins = (rawOrigins: string): string[] => {
     .filter(Boolean);
 };
 
+/** Empty strings in .env files mean "not set". */
+const optionalString = z
+  .string()
+  .optional()
+  .transform((value) => value || undefined);
+
 const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(3000),
-  PUBLIC_PATH: z.string().default('public'),
+  /** Public URL of the store (links in e-mails). */
+  APP_URL: z.url().default('http://localhost:5173'),
+  /** Public URL of this API (locally stored images). */
+  API_PUBLIC_URL: z.url().optional(),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
   ACCEPTED_ORIGINS: z
     .string()
     .optional()
@@ -40,22 +51,19 @@ const envSchema = z.object({
         return z.NEVER;
       }
     }),
-  POSTGRES_URL: z.string(),
-  POSTGRES_USER: z.string().default('postgres'),
-  POSTGRES_PORT: z.coerce.number().default(5432),
-  POSTGRES_PASSWORD: z.string().min(1, 'postgres password is required'),
-  POSTGRES_DB: z.string().min(1, 'database name is required'),
+  POSTGRES_URL: z.string().min(1, 'POSTGRES_URL is required'),
+  JWT_SEED: z.string().min(1, 'JWT_SEED is required'),
   // SMTP host/port (e.g. Mailpit) take precedence over a named service such as gmail.
-  MAILER_HOST: z.string().optional(),
+  MAILER_HOST: optionalString,
   MAILER_PORT: z.coerce.number().int().positive().default(1025),
   MAILER_SERVICE: z.string().default(''),
   MAILER_EMAIL: z.email(),
   MAILER_SECRET_KEY: z.string().default(''),
-  CLOUDINARY_API_KEY: z.string(),
-  CLOUDINARY_API_SECRET: z.string(),
-  CLOUDINARY_CLOUD_NAME: z.string(),
-  JWT_SEED: z.string().min(1, 'JWT SEED is required'),
-  NODE_ENV: z.string(),
+  // Without Cloudinary, uploaded images are stored on disk and served by the API.
+  CLOUDINARY_CLOUD_NAME: optionalString,
+  CLOUDINARY_API_KEY: optionalString,
+  CLOUDINARY_API_SECRET: optionalString,
+  UPLOADS_DIR: z.string().default('uploads'),
 });
 
 // Tests load .env.test in tests/setup.ts instead.
@@ -70,23 +78,10 @@ if (!success) {
   process.exit(1);
 }
 
-export const {
-  PORT,
-  PUBLIC_PATH,
-  ACCEPTED_ORIGINS,
-  POSTGRES_URL,
-  POSTGRES_USER,
-  POSTGRES_PORT,
-  POSTGRES_PASSWORD,
-  POSTGRES_DB,
-  MAILER_HOST,
-  MAILER_PORT,
-  MAILER_SERVICE,
-  MAILER_EMAIL,
-  MAILER_SECRET_KEY,
-  CLOUDINARY_API_KEY,
-  CLOUDINARY_API_SECRET,
-  CLOUDINARY_CLOUD_NAME,
-  JWT_SEED,
-  NODE_ENV,
-} = data;
+export const envs = {
+  ...data,
+  API_PUBLIC_URL: data.API_PUBLIC_URL ?? `http://localhost:${data.PORT}`,
+  LOG_LEVEL: data.LOG_LEVEL ?? (data.NODE_ENV === 'test' ? 'silent' : 'info'),
+};
+
+export type Envs = typeof envs;

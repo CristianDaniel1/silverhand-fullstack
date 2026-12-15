@@ -16,7 +16,7 @@
 
 | **Front-End**    | **Back-End**       | **Testes / DevOps** |
 | ---------------- | ------------------ | ------------------- |
-| React            | Node.js            | Jest                |
+| React            | Node.js            | Vitest              |
 | TypeScript       | Express.js         | Docker              |
 | TailwindCSS      | PostgreSQL/Prisma  |                     |
 | React Router DOM | JWT (autenticação) |                     |
@@ -84,67 +84,62 @@
 
 ---
 
-## 🎯 Endpoints de Instrumentos (Exemplos)
+## 🎯 API
 
-### ✅ GET `/silverhand/api/instruments`
+A documentação completa (OpenAPI 3.1, gerada a partir das próprias validações) fica em **[http://localhost:3000/docs](http://localhost:3000/docs)** com o projeto rodando. Todas as rotas ficam sob `/api/v1`.
 
-Retorna todos os instrumentos, com filtros opcionais por categoria, número de cordas e paginação.
+| Recurso      | Principais rotas                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Autenticação | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/check`            |
+| Senha        | `POST /auth/request-password-reset`, `POST /auth/reset-password`                                                   |
+| Catálogo     | `GET /instruments` (filtros, busca, ordenação, paginação), `GET /instruments/:idOrSlug`, `GET /instruments/brands` |
+| Carrinho     | `GET /cart`, `POST /cart/items`, `PATCH /cart/items/:id`, `DELETE /cart/items/:id`                                 |
+| Pedidos      | `GET /orders/quote`, `POST /orders`, `GET /orders/mine`, `POST /orders/:id/cancel`                                 |
+| Pagamento    | `POST /orders/:id/payment/pix/confirm`, `POST /orders/:id/payment/card`                                            |
+| Admin        | `POST/PUT/DELETE /instruments`, `GET /orders`, `PATCH /orders/:id/status`, `GET /users`, `PATCH /users/:id/role`   |
 
-**Exemplo de Requisição:**
-
-```
-GET http://localhost:3000/silverhand/api/instruments?category=contrabaixo&page=1&stringNum=6
-```
-
-**Resposta:**
+**Exemplo:** `GET /api/v1/instruments?category=guitarra&sort=price_asc&limit=2`
 
 ```json
 {
-  "page": 1,
-  "limit": 10,
-  "total": 32,
-  "lastPage": 4,
-  "hasNextPage": true,
-  "hasPreviousPage": false,
-  "instruments": [
+  "items": [
     {
-      "id": 206,
-      "name": "Contrabaixo Squier Jazz Bass Classic Vibe 70s - Natural",
-      "price": 5661,
-      "stringNum": 4,
-      "quant": 22,
-      "category": "CONTRABAIXO",
-      "image": "https://res.cloudinary.com/dlqnorek4/image/upload/v1750126389/Contrabaixo_Squier_Jazz_Bass_Classic_Vibe_70s_-_Natural_lxgrcm.webp"
+      "id": 3,
+      "slug": "guitarra-prs-se-nf3-maple-metallic-orange",
+      "name": "Guitarra PRS SE NF3 Maple - Metallic Orange",
+      "brand": "PRS",
+      "price": 11168.28,
+      "stock": 16,
+      "category": "GUITARRA",
+      "image": "https://res.cloudinary.com/…"
     }
-  ]
+  ],
+  "page": 1,
+  "limit": 2,
+  "total": 12,
+  "lastPage": 6,
+  "hasNextPage": true,
+  "hasPreviousPage": false
 }
 ```
 
----
+Erros seguem sempre o formato `{ "error": "mensagem", "code": "OUT_OF_STOCK", "details": [...] }`.
 
-### ✅ GET `/silverhand/api/instruments/:id`
+### Regras de negócio
 
-Retorna um instrumento específico pelo ID.
+- **Estoque:** o carrinho respeita o estoque (máximo de 10 unidades por instrumento) e o pedido reserva as unidades numa transação, então duas compras simultâneas não vendem a mesma última unidade.
+- **Preço:** Pix tem 10% de desconto sobre os produtos; frete grátis a partir de R$ 3.000 (abaixo disso, valor fixo por região do CEP); cartão em até 10x sem juros (parcela mínima de R$ 100).
+- **Pedido:** `PENDING_PAYMENT` → `PAID` → `SHIPPED` → `DELIVERED`. Pedidos aguardando pagamento podem ser cancelados e pagos podem ser reembolsados; nos dois casos o estoque volta.
+- **Pagamento simulado:** nenhum valor real é cobrado. O Pix gera um código fictício e é confirmado pela rota de simulação; no cartão, `4242 4242 4242 4242` é aprovado e `4000 0000 0000 0002` é recusado.
+- **Sessão:** token de acesso de 15 minutos e refresh token rotativo de 30 dias em cookies `httpOnly`; reutilizar um refresh token antigo encerra todas as sessões da conta.
 
-**Exemplo de Requisição:**
+### Contas de demonstração
 
-```
-GET http://localhost:3000/silverhand/api/instruments/206
-```
+Criadas pelo seed (`pnpm setup` ou `pnpm db:seed`). As demais contas, incluindo as de administrador, estão em `server/src/data/seed/data.ts`.
 
-**Resposta:**
-
-```json
-{
-  "id": 206,
-  "name": "Contrabaixo Squier Jazz Bass Classic Vibe 70s - Natural",
-  "price": 5661,
-  "stringNum": 4,
-  "quant": 22,
-  "category": "CONTRABAIXO",
-  "image": "https://res.cloudinary.com/dlqnorek4/image/upload/v1750126389/Contrabaixo_Squier_Jazz_Bass_Classic_Vibe_70s_-_Natural_lxgrcm.webp"
-}
-```
+| Perfil  | E-mail                | Senha    |
+| ------- | --------------------- | -------- |
+| Cliente | `cris@silverhand.com` | `123456` |
 
 ---
 

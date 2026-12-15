@@ -1,0 +1,48 @@
+import type { InstrumentCategory } from '../../../domain/instruments/constants/instrument.constants.ts';
+import type { InstrumentEntity } from '../../../domain/instruments/entities/instrument.entity.ts';
+import type { InstrumentSpecs } from '../../../domain/instruments/interfaces/instrument-specs.interface.ts';
+import { InstrumentImageResponseDto } from './instrument-image-response.dto.ts';
+
+export class InstrumentResponseDto {
+  private constructor(
+    public readonly id: number,
+    public readonly slug: string,
+    public readonly name: string,
+    public readonly brand: string,
+    public readonly description: string | null,
+    public readonly legend: string | null,
+    public readonly specs: InstrumentSpecs | null,
+    /** Price in reais. */
+    public readonly price: number,
+    public readonly stringNum: number,
+    public readonly stock: number,
+    public readonly category: InstrumentCategory,
+    public readonly isFeatured: boolean,
+    /** Cover image (first of the gallery). */
+    public readonly image: string | null,
+    public readonly images: InstrumentImageResponseDto[],
+    public readonly archived: boolean,
+    public readonly createdAt: string,
+  ) {}
+
+  static fromEntity(instrument: InstrumentEntity): InstrumentResponseDto {
+    return new InstrumentResponseDto(
+      instrument.id,
+      instrument.slug,
+      instrument.name,
+      instrument.brand,
+      instrument.description,
+      instrument.legend,
+      instrument.specs,
+      instrument.price.toDecimal(),
+      instrument.stringNum,
+      instrument.stock,
+      instrument.category,
+      instrument.isFeatured,
+      instrument.coverImage,
+      instrument.images.map((image) => InstrumentImageResponseDto.fromImage(image)),
+      instrument.isArchived,
+      instrument.createdAt.toISOString(),
+    );
+  }
+}

@@ -1,3 +1,4 @@
+import type { CustomError } from '../../utils/CustomError';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { resetPassword } from '../../services/auth/resetPassword';
@@ -13,8 +14,8 @@ export const useResetPassword = () => {
 
       navigate('/login');
     },
-    onError: () => {
-      toast.error('Erro ao atualizar a senha');
+    onError: (error: CustomError) => {
+      toast.error(error.message || 'Erro ao atualizar a senha');
     },
   });
 

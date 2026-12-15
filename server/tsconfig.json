@@ -8,8 +8,8 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
-    "typeRoots": ["./src/types", "./node_modules/@types"],
-    "types": ["node"],
+
+    "types": ["node", "multer"],
 
     "strict": true,
     "noUncheckedIndexedAccess": true,

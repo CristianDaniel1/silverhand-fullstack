@@ -20,7 +20,7 @@ export const Order = (order: OrderType) => {
         <div className="grid h-full grid-cols-1 items-center">
           <div className="text-emerald-800">{dateFormatter(order.orderedAt)}</div>
           <div className="text-lg sm:text-xl">
-            Total: <span>{currencyFormatter(order.totalPrice)}</span>
+            Total: <span>{currencyFormatter(order.total)}</span>
           </div>
         </div>
         <div className="bg-white py-4 xs:justify-self-end">
