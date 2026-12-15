@@ -8,7 +8,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './libs/tanstackQuery.ts';
 import { createAuthLoader, loggedLoader } from './utils/loaders/authLoader.ts';
 import FallbackElement from './pages/FallbackElement.tsx';
-import { Toaster } from 'sonner';
+import { Toaster } from './shared/components/ui/Toaster.tsx';
 import { instrumentLoader } from './utils/loaders/instrumentLoader.ts';
 import { Spinner } from './components/ui/Spinner.tsx';
 
@@ -118,12 +118,31 @@ const router = createBrowserRouter([
       },
     ],
   },
+  // Design system catalog; removed from production builds.
+  ...(import.meta.env.DEV
+    ? [
+        {
+          path: '/dev/ui',
+          lazy: async () => {
+            const { default: Component } = await import('./pages/dev-ui/DevUiPage.tsx');
+            return { Component };
+          },
+        },
+        {
+          path: '/dev/ui/auth',
+          lazy: async () => {
+            const { default: Component } = await import('./pages/dev-ui/DevAuthPreviewPage.tsx');
+            return { Component };
+          },
+        },
+      ]
+    : []),
 ]);
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster position="top-center" richColors />
+      <Toaster />
       <RouterProvider router={router} />
     </QueryClientProvider>
   );

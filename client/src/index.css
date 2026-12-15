@@ -1,27 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap')
-layer(base);
-
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
-
-/* Design tokens. The palette and typography are redesigned in stage 5 (design system). */
-@theme {
-  --color-primary: #ff4949;
-  --color-secundary: #010012;
-  --color-tertiary: #2bbde7;
-
-  --breakpoint-xs: 480px;
-
-  --font-merry: 'Merriweather', serif;
-
-  --animate-underline: underline 0.2s ease-in-out backwards;
-  --animate-slide-up: slide-up 0.5s ease-in-out backwards;
-  --animate-slide-down: slide-down 0.5s ease-in-out backwards;
-  --animate-slide-left: slide-left 0.5s ease-in-out forwards;
-  --animate-slide-right: slide-right 0.5s ease-in-out forwards;
-  --animate-appear-transform: appear-transform 0.5s ease-in-out both;
-  --animate-opacity: opacity 0.3s ease-in-out backwards;
-  --animate-opacity-pulse: opacity-pulse 0.4s ease-in-out backwards;
-}
+@import './styles/theme.css';
 
 /* Global so arbitrary values such as animate-[slide-up_0.5s] can use them. */
 @keyframes underline {

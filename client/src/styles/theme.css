@@ -1,0 +1,101 @@
+/*
+  SilverHand design tokens ("Chrome & Bourbon").
+  Dark surfaces (ink, stage) carry the brand: header, hero, footer, the Johnny side of auth.
+  Light surfaces (paper) are for reading and buying: forms, catalog, product, checkout, admin.
+  Contrast of every text pair is checked by `pnpm --filter @silverhand/web contrast`.
+*/
+@theme {
+  /* Dark surfaces */
+  --color-ink: #0e0c0d;
+  --color-stage: #1a1517;
+  --color-stage-raised: #2a2225;
+
+  /* Brand */
+  --color-oxblood: #7a1424;
+  --color-ember: #e2483d;
+  /* Ember for text and links on light surfaces (plain ember is below AA there). */
+  --color-ember-deep: #c4352b;
+  --color-chrome: #b9bec4;
+  --color-bone: #efe9e1;
+  /* Johnny's lines, blue like the subtitles of the game. Always on a dark panel (see JohnnyQuote). */
+  --color-relic: #2bbde7;
+
+  /* Light surfaces */
+  --color-paper: #ffffff;
+  --color-paper-muted: #f6f2ec;
+  --color-line: #e4ddd5;
+  --color-smoke: #6b6468;
+
+  /* Feedback: the plain tone is for light surfaces, -bright for dark ones. */
+  --color-success: #187a42;
+  --color-success-bright: #2fb36a;
+  --color-warning: #8f5e14;
+  --color-warning-bright: #e0a33a;
+  --color-danger: #b42318;
+  --color-danger-bright: #ff6b5e;
+
+  /* Legacy names, kept until the pages adopt the design system (stage 6). */
+  --color-primary: var(--color-ember);
+  --color-secundary: var(--color-ink);
+  --color-tertiary: var(--color-chrome);
+
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  /* Only for Johnny's lines. */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Legacy name of the heading font. */
+  --font-merry: var(--font-display);
+
+  --text-display-xl: clamp(3rem, 8vw, 6.5rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 700;
+  --text-display: clamp(2.25rem, 5vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  /* Shape */
+  --radius-control: 0.1875rem;
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-rise: rise 0.4s var(--ease-snappy) backwards;
+
+  --breakpoint-xs: 480px;
+
+  --animate-underline: underline 0.2s ease-in-out backwards;
+  --animate-slide-up: slide-up 0.5s ease-in-out backwards;
+  --animate-slide-down: slide-down 0.5s ease-in-out backwards;
+  --animate-slide-left: slide-left 0.5s ease-in-out forwards;
+  --animate-slide-right: slide-right 0.5s ease-in-out forwards;
+  --animate-appear-transform: appear-transform 0.5s ease-in-out both;
+  --animate-opacity: opacity 0.3s ease-in-out backwards;
+  --animate-opacity-pulse: opacity-pulse 0.4s ease-in-out backwards;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
