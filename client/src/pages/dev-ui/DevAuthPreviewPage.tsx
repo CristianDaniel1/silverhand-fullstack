@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { AuthLayout } from '@/shared/components/layout/AuthLayout';
+import loginImage from '@/assets/rock-in.webp';
+import { AuthSplitLayout } from '@/shared/components/layout/AuthSplitLayout';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
 import { PasswordInput } from '@/shared/components/ui/PasswordInput';
@@ -10,7 +11,7 @@ const DevAuthPreviewPage = () => {
   const johnnyLine = useJohnnyLine('login');
 
   return (
-    <AuthLayout johnnyLine={johnnyLine}>
+    <AuthSplitLayout johnnyLine={johnnyLine} imageSrc={loginImage} imageAlt="Guitarrista no palco">
       <h1 className="font-display text-display">Entrar</h1>
       <p className="pt-2 pb-8 text-smoke">Acesse sua conta para finalizar a compra.</p>
       <form className="flex flex-col gap-5" onSubmit={(event) => event.preventDefault()}>
@@ -26,7 +27,7 @@ const DevAuthPreviewPage = () => {
           Voltar ao /dev/ui
         </Link>
       </p>
-    </AuthLayout>
+    </AuthSplitLayout>
   );
 };
 

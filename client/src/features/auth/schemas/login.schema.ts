@@ -1,32 +1,26 @@
 import { z } from 'zod';
+import { PasswordFieldSchema } from '@/shared/schemas/user-fields.schema';
 
-const emailSchema = z.email({
-  error: (issue) => (issue.input === undefined ? 'E-mail é obrigatório' : 'E-mail inválido'),
+const EmailFieldSchema = z.email({
+  error: (issue) => (issue.input ? 'E-mail inválido' : 'Informe o seu e-mail'),
 });
 
-const passwordSchema = z
-  .string({ error: 'Senha é obrigatória' })
-  .min(6, 'Senha precisa ter pelo menos 6 dígitos')
-  .max(40, 'Também não exagera né');
-
 export const LoginSchema = z.object({
-  email: emailSchema,
-  password: passwordSchema,
+  email: EmailFieldSchema,
+  // Only presence: the rules of a new password do not apply to signing in.
+  password: z.string().min(1, 'Informe a sua senha'),
 });
 
 export const EmailSchema = z.object({
-  email: emailSchema,
+  email: EmailFieldSchema,
 });
 
 export const NewPasswordSchema = z
   .object({
-    password: passwordSchema,
-    confirmPassword: z
-      .string()
-      .min(6, 'Senha precisa ter pelo menos 6 dígitos')
-      .max(40, 'Senha muito longa'),
+    password: PasswordFieldSchema,
+    confirmPassword: z.string(),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine((passwords) => passwords.password === passwords.confirmPassword, {
     message: 'As senhas não coincidem',
     path: ['confirmPassword'],
   });

@@ -4,9 +4,9 @@ import { fetchInstruments } from '../../api/catalog.api';
 import { catalogKeys } from '../../api/catalog.keys';
 import { CATALOG_STALE_TIME_MS } from '../../constants/catalog.constants';
 
-/** Catalog pages for "load more": every loaded page, flattened. */
+/** Catalog pages for "load more": every loaded page, flattened, and the overall total. */
 export const useInstruments = (filters: CatalogFilters) => {
-  const { data, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isError, error } =
+  const { data, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isError, refetch } =
     useInfiniteQuery({
       queryKey: catalogKeys.list(filters),
       queryFn: ({ pageParam, signal }) => fetchInstruments({ ...filters, page: pageParam, signal }),
@@ -17,11 +17,12 @@ export const useInstruments = (filters: CatalogFilters) => {
 
   return {
     instruments: data?.pages.flatMap((page) => page.items) ?? [],
+    total: data?.pages[0]?.total,
     fetchNextPage,
     hasNextPage,
     isPending,
     isFetchingNextPage,
     isError,
-    error,
+    refetch,
   };
 };

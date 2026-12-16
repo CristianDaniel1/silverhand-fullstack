@@ -1,104 +1,134 @@
-import { useParams } from 'react-router';
-import { AddToCartButton, useAddToCart } from '@/features/cart';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { AddToCartButton } from '@/features/cart';
 import {
-  CATEGORY_LABELS,
-  DetailsImage,
-  formatOriginalPrice,
-  instrumentIdFromParam,
+  CATALOG_CATEGORY_BY_CODE,
+  CATEGORY_TITLES,
+  catalogPath,
+  InstrumentGallery,
+  InstrumentPrice,
   RelatedInstruments,
+  SpecsTable,
+  StockBadge,
   useInstrument,
 } from '@/features/catalog';
-import { CreditCardIcon } from '@/shared/components/icons/CreditCardIcon';
-import { PixIcon } from '@/shared/components/icons/PixIcon';
-import { StarIcon } from '@/shared/components/icons/StarIcon';
-import { Button } from '@/shared/components/legacy-ui/Button';
-import { formatCurrency } from '@/shared/utils/format.utils';
+import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
+import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
+import { ROUTES } from '@/shared/constants/routes.constants';
+import { InstrumentFacts } from './components/InstrumentFacts';
+import { PurchaseConditions } from './components/PurchaseConditions';
+import { instrumentFacts } from './utils/instrument-facts.utils';
+import { productJsonLd } from './utils/product-json-ld.utils';
 
 /** Product page. The route loader has already cached the instrument. */
 export const InstrumentDetailsPage = () => {
-  const { instrumentId = '' } = useParams();
-  const { data: instrument } = useInstrument(instrumentIdFromParam(instrumentId));
-  const { mutate: addToCart, isPending: isAdding } = useAddToCart();
+  const { slug = '' } = useParams();
+  const { data: instrument } = useInstrument(slug);
+  const [quantity, setQuantity] = useState(1);
+
+  if (!instrument) return null;
+
+  const category = CATALOG_CATEGORY_BY_CODE[instrument.category];
+  const isSoldOut = instrument.stock <= 0;
+  const hasSpecs = Boolean(instrument.specs && Object.keys(instrument.specs).length);
 
   return (
-    <main className="relative overflow-x-clip">
-      <section className="max-container padding-y sm:padding-x">
-        <article className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-20">
-          {instrument && (
-            <>
-              <DetailsImage
-                key={instrument.id}
-                image={instrument.image ?? ''}
-                name={instrument.name}
-              />
-              <div className="padding-x py-6 md:py-8 md:pr-12 md:pl-0 lg:py-14 lg:pr-20">
-                <div className="grid gap-4 pb-4">
-                  <div>
-                    <h2 className="text-3xl">{instrument.name}</h2>
-                    <div className="flex items-center pt-4" aria-hidden="true">
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <StarIcon className="text-amber-500" key={index} />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="py-4">
-                    <div className="text-lg font-semibold text-balance text-secundary/50 line-through">
-                      {formatOriginalPrice(instrument.price)}
-                    </div>
-                    <div className="text-2xl font-semibold text-balance text-amber-600 lg:text-3xl">
-                      {formatCurrency(instrument.price)}{' '}
-                      <span className="text-sm font-medium text-secundary/70">À vista</span>{' '}
-                      <span className="text-sm font-medium text-secundary/50">
-                        (com 10% de desconto)
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="pb-4 font-medium tracking-wider text-secundary">Detalhes:</h3>
-                  <div className="grid grid-cols-1 gap-4 pb-6 sm:grid-cols-2">
-                    <div className="border border-secundary/20 px-4 py-3">
-                      Número de Cordas:{' '}
-                      <span className="font-medium text-primary">{instrument.stringNum}</span>
-                    </div>
-                    <div className="border border-secundary/20 px-4 py-3">
-                      Categoria:{' '}
-                      <span className="font-medium text-primary capitalize">
-                        {CATEGORY_LABELS[instrument.category]}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="border-t border-t-secundary/10 pt-4">
-                  <p className="pb-2">Adicione no seu carrinho e faça já o seu pagamento</p>
-                  <div className="flex gap-4 pb-4 font-medium text-secundary/80">
-                    <div className="flex items-center gap-2">
-                      <PixIcon className="size-8" /> Pix
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CreditCardIcon className="size-8" /> Cartão
-                    </div>
-                  </div>
-                  <Button
-                    bgColor
-                    disabled={isAdding}
-                    onClick={() => addToCart(instrument.id)}
-                    className="w-full"
-                  >
-                    {isAdding ? 'Adicionando...' : 'Adicionar no carrinho'}
-                  </Button>
-                </div>
+    <main className="mx-auto flex max-w-7xl flex-col gap-16 px-4 py-8 sm:px-6 lg:px-8">
+      <title>{`${instrument.name} · SilverHand`}</title>
+      <meta
+        name="description"
+        content={
+          instrument.description ?? `${instrument.name}, ${instrument.brand}. Compre na SilverHand.`
+        }
+      />
+      <script type="application/ld+json">{productJsonLd(instrument)}</script>
+
+      <div className="flex flex-col gap-6">
+        <nav aria-label="Trilha de navegação">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-smoke">
+            <li>
+              <Link to={ROUTES.home} className="hover:text-ink">
+                Início
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link to={catalogPath({ category })} className="hover:text-ink">
+                {CATEGORY_TITLES[category]}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="truncate text-ink">
+              {instrument.name}
+            </li>
+          </ol>
+        </nav>
+
+        <article className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <InstrumentGallery
+            key={instrument.id}
+            name={instrument.name}
+            images={instrument.images}
+            coverImage={instrument.image}
+          />
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+              <p className="text-sm font-semibold tracking-widest text-smoke uppercase">
+                {instrument.brand} · {instrument.stringNum} cordas
+              </p>
+              <h1 className="font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">
+                {instrument.name}
+              </h1>
+              <StockBadge stock={instrument.stock} className="w-fit" />
+            </div>
+            <InstrumentPrice instrument={instrument} size="lg" />
+            {!isSoldOut && (
+              <div className="flex flex-wrap items-center gap-4">
+                <QuantityStepper
+                  quantity={quantity}
+                  itemName={instrument.name}
+                  max={instrument.stock}
+                  onDecrease={() => setQuantity((current) => Math.max(1, current - 1))}
+                  onIncrease={() =>
+                    setQuantity((current) => Math.min(instrument.stock, current + 1))
+                  }
+                />
+                <p className="text-sm text-smoke">
+                  {instrument.stock === 1 ? '1 disponível' : `${instrument.stock} disponíveis`}
+                </p>
               </div>
-            </>
-          )}
+            )}
+            <AddToCartButton instrument={instrument} quantity={quantity} size="lg" />
+            <PurchaseConditions instrument={instrument} />
+            <InstrumentFacts facts={instrumentFacts(instrument)} />
+            {instrument.description && (
+              <p className="leading-relaxed text-ink">{instrument.description}</p>
+            )}
+            {instrument.legend && (
+              <section aria-labelledby="legend-title" className="flex flex-col gap-3">
+                <h2 id="legend-title" className="font-display text-xl font-bold text-ink">
+                  A lenda
+                </h2>
+                <JohnnyQuote line={instrument.legend} />
+              </section>
+            )}
+          </div>
         </article>
-      </section>
-      {instrument && (
-        <RelatedInstruments
-          instrument={instrument}
-          renderAction={(related) => <AddToCartButton instrumentId={related.id} />}
-        />
+      </div>
+
+      {hasSpecs && instrument.specs && (
+        <section aria-labelledby="specs-title" className="flex max-w-3xl flex-col gap-4">
+          <h2 id="specs-title" className="font-display text-3xl font-bold tracking-tight text-ink">
+            Especificações
+          </h2>
+          <SpecsTable specs={instrument.specs} />
+        </section>
       )}
+
+      <RelatedInstruments
+        instrument={instrument}
+        renderAction={(related) => <AddToCartButton instrument={related} />}
+      />
     </main>
   );
 };

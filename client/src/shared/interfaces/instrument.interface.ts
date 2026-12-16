@@ -18,6 +18,10 @@ export interface Instrument {
   specs: Record<string, string> | null;
   /** Price in reais. */
   price: number;
+  /** Price in reais when paid with Pix. */
+  pixPrice: number;
+  /** Interest-free card installments available for one unit. */
+  maxInstallments: number;
   stringNum: number;
   stock: number;
   category: InstrumentCategoryCode;

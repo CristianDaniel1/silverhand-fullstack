@@ -1,34 +1,31 @@
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import johnnyImage from '@/assets/johnny.webp';
 import { ResetPasswordForm } from '@/features/auth/forms';
+import { AuthBackdropLayout } from '@/shared/components/layout/AuthBackdropLayout';
+import { ButtonLink } from '@/shared/components/ui/ButtonLink';
+import { EmptyState } from '@/shared/components/ui/EmptyState';
+import { ROUTES } from '@/shared/constants/routes.constants';
+import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
 /** Opened from the e-mailed link, which carries the reset token (?token=). */
 export const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
-
-  if (!token) {
-    return (
-      <main className="bg-slate-50 pt-8 sm:pt-12">
-        <div className="max-container-3 flex min-h-screen flex-col items-center gap-6 bg-white padding-x padding-y lg:max-container-2">
-          <h2 className="text-center font-merry text-3xl">Link de redefinição inválido</h2>
-          <p className="text-center">
-            Abra esta página pelo link enviado ao seu e-mail ou peça um novo link.
-          </p>
-          <Link to="/esqueci-minha-senha" className="font-semibold text-primary">
-            Pedir novo link
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  const johnnyLine = useJohnnyLine('resetPassword');
 
   return (
-    <main className="bg-slate-50 pt-8 sm:pt-12">
-      <div className="max-container-3 flex min-h-screen justify-center gap-14 bg-white padding-x padding-y lg:max-container-2">
-        <div>
-          <ResetPasswordForm token={token} />
-        </div>
-      </div>
-    </main>
+    <AuthBackdropLayout johnnyLine={johnnyLine} imageSrc={johnnyImage}>
+      <title>Nova senha · SilverHand</title>
+      {token ? (
+        <ResetPasswordForm token={token} />
+      ) : (
+        <EmptyState
+          title="Link inválido"
+          description="Abra esta página pelo link enviado ao seu e-mail ou peça um link novo."
+          action={<ButtonLink to={ROUTES.forgotPassword}>Pedir novo link</ButtonLink>}
+          className="px-0"
+        />
+      )}
+    </AuthBackdropLayout>
   );
 };

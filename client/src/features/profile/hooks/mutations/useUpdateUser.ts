@@ -8,12 +8,12 @@ export const useUpdateUser = () => {
 
   return useMutation({
     mutationFn: updateUser,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: SESSION_QUERY_KEY });
-      toast.success('Atualizado com sucesso!');
+    onSuccess: (user) => {
+      queryClient.setQueryData(SESSION_QUERY_KEY, user);
+      toast.success('Dados atualizados');
     },
     onError: (error) => {
-      toast.error(error.message || 'Erro ao atualizar seu perfil');
+      toast.error(error.message || 'Não foi possível atualizar seus dados');
     },
   });
 };

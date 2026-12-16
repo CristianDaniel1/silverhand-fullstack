@@ -5,5 +5,8 @@ export const catalogKeys = {
   all: ['instruments'] as const,
   lists: () => [...catalogKeys.all, 'list'] as const,
   list: (filters: CatalogFilters) => [...catalogKeys.lists(), filters] as const,
-  detail: (id: number) => [...catalogKeys.all, 'detail', id] as const,
+  featured: () => [...catalogKeys.all, 'featured'] as const,
+  related: (category: string) => [...catalogKeys.all, 'related', category] as const,
+  detail: (slug: string) => [...catalogKeys.all, 'detail', slug] as const,
+  facets: () => [...catalogKeys.all, 'facets'] as const,
 };

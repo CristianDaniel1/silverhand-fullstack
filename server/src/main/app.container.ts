@@ -148,7 +148,7 @@ export class AppContainer {
 
     const instrumentsController = new InstrumentsController({
       getInstruments: new instrumentUseCases.GetInstruments(instrumentRepository),
-      getBrands: new instrumentUseCases.GetBrands(instrumentRepository),
+      getCatalogFacets: new instrumentUseCases.GetCatalogFacets(instrumentRepository),
       getInstrument: new instrumentUseCases.GetInstrument(instrumentRepository),
       createInstrument: new instrumentUseCases.CreateInstrument(instrumentRepository),
       updateInstrument: new instrumentUseCases.UpdateInstrument(instrumentRepository),

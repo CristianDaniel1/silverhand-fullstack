@@ -14,6 +14,8 @@ export const InstrumentResponseSchema = z
     legend: z.string().nullable().meta({ description: 'História do instrumento na voz do Johnny' }),
     specs: z.record(z.string(), z.string()).nullable(),
     price: PriceSchema,
+    pixPrice: PriceSchema.meta({ description: 'Preço à vista no Pix' }),
+    maxInstallments: z.number().int().meta({ description: 'Parcelas sem juros no cartão' }),
     stringNum: z.number().int(),
     stock: z.number().int(),
     category: z.enum(INSTRUMENT_CATEGORIES),

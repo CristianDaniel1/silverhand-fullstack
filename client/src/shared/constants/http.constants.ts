@@ -6,3 +6,6 @@ export const NO_REFRESH_PATHS = ['auth/login', 'auth/register', 'auth/refresh', 
 
 /** Message when the API (or the network) gives no usable message. */
 export const UNEXPECTED_ERROR_MESSAGE = 'Ocorreu um erro inesperado, tente novamente.';
+
+/** Message when an API response does not match its contract. */
+export const INVALID_RESPONSE_MESSAGE = 'Recebemos uma resposta inesperada do servidor.';

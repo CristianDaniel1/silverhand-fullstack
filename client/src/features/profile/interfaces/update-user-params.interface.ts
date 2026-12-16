@@ -1,6 +1,7 @@
-import type { UpdateUserFormValues } from '../schemas/update-user.schema';
+import type { AddressFormValues, PersonalDataFormValues } from '../schemas/profile.schema';
 
 export interface UpdateUserParams {
   id: string;
-  user: UpdateUserFormValues;
+  /** Only the changed section is sent; the API keeps the other fields. */
+  user: Partial<PersonalDataFormValues & AddressFormValues>;
 }

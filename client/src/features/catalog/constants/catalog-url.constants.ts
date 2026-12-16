@@ -1,9 +1,15 @@
+import { ROUTES } from '@/shared/constants/routes.constants';
+
 /** Query string names of the catalog filters, in Portuguese like the rest of the store's URLs. */
 export const CATALOG_SEARCH_PARAMS = {
   category: 'categoria',
   stringNum: 'cordas',
+  brand: 'marca',
+  minPrice: 'precoMin',
+  maxPrice: 'precoMax',
   search: 'q',
+  sort: 'ordem',
 } as const;
 
-/** Id of the catalog section, target of the "#shop" links. */
-export const CATALOG_SECTION_ID = 'shop';
+/** Path of the catalog page. */
+export const CATALOG_PATH = ROUTES.catalog;

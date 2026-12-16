@@ -69,6 +69,16 @@ export const JOHNNY_LINES = {
     'Histórico vazio. Hora de escrever o primeiro capítulo.',
     'Sem pedidos. A guitarra dos sonhos tá te esperando.',
   ],
+  featuredPicks: [
+    'Esses aqui eu levaria pro palco hoje. Sem pensar duas vezes.',
+    'Escolhi a dedo. Literalmente, o de metal.',
+    'Não confia em vitrine de corporação. Confia em mim.',
+  ],
+  footer: [
+    'Compra o instrumento. O barulho é por sua conta.',
+    'Loja de verdade não tem dono de terno. Essa aqui não tem nem caixa.',
+    'Se chegou até o rodapé, já tá na hora de escolher uma guitarra.',
+  ],
   adminWelcome: [
     'Bem-vindo aos bastidores. Cuida bem do estoque.',
     'Painel de controle. Usa com sabedoria, não com ganância.',

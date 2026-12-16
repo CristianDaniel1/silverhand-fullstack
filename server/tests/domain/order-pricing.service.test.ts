@@ -36,4 +36,8 @@ describe('OrderPricingService', () => {
       /1 a 3x/,
     );
   });
+
+  test('prices a single item paid with Pix', () => {
+    expect(pricingService.pixPriceOf(Money.fromDecimal(1999.9)).toDecimal()).toBe(1799.91);
+  });
 });

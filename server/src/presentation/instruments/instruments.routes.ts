@@ -17,7 +17,7 @@ export class InstrumentRoutes {
     const adminOnly = [this.authMiddleware.validateJWT, AuthRolesMiddleware.requireAdmin];
 
     router.get('/', controller.getInstruments);
-    router.get('/brands', controller.getBrands);
+    router.get('/facets', controller.getCatalogFacets);
     router.get('/:idOrSlug', controller.getInstrument);
 
     router.post('/', adminOnly, controller.createInstrument);

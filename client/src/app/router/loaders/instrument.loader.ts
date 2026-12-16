@@ -1,22 +1,39 @@
-import type { LoaderFunctionArgs } from 'react-router';
-import { catalogKeys, fetchInstrument, instrumentIdFromParam } from '@/features/catalog';
+import { redirect, type LoaderFunctionArgs } from 'react-router';
+import {
+  catalogKeys,
+  fetchInstrument,
+  instrumentIdFromLegacyParam,
+  instrumentPath,
+} from '@/features/catalog';
 import { ApiError, isApiError } from '@/shared/lib/api-error';
 import { queryClient } from '@/shared/lib/query-client';
 
 const instrumentNotFound = () => new ApiError('Instrumento não encontrado', 404, 'NOT_FOUND');
 
-/** Loads the instrument of the page before rendering it (and caches it for useInstrument). */
-export const instrumentLoader = async ({ params }: LoaderFunctionArgs) => {
-  const id = instrumentIdFromParam(params.instrumentId ?? '');
-  if (!Number.isInteger(id)) throw instrumentNotFound();
-
+/** Fetches an instrument (by slug or id), turning a 404 into the "not found" page. */
+const loadInstrument = async (slugOrId: string) => {
   try {
     return await queryClient.fetchQuery({
-      queryKey: catalogKeys.detail(id),
-      queryFn: ({ signal }) => fetchInstrument(id, signal),
+      queryKey: catalogKeys.detail(slugOrId),
+      queryFn: ({ signal }) => fetchInstrument(slugOrId, signal),
     });
   } catch (error) {
     if (isApiError(error) && error.isNotFound) throw instrumentNotFound();
     throw error;
   }
+};
+
+/** Loads the instrument of the page before rendering it (and caches it for useInstrument). */
+export const instrumentLoader = async ({ params }: LoaderFunctionArgs) => {
+  if (!params.slug) throw instrumentNotFound();
+  return loadInstrument(params.slug);
+};
+
+/** Old product links ("/instrumentos-de-cordas/nome-42") move to the slug URL. */
+export const legacyInstrumentLoader = async ({ params }: LoaderFunctionArgs) => {
+  const id = instrumentIdFromLegacyParam(params.legacyParam ?? '');
+  if (!id) throw instrumentNotFound();
+
+  const instrument = await loadInstrument(String(id));
+  return redirect(instrumentPath(instrument), 301);
 };

@@ -1,83 +1,67 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router';
-import logo from '@/assets/logo.png';
-import logoWhite from '@/assets/logo-white.png';
-import { LoggedMenu } from '@/features/auth';
-import { CartButton, useCartDrawerStore } from '@/features/cart';
-import { CloseIcon } from '@/shared/components/icons/CloseIcon';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { AccountMenu } from '@/features/auth';
+import { CartButton } from '@/features/cart';
+import { catalogPath, readCatalogFilters, SearchForm } from '@/features/catalog';
+import { Logo } from '@/shared/components/brand/Logo';
 import { HamburgerIcon } from '@/shared/components/icons/HamburgerIcon';
-import { cn } from '@/shared/lib/cn';
-import { TAGLINE_SONG_URL } from '../constants/header.constants';
-import { Navigation } from './Navigation';
+import { ROUTES } from '@/shared/constants/routes.constants';
+import { NAV_LINK_CLASSES } from '../styles/layout.styles';
+import { MainNavigation } from './MainNavigation';
+import { MobileMenu } from './MobileMenu';
+import { PromoStrip } from './PromoStrip';
 
-const playTaglineSong = () => {
-  void new Audio(TAGLINE_SONG_URL).play().catch(() => {
-    // Autoplay can be blocked; the song is only a joke, so there is nothing to recover.
-  });
-};
-
+/** Store header: stays on top while scrolling; the menu becomes a side panel on small screens. */
 export const Header = () => {
-  const { pathname } = useLocation();
-  const isHomePage = pathname === '/';
-  const isCheckoutPage = pathname === '/fazer-pedido';
-
-  const isCartOpen = useCartDrawerStore((state) => state.isOpen);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const currentSearch =
+    pathname === ROUTES.catalog
+      ? readCatalogFilters(new URLSearchParams(search)).search
+      : undefined;
 
-  const logoImage = (
-    <div className="aspect-video h-full">
-      <img
-        src={isCheckoutPage ? logoWhite : logo}
-        height={120}
-        width={180}
-        alt="Logo Silverhand Store"
-        className="h-full object-contain"
-      />
-    </div>
-  );
+  const searchCatalog = (searchTerm?: string) => {
+    void navigate(catalogPath({ search: searchTerm }));
+  };
 
   return (
-    <header
-      className={cn(
-        'fixed z-50 w-full overflow-x-clip',
-        isCheckoutPage ? 'bg-white text-secundary/80 shadow-md' : 'bg-secundary text-slate-100',
-      )}
-    >
-      <div className="relative max-container mx-auto my-0 flex h-[65px] items-center justify-between gap-4 padding-x font-semibold tracking-wide lg:h-24">
-        {isHomePage ? (
-          <a href="#" className="flex h-full items-center gap-2 pt-[4px]">
-            {logoImage}
-          </a>
-        ) : (
-          <Link to="/" className="flex h-full items-center gap-2 pt-[4px]">
-            {logoImage}
-          </Link>
-        )}
-        <div
-          className="hidden font-merry text-xl font-medium sm:block sm:text-2xl"
-          onClick={playTaglineSong}
+    <header className="sticky top-0 z-40 bg-ink">
+      <PromoStrip />
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Abrir menu"
+          className="-ml-2 flex size-10 items-center justify-center rounded-control text-bone hover:text-ember focus-visible:outline-2 focus-visible:outline-ember lg:hidden"
         >
-          Let's <span className="text-primary">{isCheckoutPage ? 'Buy' : 'Rock'}!</span>
+          <HamburgerIcon />
+        </button>
+        <Link to={ROUTES.home} aria-label="SilverHand, página inicial" className="shrink-0">
+          <Logo className="h-10 lg:h-12" />
+        </Link>
+        <div className="hidden flex-1 justify-center lg:flex">
+          <MainNavigation
+            listClassName="flex items-center gap-6"
+            linkClassName={NAV_LINK_CLASSES}
+          />
         </div>
-        <div className="flex items-center justify-center gap-2 sm:gap-4">
-          <CartButton onToggle={() => setIsMenuOpen(false)} />
-          <LoggedMenu />
-          {isHomePage && (
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen((wasOpen) => !wasOpen)}
-              aria-label="abrir e fechar menu"
-              aria-expanded={isMenuOpen}
-              className="z-50 flex items-center text-inherit duration-200 hover:text-primary lg:hidden"
-            >
-              {isMenuOpen ? <CloseIcon /> : <HamburgerIcon />}
-            </button>
-          )}
+        <SearchForm
+          id="header-search"
+          defaultValue={currentSearch}
+          onSearch={searchCatalog}
+          className="ml-auto hidden w-56 md:block lg:ml-0 xl:w-64"
+        />
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <AccountMenu />
+          <CartButton />
         </div>
       </div>
-      {!isCartOpen && isHomePage && (
-        <Navigation isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
-      )}
+      <MobileMenu
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onSearch={searchCatalog}
+      />
     </header>
   );
 };

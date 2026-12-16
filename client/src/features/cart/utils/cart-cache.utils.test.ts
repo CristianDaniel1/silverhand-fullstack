@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { buildInstrument } from '@/shared/testing/fixtures';
 import type { Cart, CartItem } from '../interfaces/cart.interface';
-import { upsertCartItem } from './cart-cache.utils';
+import { removeCartItem, setCartItemQuantity, upsertCartItem } from './cart-cache.utils';
 
 const buildCartItem = (overrides: Partial<CartItem> = {}): CartItem => ({
   id: 1,
@@ -14,7 +14,7 @@ const buildCartItem = (overrides: Partial<CartItem> = {}): CartItem => ({
 
 const cart: Cart = { id: 1, items: [buildCartItem()], totalItems: 1, subtotal: 100 };
 
-describe('upsertCartItem', () => {
+describe('cart cache utils', () => {
   test('replaces a changed item and recomputes the totals', () => {
     const updatedCart = upsertCartItem(cart, buildCartItem({ quantity: 3, lineTotal: 300 }));
 
@@ -30,7 +30,13 @@ describe('upsertCartItem', () => {
     expect(updatedCart).toMatchObject({ totalItems: 2, subtotal: 350 });
   });
 
+  test('changes a quantity and removes an item before the API answers', () => {
+    expect(setCartItemQuantity(cart, 1, 4)).toMatchObject({ totalItems: 4, subtotal: 400 });
+    expect(removeCartItem(cart, 1)).toMatchObject({ items: [], totalItems: 0, subtotal: 0 });
+  });
+
   test('keeps an unloaded cart unloaded', () => {
     expect(upsertCartItem(undefined, buildCartItem())).toBeUndefined();
+    expect(removeCartItem(undefined, 1)).toBeUndefined();
   });
 });

@@ -5,6 +5,7 @@ export const orderKeys = {
   all: ['orders'] as const,
   mine: () => [...orderKeys.all, 'mine'] as const,
   store: () => [...orderKeys.all, 'store'] as const,
+  detail: (id: string) => [...orderKeys.all, 'detail', id] as const,
   /** `cartSignature` changes with the cart, so the quote is refetched. */
   quote: (params: OrderQuoteParams, cartSignature: string) =>
     [...orderKeys.all, 'quote', params, cartSignature] as const,

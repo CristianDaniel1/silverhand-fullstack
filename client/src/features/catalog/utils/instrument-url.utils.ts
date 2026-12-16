@@ -1,30 +1,29 @@
+import { instrumentRoute } from '@/shared/constants/routes.constants';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
-import type { CatalogCategory } from '../interfaces/catalog-filters.interface';
-import { CATALOG_SEARCH_PARAMS, CATALOG_SECTION_ID } from '../constants/catalog-url.constants';
+import { CATALOG_PATH, CATALOG_SEARCH_PARAMS } from '../constants/catalog-url.constants';
+import type { CatalogFilters } from '../interfaces/catalog-filters.interface';
 
-/** Lowercase, accent-free and hyphenated version of a text, for URLs. */
-const slugify = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[\p{Diacritic}]/gu, '')
-    .replace(/[^\p{L}\p{N}\s.-]/gu, '')
-    .replace(/\./g, '-')
-    .trim()
-    .replace(/[\s-]+/g, '-')
-    .toLowerCase();
-
-/** Path of an instrument page: the name for people and search engines, the id at the end. */
-export const instrumentPath = ({ id, name }: Pick<Instrument, 'id' | 'name'>): string =>
-  `/instrumentos-de-cordas/${slugify(`${name}-${id}`)}`;
+/** Path of an instrument page. */
+export const instrumentPath = ({ slug }: Pick<Instrument, 'slug'>): string => instrumentRoute(slug);
 
 /**
- * Instrument id from the route parameter built by `instrumentPath`.
+ * Instrument id from an old product link ("guitarra-fender-stratocaster-42").
  *
- * @param param - Such as "guitarra-fender-stratocaster-42".
- * @returns The id, or NaN when the parameter has none.
+ * @returns The id, or undefined when the link has none.
  */
-export const instrumentIdFromParam = (param: string): number => Number(param.split('-').at(-1));
+export const instrumentIdFromLegacyParam = (param: string): number | undefined => {
+  const id = Number(param.split('-').at(-1));
+  return Number.isInteger(id) && id > 0 ? id : undefined;
+};
 
-/** Link to the catalog filtered by a category, scrolled to the product list. */
-export const categoryCatalogPath = (category: CatalogCategory) =>
-  `/?${CATALOG_SEARCH_PARAMS.category}=${category}#${CATALOG_SECTION_ID}`;
+/** Link to the catalog with some filters, such as `catalogPath({ category: 'violao' })`. */
+export const catalogPath = (filters: CatalogFilters = {}): string => {
+  const searchParams = new URLSearchParams();
+  for (const [filterKey, value] of Object.entries(filters)) {
+    const paramName = CATALOG_SEARCH_PARAMS[filterKey as keyof typeof CATALOG_SEARCH_PARAMS];
+    if (paramName && value !== undefined) searchParams.set(paramName, String(value));
+  }
+
+  const query = searchParams.toString();
+  return query ? `${CATALOG_PATH}?${query}` : CATALOG_PATH;
+};

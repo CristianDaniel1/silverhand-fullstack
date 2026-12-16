@@ -34,18 +34,11 @@
   --color-danger: #b42318;
   --color-danger-bright: #ff6b5e;
 
-  /* Legacy names, kept until the pages adopt the design system (stage 6). */
-  --color-primary: var(--color-ember);
-  --color-secundary: var(--color-ink);
-  --color-tertiary: var(--color-chrome);
-
   /* Typography */
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
   /* Only for Johnny's lines. */
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  /* Legacy name of the heading font. */
-  --font-merry: var(--font-display);
 
   --text-display-xl: clamp(3rem, 8vw, 6.5rem);
   --text-display-xl--line-height: 1;
@@ -65,15 +58,6 @@
   --animate-rise: rise 0.4s var(--ease-snappy) backwards;
 
   --breakpoint-xs: 480px;
-
-  --animate-underline: underline 0.2s ease-in-out backwards;
-  --animate-slide-up: slide-up 0.5s ease-in-out backwards;
-  --animate-slide-down: slide-down 0.5s ease-in-out backwards;
-  --animate-slide-left: slide-left 0.5s ease-in-out forwards;
-  --animate-slide-right: slide-right 0.5s ease-in-out forwards;
-  --animate-appear-transform: appear-transform 0.5s ease-in-out both;
-  --animate-opacity: opacity 0.3s ease-in-out backwards;
-  --animate-opacity-pulse: opacity-pulse 0.4s ease-in-out backwards;
 }
 
 @keyframes caret {

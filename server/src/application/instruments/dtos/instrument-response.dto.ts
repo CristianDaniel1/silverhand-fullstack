@@ -1,7 +1,11 @@
 import type { InstrumentCategory } from '../../../domain/instruments/constants/instrument.constants.ts';
 import type { InstrumentEntity } from '../../../domain/instruments/entities/instrument.entity.ts';
 import type { InstrumentSpecs } from '../../../domain/instruments/interfaces/instrument-specs.interface.ts';
+import { OrderPricingService } from '../../../domain/orders/services/order-pricing.service.ts';
 import { InstrumentImageResponseDto } from './instrument-image-response.dto.ts';
+
+// Stateless domain rules, shared by every response.
+const PRICING = new OrderPricingService();
 
 export class InstrumentResponseDto {
   private constructor(
@@ -14,6 +18,10 @@ export class InstrumentResponseDto {
     public readonly specs: InstrumentSpecs | null,
     /** Price in reais. */
     public readonly price: number,
+    /** Price in reais when paid with Pix. */
+    public readonly pixPrice: number,
+    /** Interest-free card installments available for one unit. */
+    public readonly maxInstallments: number,
     public readonly stringNum: number,
     public readonly stock: number,
     public readonly category: InstrumentCategory,
@@ -35,6 +43,8 @@ export class InstrumentResponseDto {
       instrument.legend,
       instrument.specs,
       instrument.price.toDecimal(),
+      PRICING.pixPriceOf(instrument.price).toDecimal(),
+      PRICING.maxInstallmentsFor(instrument.price),
       instrument.stringNum,
       instrument.stock,
       instrument.category,

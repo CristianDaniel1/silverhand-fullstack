@@ -248,7 +248,7 @@ const DevUiPage = () => {
         <p className="pb-6 text-smoke">
           Uma fala por contexto é escolhida a cada visita.{' '}
           <Link to="/dev/ui/auth" className="font-semibold text-ember-deep underline">
-            Ver o AuthLayout
+            Ver o layout do login
           </Link>
         </p>
         <dl className="grid gap-6 md:grid-cols-2">

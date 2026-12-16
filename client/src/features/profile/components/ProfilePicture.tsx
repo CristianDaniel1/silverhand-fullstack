@@ -19,26 +19,27 @@ export const ProfilePicture = ({ user }: ProfilePictureProps) => {
   };
 
   return (
-    <div className="relative mx-auto mb-8 size-25 sm:mx-0 sm:mb-0">
+    <div className="relative size-24 shrink-0">
       <img
         src={user.profilePic ?? defaultProfileImage}
-        alt="Foto de perfil"
-        className={cn('h-full w-full rounded-full object-cover', isPending && 'animate-pulse')}
+        alt="Sua foto de perfil"
+        className={cn('size-full rounded-full object-cover', isPending && 'animate-pulse')}
       />
       <label
-        htmlFor="profile-image"
-        className="absolute top-0 left-0 h-full w-full cursor-pointer rounded-full p-2 duration-200"
+        className={cn(
+          'absolute -right-1 -bottom-1 flex size-9 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-bone text-ink transition-colors hover:bg-ember',
+          'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember',
+        )}
       >
         <input
           type="file"
-          id="profile-image"
           className="sr-only"
           accept="image/png,image/jpeg,image/webp"
           onChange={handleChangeImage}
           disabled={isPending}
-          aria-label="Alterar foto de perfil"
+          aria-label="Trocar foto de perfil (PNG, JPEG ou WEBP até 2 MB)"
         />
-        <CameraIcon className="absolute -right-2 bottom-0 size-9 rounded-full bg-white p-[6px] text-secundary shadow-md" />
+        <CameraIcon className="size-5" />
       </label>
     </div>
   );

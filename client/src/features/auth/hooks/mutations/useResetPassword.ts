@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
+import { ROUTES } from '@/shared/constants/routes.constants';
 import { resetPassword } from '../../api/auth.api';
 
 export const useResetPassword = () => {
@@ -9,11 +10,8 @@ export const useResetPassword = () => {
   return useMutation({
     mutationFn: resetPassword,
     onSuccess: async () => {
-      toast.info('Senha redefinida com sucesso! Faça o seu login');
-      await navigate('/login');
-    },
-    onError: (error) => {
-      toast.error(error.message || 'Erro ao atualizar a senha');
+      await navigate(ROUTES.login, { replace: true });
+      toast.success('Senha redefinida. Entre com a nova senha.');
     },
   });
 };

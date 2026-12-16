@@ -1,6 +1,6 @@
-import { z } from 'zod';
 import { RouteDocsBuilder } from '../shared/docs/route-docs.builder.ts';
 import { IdNumberParamsSchema } from '../shared/schemas/id-number.validator.ts';
+import { CatalogFacetsResponseSchema } from './schemas/catalog-facets-response.schema.ts';
 import { CreateInstrumentSchema } from './schemas/create-instrument.validator.ts';
 import { GetInstrumentsQuerySchema } from './schemas/get-instruments.validator.ts';
 import { IdOrSlugParamsSchema } from './schemas/instrument-params.validator.ts';
@@ -23,10 +23,10 @@ export const instrumentDocs = new RouteDocsBuilder('/instruments', 'Catálogo')
   })
   .add({
     method: 'get',
-    path: '/brands',
-    summary: 'Lista as marcas disponíveis no catálogo',
+    path: '/facets',
+    summary: 'Marcas e faixa de preço do catálogo, para os filtros',
     access: 'public',
-    responses: { 200: { description: 'Marcas', schema: z.array(z.string()) } },
+    responses: { 200: { description: 'Facetas do catálogo', schema: CatalogFacetsResponseSchema } },
   })
   .add({
     method: 'get',

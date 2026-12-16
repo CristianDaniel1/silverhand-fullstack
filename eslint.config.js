@@ -36,8 +36,14 @@ const codeStyleRules = {
 
 /** Client layers (frontend-architecture skill): app → pages → features → shared. */
 const clientBoundary = (patterns) => ({
-  'no-restricted-imports': ['error', { patterns }],
+  'no-restricted-imports': ['error', { patterns: [...patterns, REMOVED_LEGACY_UI] }],
 });
+
+/** The pre-design-system components were removed in stage 7; keep them from coming back. */
+const REMOVED_LEGACY_UI = {
+  group: ['**/legacy-ui/**'],
+  message: 'Use the design system in @/shared/components/ui.',
+};
 
 /** Public entry points are the files at a feature's root (index.ts, forms.ts…), not its folders. */
 const FEATURE_INTERNALS = {
@@ -174,4 +180,9 @@ export default tseslint.config(
     rules: clientBoundary([FEATURE_INTERNALS]),
   },
   prettier,
+  {
+    // Playwright fixtures receive a `use` callback that is not React's hook.
+    files: ['client/e2e/**/*.ts'],
+    rules: { 'react-hooks/rules-of-hooks': 'off' },
+  },
 );

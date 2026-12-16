@@ -1,8 +1,7 @@
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import { useAuth } from '@/features/auth';
 import { Cart } from '@/features/cart';
-import { Footer } from '@/shared/components/layout/Footer';
-import { ScrollToTop } from '@/shared/components/layout/ScrollToTop';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 
 /** Store layout: header, cart drawer and footer around the page. */
@@ -10,12 +9,20 @@ export const RootLayout = () => {
   const { isError: isGuest } = useAuth();
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col bg-paper">
+      <a
+        href="#conteudo"
+        className="sr-only z-50 bg-ember px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Pular para o conteúdo
+      </a>
       <Header />
-      <ScrollToTop />
       <Cart isGuest={isGuest} />
-      <Outlet />
+      <div id="conteudo" className="flex-1">
+        <Outlet />
+      </div>
       <Footer />
-    </>
+      <ScrollRestoration />
+    </div>
   );
 };

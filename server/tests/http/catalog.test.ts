@@ -35,6 +35,24 @@ describe('Catalog', () => {
     expect(priced.body.items[0].price).toBe(7000);
   });
 
+  test('offers the brands and price range for the filters', async () => {
+    await createInstrument({ price: 1200, brand: 'Tagima' });
+    await createInstrument({ price: 9000, brand: 'Fender' });
+    await createInstrument({ price: 99999, brand: 'Gibson', archived: true });
+
+    const { body } = await request(app).get(`${API}/instruments/facets`).expect(200);
+
+    expect(body).toEqual({ brands: ['Fender', 'Tagima'], minPrice: 1200, maxPrice: 9000 });
+  });
+
+  test('shows the Pix price and the card installments of each instrument', async () => {
+    const instrument = await createInstrument({ price: 1000 });
+
+    const { body } = await request(app).get(`${API}/instruments/${instrument.id}`).expect(200);
+
+    expect(body).toMatchObject({ price: 1000, pixPrice: 900, maxInstallments: 10 });
+  });
+
   test('paginates without repeating items', async () => {
     for (let index = 0; index < 5; index++) await createInstrument({ price: 1000 });
 

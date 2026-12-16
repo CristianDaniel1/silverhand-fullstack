@@ -2,7 +2,7 @@ import type {
   AddInstrumentImageUseCase,
   ArchiveInstrumentUseCase,
   CreateInstrumentUseCase,
-  GetBrandsUseCase,
+  GetCatalogFacetsUseCase,
   GetInstrumentUseCase,
   GetInstrumentsUseCase,
   RestoreInstrumentUseCase,
@@ -11,7 +11,7 @@ import type {
 
 export interface InstrumentUseCases {
   getInstruments: GetInstrumentsUseCase;
-  getBrands: GetBrandsUseCase;
+  getCatalogFacets: GetCatalogFacetsUseCase;
   getInstrument: GetInstrumentUseCase;
   createInstrument: CreateInstrumentUseCase;
   updateInstrument: UpdateInstrumentUseCase;

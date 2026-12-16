@@ -10,10 +10,10 @@ export const useClearCart = () => {
     mutationFn: clearCart,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: cartKeys.all });
-      toast.success('Carrinho deletado!');
+      toast.success('Carrinho esvaziado');
     },
     onError: () => {
-      toast.error('Erro ao deletar o carrinho');
+      toast.error('Não foi possível esvaziar o carrinho');
     },
   });
 };

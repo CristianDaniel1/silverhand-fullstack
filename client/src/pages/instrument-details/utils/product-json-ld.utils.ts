@@ -1,0 +1,28 @@
+import type { Instrument } from '@/shared/interfaces/instrument.interface';
+
+/**
+ * schema.org Product of an instrument, for search engines (price, stock and brand).
+ * Serialized with "<" escaped, so a product text can never close the script tag.
+ */
+export const productJsonLd = (instrument: Instrument): string => {
+  const product = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: instrument.name,
+    brand: { '@type': 'Brand', name: instrument.brand },
+    image: instrument.images.length
+      ? instrument.images.map((image) => image.url)
+      : [instrument.image].filter(Boolean),
+    description: instrument.description ?? undefined,
+    sku: String(instrument.id),
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'BRL',
+      price: instrument.price.toFixed(2),
+      availability:
+        instrument.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    },
+  };
+
+  return JSON.stringify(product).replace(/</g, '\\u003c');
+};

@@ -1,10 +1,11 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, redirect, type RouteObject } from 'react-router';
+import { HomePage } from '@/pages/home/HomePage';
 import { PageFallback } from '@/shared/components/layout/PageFallback';
-
-import { ShopPage } from '@/pages/shop/ShopPage';
+import { ROUTES } from '@/shared/constants/routes.constants';
 import { RootLayout } from '../layouts/RootLayout';
 import { createAuthLoader, guestLoader } from './loaders/auth.loader';
-import { instrumentLoader } from './loaders/instrument.loader';
+import { homeLoader } from './loaders/home.loader';
+import { instrumentLoader, legacyInstrumentLoader } from './loaders/instrument.loader';
 import { RouteErrorPage } from './RouteErrorPage';
 
 // Design system catalog; removed from production builds.
@@ -27,70 +28,93 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
     ]
   : [];
 
+const storeRoutes: RouteObject[] = [
+  { index: true, loader: homeLoader, Component: HomePage },
+  {
+    path: 'instrumentos',
+    lazy: async () => {
+      const { CatalogPage } = await import('@/pages/catalog/CatalogPage');
+      return { Component: CatalogPage };
+    },
+  },
+  {
+    path: 'instrumentos/:slug',
+    loader: instrumentLoader,
+    lazy: async () => {
+      const { InstrumentDetailsPage } =
+        await import('@/pages/instrument-details/InstrumentDetailsPage');
+      return { Component: InstrumentDetailsPage };
+    },
+  },
+  { path: 'instrumentos-de-cordas/:legacyParam', loader: legacyInstrumentLoader },
+  {
+    path: 'checkout',
+    loader: createAuthLoader(),
+    lazy: async () => {
+      const { CheckoutPage } = await import('@/pages/checkout/CheckoutPage');
+      return { Component: CheckoutPage };
+    },
+  },
+  { path: 'fazer-pedido', loader: () => redirect(ROUTES.checkout) },
+  {
+    path: 'pedidos/:orderId',
+    loader: createAuthLoader(),
+    lazy: async () => {
+      const { OrderPage } = await import('@/pages/order/OrderPage');
+      return { Component: OrderPage };
+    },
+  },
+  {
+    path: 'perfil',
+    loader: createAuthLoader(),
+    lazy: async () => {
+      const { ProfilePage } = await import('@/pages/profile/ProfilePage');
+      return { Component: ProfilePage };
+    },
+  },
+];
+
+// Account pages: inside the store layout, each with its own photo and line from Johnny.
+const accountRoutes: RouteObject[] = [
+  {
+    path: 'login',
+    loader: guestLoader,
+    lazy: async () => {
+      const { LoginPage } = await import('@/pages/login/LoginPage');
+      return { Component: LoginPage };
+    },
+  },
+  {
+    path: 'cadastro',
+    loader: guestLoader,
+    lazy: async () => {
+      const { SignUpPage } = await import('@/pages/sign-up/SignUpPage');
+      return { Component: SignUpPage };
+    },
+  },
+  {
+    path: 'esqueci-minha-senha',
+    lazy: async () => {
+      const { ForgotPasswordPage } = await import('@/pages/forgot-password/ForgotPasswordPage');
+      return { Component: ForgotPasswordPage };
+    },
+  },
+  {
+    path: 'reset-senha',
+    lazy: async () => {
+      const { ResetPasswordPage } = await import('@/pages/reset-password/ResetPasswordPage');
+      return { Component: ResetPasswordPage };
+    },
+  },
+];
+
 export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
     ErrorBoundary: RouteErrorPage,
     HydrateFallback: PageFallback,
-    children: [
-      { index: true, Component: ShopPage },
-      {
-        path: 'instrumentos-de-cordas/:instrumentId',
-        loader: instrumentLoader,
-        lazy: async () => {
-          const { InstrumentDetailsPage } =
-            await import('@/pages/instrument-details/InstrumentDetailsPage');
-          return { Component: InstrumentDetailsPage };
-        },
-      },
-      {
-        path: 'login',
-        loader: guestLoader,
-        lazy: async () => {
-          const { LoginPage } = await import('@/pages/login/LoginPage');
-          return { Component: LoginPage };
-        },
-      },
-      {
-        path: 'cadastro',
-        loader: guestLoader,
-        lazy: async () => {
-          const { SignUpPage } = await import('@/pages/sign-up/SignUpPage');
-          return { Component: SignUpPage };
-        },
-      },
-      {
-        path: 'esqueci-minha-senha',
-        lazy: async () => {
-          const { ForgotPasswordPage } = await import('@/pages/forgot-password/ForgotPasswordPage');
-          return { Component: ForgotPasswordPage };
-        },
-      },
-      {
-        path: 'reset-senha',
-        lazy: async () => {
-          const { ResetPasswordPage } = await import('@/pages/reset-password/ResetPasswordPage');
-          return { Component: ResetPasswordPage };
-        },
-      },
-      {
-        path: 'perfil',
-        loader: createAuthLoader(),
-        lazy: async () => {
-          const { ProfilePage } = await import('@/pages/profile/ProfilePage');
-          return { Component: ProfilePage };
-        },
-      },
-      {
-        path: 'fazer-pedido',
-        loader: createAuthLoader(),
-        lazy: async () => {
-          const { CheckoutPage } = await import('@/pages/checkout/CheckoutPage');
-          return { Component: CheckoutPage };
-        },
-      },
-    ],
+    children: [...storeRoutes, ...accountRoutes],
   },
   {
     path: '/admin',
@@ -102,6 +126,7 @@ export const router = createBrowserRouter([
       return { Component: AdminLayout };
     },
     children: [
+      { index: true, loader: () => redirect('pedidos') },
       {
         path: 'pedidos',
         lazy: async () => {

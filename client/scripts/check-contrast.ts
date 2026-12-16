@@ -24,6 +24,18 @@ const LARGE_TEXT = 3;
 const JOHNNY_PANEL_OPACITY = 0.85;
 
 const PAIRS: ContrastPair[] = [
+  {
+    foreground: 'success',
+    background: 'paper-muted',
+    usage: 'Desconto do Pix no resumo do checkout',
+    minimum: BODY_TEXT,
+  },
+  {
+    foreground: 'bone',
+    background: 'stage-raised',
+    usage: 'Itens do menu da conta com o cursor em cima',
+    minimum: BODY_TEXT,
+  },
   { foreground: 'bone', background: 'ink', usage: 'Texto principal no escuro', minimum: BODY_TEXT },
   {
     foreground: 'bone',

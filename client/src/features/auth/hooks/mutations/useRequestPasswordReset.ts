@@ -1,14 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { requestPasswordReset } from '../../api/auth.api';
 
+/** The API answers the same for known and unknown e-mails, so nobody can probe accounts. */
 export const useRequestPasswordReset = () =>
   useMutation({
     mutationFn: requestPasswordReset,
-    onSuccess: () => {
-      toast.info('Foi enviado um e-mail para redefinir a sua senha');
-    },
-    onError: () => {
-      toast.error('Erro ao enviar e-mail');
-    },
   });

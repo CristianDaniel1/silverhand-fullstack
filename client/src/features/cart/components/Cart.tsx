@@ -1,81 +1,70 @@
-import { Link } from 'react-router';
-import { TrashIcon } from '@/shared/components/icons/TrashIcon';
-import { cn } from '@/shared/lib/cn';
+import { Button } from '@/shared/components/ui/Button';
+import { Sheet } from '@/shared/components/ui/Sheet';
+import { Skeleton } from '@/shared/components/ui/Skeleton';
+import { ROUTES } from '@/shared/constants/routes.constants';
 import { formatCurrency } from '@/shared/utils/format.utils';
 import { useCart } from '../hooks/queries/useCart';
 import { useClearCart } from '../hooks/mutations/useClearCart';
 import { useCartDrawerStore } from '../store/cart-drawer.store';
-import { Backdrop } from './Backdrop';
-import { CartHeader } from './CartHeader';
-import { CartItem } from './CartItem';
-import { CartList } from './CartList';
+import { ButtonLink } from '@/shared/components/ui/ButtonLink';
+import { CartLine } from './CartLine';
 import { EmptyCart } from './EmptyCart';
-import { CHECKOUT_LINK_CLASSES } from '../styles/cart.styles';
 
 interface CartProps {
   /** Visitors see an invitation to sign in instead of items. */
   isGuest: boolean;
 }
 
-/** Cart drawer opened from the header. */
+/** Cart drawer opened from the header (a modal side panel). */
 export const Cart = ({ isGuest }: CartProps) => {
   const isOpen = useCartDrawerStore((state) => state.isOpen);
   const close = useCartDrawerStore((state) => state.close);
-  const { data: cart } = useCart();
+  const { data: cart, isPending } = useCart();
   const { mutate: clearCart, isPending: isClearing } = useClearCart();
 
   const cartItems = cart?.items ?? [];
+  const isLoading = isPending && !isGuest;
+  const title = cart?.totalItems ? `Carrinho (${cart.totalItems})` : 'Carrinho';
 
   return (
-    <>
-      <Backdrop onClose={close} isOpen={isOpen} />
-      <section
-        aria-label="Carrinho de compras"
-        className={cn(
-          'cart fixed top-0 right-0 z-60 h-screen w-full overflow-hidden bg-white px-4 md:w-136 md:px-5 lg:px-10',
-          isOpen ? 'open-cart' : 'hide-cart hidden',
-        )}
-      >
-        <CartHeader totalItems={cart?.totalItems ?? 0} onClose={close} />
-        {cart && cartItems.length > 0 && (
-          <>
-            <CartList>
-              {cartItems.map((cartItem) => (
-                <CartItem key={cartItem.id} cartItem={cartItem} />
-              ))}
-              {isClearing && (
-                <div className="flex justify-center py-8">
-                  <span className="loader"></span>
-                </div>
-              )}
-            </CartList>
-            <div className="relative">
-              <div className="flex items-center justify-between pb-4">
-                <p className="text-lg font-medium tracking-wide">
-                  Total a pagar:{' '}
-                  <span className="text-amber-700">{formatCurrency(cart.subtotal)}</span>
-                </p>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-sm border-2 border-secundary/40 p-2 font-semibold text-secundary/60 duration-300 hover:border-secundary hover:text-secundary"
-                  onClick={() => clearCart()}
-                  disabled={isClearing}
-                >
-                  <TrashIcon /> {isClearing ? 'Excluindo...' : 'Excluir'}
-                </button>
-              </div>
-              {isClearing ? (
-                <span className={CHECKOUT_LINK_CLASSES}>Realizar Pedido!</span>
-              ) : (
-                <Link to="/fazer-pedido" onClick={close} className={CHECKOUT_LINK_CLASSES}>
-                  Realizar Pedido!
-                </Link>
-              )}
+    <Sheet isOpen={isOpen} onClose={close} title={title}>
+      {isLoading && (
+        <div className="flex flex-col gap-4" aria-label="Carregando o carrinho">
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
+        </div>
+      )}
+      {!isLoading && !cartItems.length && <EmptyCart isGuest={isGuest} onNavigate={close} />}
+      {cart && cartItems.length > 0 && (
+        <div className="flex h-full flex-col">
+          <ul className="flex-1">
+            {cartItems.map((cartItem) => (
+              <CartLine key={cartItem.id} cartItem={cartItem} onNavigate={close} />
+            ))}
+          </ul>
+          <footer className="sticky bottom-0 flex flex-col gap-4 border-t border-line bg-paper pt-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-smoke">Subtotal</span>
+              <span className="font-display text-2xl font-bold text-ink tabular-nums">
+                {formatCurrency(cart.subtotal)}
+              </span>
             </div>
-          </>
-        )}
-        {!cartItems.length && <EmptyCart isGuest={isGuest} onClose={close} />}
-      </section>
-    </>
+            <p className="text-sm text-smoke">Frete e desconto do Pix calculados no checkout.</p>
+            <ButtonLink to={ROUTES.checkout} onClick={close}>
+              Finalizar compra
+            </ButtonLink>
+            <Button
+              variant="ghost"
+              size="sm"
+              isLoading={isClearing}
+              onClick={() => clearCart()}
+              className="self-center"
+            >
+              Esvaziar carrinho
+            </Button>
+          </footer>
+        </div>
+      )}
+    </Sheet>
   );
 };

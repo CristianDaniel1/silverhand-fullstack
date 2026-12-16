@@ -25,6 +25,8 @@ export const buildInstrument = (overrides: Partial<Instrument> = {}): Instrument
   legend: null,
   specs: null,
   price: 5661.9,
+  pixPrice: 5095.71,
+  maxInstallments: 10,
   stringNum: 6,
   stock: 5,
   category: 'GUITARRA',

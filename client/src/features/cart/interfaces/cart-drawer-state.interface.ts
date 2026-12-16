@@ -1,5 +1,5 @@
 export interface CartDrawerState {
   isOpen: boolean;
-  toggle: () => void;
+  open: () => void;
   close: () => void;
 }

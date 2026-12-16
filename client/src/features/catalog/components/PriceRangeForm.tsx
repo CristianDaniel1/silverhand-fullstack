@@ -1,0 +1,61 @@
+import type { FormEvent } from 'react';
+import { Button } from '@/shared/components/ui/Button';
+import { Input } from '@/shared/components/ui/Input';
+import type { PriceLimits } from '../interfaces/price-limits.interface';
+
+interface PriceRangeFormProps {
+  minPrice?: number;
+  maxPrice?: number;
+  /** Cheapest and most expensive prices of the catalog, as placeholders. */
+  limits?: PriceLimits;
+  onApply: (minPrice?: number, maxPrice?: number) => void;
+}
+
+const readPrice = (formData: FormData, field: string): number | undefined => {
+  const price = Math.floor(Number(formData.get(field)));
+  return price > 0 ? price : undefined;
+};
+
+/** Minimum and maximum price, applied together. */
+export const PriceRangeForm = ({ minPrice, maxPrice, limits, onApply }: PriceRangeFormProps) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    onApply(readPrice(formData, 'minPrice'), readPrice(formData, 'maxPrice'));
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      aria-label="Faixa de preço"
+      // Remounts when the URL changes (such as a removed chip), so the fields follow it.
+      key={`${minPrice}-${maxPrice}`}
+      className="flex flex-col gap-3"
+    >
+      <p className="text-sm font-semibold tracking-wider text-ink uppercase">Preço (R$)</p>
+      <div className="grid grid-cols-2 gap-3">
+        <Input
+          id="minPrice"
+          label="Mínimo"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          defaultValue={minPrice}
+          placeholder={limits ? String(Math.floor(limits.min)) : undefined}
+        />
+        <Input
+          id="maxPrice"
+          label="Máximo"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          defaultValue={maxPrice}
+          placeholder={limits ? String(Math.ceil(limits.max)) : undefined}
+        />
+      </div>
+      <Button type="submit" variant="secondary" size="sm">
+        Aplicar preço
+      </Button>
+    </form>
+  );
+};

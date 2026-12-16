@@ -43,6 +43,11 @@ export class OrderPricingService {
     return { subtotal, shippingCost, discount, total };
   }
 
+  /** Price of an item paid with Pix (the Pix discount applied). */
+  pixPriceOf(price: Money): Money {
+    return price.subtract(price.percentage(PIX_DISCOUNT_PERCENT));
+  }
+
   /** Largest number of installments allowed for a total (each one at least the minimum value). */
   maxInstallmentsFor(total: Money): number {
     const byMinimumValue = Math.floor(total.cents / MIN_INSTALLMENT_VALUE.cents);

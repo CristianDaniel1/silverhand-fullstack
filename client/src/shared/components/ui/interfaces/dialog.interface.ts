@@ -1,1 +1,1 @@
-export type DialogPlacement = 'center' | 'right';
+export type DialogPlacement = 'center' | 'right' | 'left';

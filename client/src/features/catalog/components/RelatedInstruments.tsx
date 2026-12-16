@@ -1,57 +1,36 @@
 import type { ReactNode } from 'react';
-import { ErrorMessage } from '@/shared/components/legacy-ui/ErrorMessage';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
-import { useInstruments } from '../hooks/queries/useInstruments';
-import { CATALOG_CATEGORY_BY_CODE } from '../data/catalog-filters.data';
-import { ShopItem } from './ShopItem';
-import { ShopList } from './ShopList';
+import { useRelatedInstruments } from '../hooks/queries/useRelatedInstruments';
+import { RELATED_INSTRUMENTS_COUNT } from '../constants/catalog.constants';
+import { InstrumentCard } from './InstrumentCard';
+import { InstrumentCardSkeleton } from './InstrumentCardSkeleton';
+import { InstrumentGrid } from './InstrumentGrid';
 
 interface RelatedInstrumentsProps {
   instrument: Instrument;
   renderAction?: (instrument: Instrument) => ReactNode;
 }
 
-/** Other instruments of the same category. */
+/** Other instruments of the same category. Hidden when there are none or they fail to load. */
 export const RelatedInstruments = ({ instrument, renderAction }: RelatedInstrumentsProps) => {
-  const { instruments, isPending, isError, error } = useInstruments({
-    category: CATALOG_CATEGORY_BY_CODE[instrument.category],
-  });
+  const { data: relatedInstruments, isPending } = useRelatedInstruments(instrument);
 
-  const relatedInstruments = instruments.filter((related) => related.id !== instrument.id);
-
-  if (isPending) {
-    return (
-      <div className="flex justify-center padding-y">
-        <span className="loader"></span>
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <ErrorMessage
-        title="Erro ao carregar instrumentos"
-        className="justify-center"
-        message={error?.message ?? 'Ocorreu um erro inesperado, volte mais tarde.'}
-      />
-    );
-  }
+  if (!isPending && !relatedInstruments?.length) return null;
 
   return (
-    <section className="max-container border-t border-t-secundary/20 padding-x">
-      <h2 className="py-14 font-merry text-2xl font-light lg:text-3xl">
-        Instrumentos Relacionados
+    <section aria-labelledby="related-title" className="flex flex-col gap-6">
+      <h2 id="related-title" className="font-display text-3xl font-bold tracking-tight text-ink">
+        Da mesma família
       </h2>
-
-      {relatedInstruments.length > 0 ? (
-        <ShopList>
-          {relatedInstruments.map((related) => (
-            <ShopItem key={related.id} instrument={related} action={renderAction?.(related)} />
+      <InstrumentGrid>
+        {isPending &&
+          Array.from({ length: RELATED_INSTRUMENTS_COUNT }, (_, index) => (
+            <InstrumentCardSkeleton key={index} />
           ))}
-        </ShopList>
-      ) : (
-        <p className="pt-6 pb-20 text-xl font-medium">Sem instrumentos relacionados disponíveis.</p>
-      )}
+        {relatedInstruments?.map((related) => (
+          <InstrumentCard key={related.id} instrument={related} action={renderAction?.(related)} />
+        ))}
+      </InstrumentGrid>
     </section>
   );
 };

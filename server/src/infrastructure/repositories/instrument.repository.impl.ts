@@ -1,3 +1,4 @@
+import type { CatalogFacets } from '../../domain/instruments/interfaces/catalog-facets.interface.ts';
 import type { InstrumentSort } from '../../domain/instruments/constants/instrument.constants.ts';
 import type { InstrumentEntity } from '../../domain/instruments/entities/instrument.entity.ts';
 import type { InstrumentData } from '../../domain/instruments/interfaces/instrument-data.interface.ts';
@@ -5,6 +6,7 @@ import type { InstrumentFilters } from '../../domain/instruments/interfaces/inst
 import type { NewInstrumentImage } from '../../domain/instruments/interfaces/new-instrument-image.interface.ts';
 import type { InstrumentRepository } from '../../domain/instruments/repositories/instrument.repository.ts';
 import type { Page } from '../../domain/shared/interfaces/page.interface.ts';
+import { Money } from '../../domain/shared/value-objects/money.value-object.ts';
 import type { PrismaDb } from '../../data/postgres/index.ts';
 import { Prisma } from '../../generated/prisma/client.ts';
 import { INSTRUMENT_INCLUDE } from '../constants/prisma-includes.constants.ts';
@@ -95,14 +97,26 @@ export class InstrumentRepositoryImpl implements InstrumentRepository {
     return row && InstrumentMapper.toEntity(row);
   }
 
-  async findBrands(): Promise<string[]> {
-    const rows = await this.db.instrument.findMany({
-      where: { archivedAt: null },
+  async findFacets(): Promise<CatalogFacets> {
+    const forSale = { archivedAt: null };
+    const brandRows = await this.db.instrument.findMany({
+      where: forSale,
       select: { brand: true },
       distinct: ['brand'],
       orderBy: { brand: 'asc' },
     });
-    return rows.map((row) => row.brand);
+    const priceRange = await this.db.instrument.aggregate({
+      where: forSale,
+      _min: { price: true },
+      _max: { price: true },
+    });
+    const { _min: lowest, _max: highest } = priceRange;
+
+    return {
+      brands: brandRows.map((row) => row.brand),
+      minPrice: lowest.price ? MoneyMapper.fromDecimal(lowest.price) : Money.ZERO,
+      maxPrice: highest.price ? MoneyMapper.fromDecimal(highest.price) : Money.ZERO,
+    };
   }
 
   async existsWithName(name: string, exceptId?: number): Promise<boolean> {

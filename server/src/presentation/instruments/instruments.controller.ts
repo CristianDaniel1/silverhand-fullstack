@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { CatalogFacetsResponseDto } from '../../application/instruments/dtos/catalog-facets-response.dto.ts';
 import { InstrumentResponseDto } from '../../application/instruments/dtos/instrument-response.dto.ts';
 import { PaginationResponseDto } from '../../application/shared/dtos/pagination-response.dto.ts';
 import { BaseController } from '../shared/controllers/base.controller.ts';
@@ -23,9 +24,9 @@ export class InstrumentsController extends BaseController {
       .json(PaginationResponseDto.fromPage(page, query, InstrumentResponseDto.fromEntity));
   };
 
-  getBrands = async (req: Request, res: Response) => {
-    const brands = await this.useCases.getBrands.execute();
-    res.status(200).json(brands);
+  getCatalogFacets = async (req: Request, res: Response) => {
+    const facets = await this.useCases.getCatalogFacets.execute();
+    res.status(200).json(CatalogFacetsResponseDto.fromFacets(facets));
   };
 
   getInstrument = async (req: Request, res: Response) => {

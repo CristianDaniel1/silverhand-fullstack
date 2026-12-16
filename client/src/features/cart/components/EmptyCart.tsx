@@ -1,35 +1,40 @@
-import { Link } from 'react-router';
-import emptyCartImage from '@/assets/emptyCart.webp';
+import { EmptyState } from '@/shared/components/ui/EmptyState';
+import { ROUTES } from '@/shared/constants/routes.constants';
+import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
+import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 
 interface EmptyCartProps {
   /** Visitors are invited to sign in to fill the cart. */
   isGuest: boolean;
-  onClose: () => void;
+  onNavigate: () => void;
 }
 
-export const EmptyCart = ({ isGuest, onClose }: EmptyCartProps) => (
-  <div className="padding-y text-center">
-    <h3 className="pb-10 font-merry text-2xl font-medium">Carrinho vazio!</h3>
-    <div className="flex items-center justify-center">
-      <img
-        src={emptyCartImage}
-        alt="Carrinho vazio"
-        className="object-cover"
-        width={100}
-        height={100}
+export const EmptyCart = ({ isGuest, onNavigate }: EmptyCartProps) => {
+  const johnnyLine = useJohnnyLine('emptyCart');
+
+  if (isGuest) {
+    return (
+      <EmptyState
+        title="Entre para usar o carrinho"
+        description="O carrinho fica salvo na sua conta, em qualquer dispositivo."
+        action={
+          <ButtonLink to={ROUTES.login} onClick={onNavigate}>
+            Entrar
+          </ButtonLink>
+        }
       />
-    </div>
-    {isGuest && (
-      <>
-        <p className="pt-10 pb-6 text-lg text-balance">Faça seu login para preencher o carrinho</p>
-        <Link
-          to="/login"
-          onClick={onClose}
-          className="text-lg font-medium text-primary duration-200 hover:text-secundary"
-        >
-          Fazer login
-        </Link>
-      </>
-    )}
-  </div>
-);
+    );
+  }
+
+  return (
+    <EmptyState
+      title="Seu carrinho está vazio"
+      johnnyLine={johnnyLine}
+      action={
+        <ButtonLink to={ROUTES.catalog} onClick={onNavigate}>
+          Ver instrumentos
+        </ButtonLink>
+      }
+    />
+  );
+};

@@ -1,3 +1,4 @@
+import type { CatalogFacets } from '../interfaces/catalog-facets.interface.ts';
 import type { Page } from '../../shared/interfaces/page.interface.ts';
 import type { InstrumentEntity } from '../entities/instrument.entity.ts';
 import type { InstrumentData } from '../interfaces/instrument-data.interface.ts';
@@ -8,7 +9,7 @@ export abstract class InstrumentRepository {
   abstract findMany(filters: InstrumentFilters): Promise<Page<InstrumentEntity>>;
   abstract findById(id: number): Promise<InstrumentEntity | null>;
   abstract findBySlug(slug: string): Promise<InstrumentEntity | null>;
-  abstract findBrands(): Promise<string[]>;
+  abstract findFacets(): Promise<CatalogFacets>;
   abstract existsWithName(name: string, exceptId?: number): Promise<boolean>;
   abstract create(data: InstrumentData, images: NewInstrumentImage[]): Promise<InstrumentEntity>;
   abstract update(id: number, data: Partial<InstrumentData>): Promise<InstrumentEntity>;

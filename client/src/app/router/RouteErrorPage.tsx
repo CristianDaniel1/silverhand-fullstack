@@ -1,7 +1,11 @@
-import { isRouteErrorResponse, Link, ScrollRestoration, useRouteError } from 'react-router';
+import { isRouteErrorResponse, ScrollRestoration, useRouteError } from 'react-router';
 import johnnyPlayingImage from '@/assets/Johnny-Silverhand-playing-guitar.webp';
-import { Footer } from '@/shared/components/layout/Footer';
+import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
+import { ButtonLink } from '@/shared/components/ui/ButtonLink';
+import { ROUTES } from '@/shared/constants/routes.constants';
+import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { isApiError } from '@/shared/lib/api-error';
+import { Footer } from '../layouts/components/Footer';
 import { Header } from '../layouts/components/Header';
 import type { PageErrorInfo } from './interfaces/page-error-info.interface';
 
@@ -16,43 +20,47 @@ const readRouteError = (error: unknown): PageErrorInfo => {
 export const RouteErrorPage = () => {
   const { status, message } = readRouteError(useRouteError());
   const isNotFound = status === 404;
+  const notFoundLine = useJohnnyLine('notFound');
+  const serverErrorLine = useJohnnyLine('serverError');
+
+  const title = isNotFound ? 'Página não encontrada' : 'Algo deu errado';
+  const description =
+    message ||
+    (isNotFound ? 'O endereço não existe ou mudou de lugar.' : 'Tente de novo em instantes.');
 
   return (
-    <>
-      <ScrollRestoration />
+    <div className="flex min-h-dvh flex-col bg-paper">
+      <title>{`${title} · SilverHand`}</title>
       <Header />
-      <main className="min-h-screen overflow-clip bg-slate-50">
-        <div className="max-container h-full min-h-screen bg-white padding-x padding-y">
-          <h2 className="py-14 text-center text-3xl sm:text-4xl">
-            <div className="pb-4 font-merry">
-              Ops, ocorreu um erro <span className="font-semibold text-primary">{status}</span>
-            </div>
-            <div className="text-xl sm:text-2xl">
-              {message || (isNotFound ? 'Acho que o caminho tá errado' : '')}
-            </div>
-          </h2>
-          <div className="relative max-container-2 mx-auto overflow-clip rounded-md">
-            <img
-              src={johnnyPlayingImage}
-              alt="Johnny Silverhand tocando guitarra"
-              className="h-full w-full object-cover"
-            />
-            <div className="bottom-0 flex w-full flex-col items-center justify-center gap-3 bg-black px-3 pb-6 text-center text-balance text-tertiary sm:absolute sm:top-8 sm:bottom-auto sm:flex-row sm:gap-6 sm:bg-transparent sm:px-6 sm:text-xl">
-              <p>
-                {isNotFound ? 'Ou você escreveu errado ou isso nem existe,' : 'Que droga,'} tenta
-                acessar essa página:
-              </p>
-              <Link
-                to="/"
-                className="rounded-sm border-2 border-primary px-3 py-2 font-medium text-primary duration-200 hover:border-white hover:text-white"
-              >
-                Página principal
-              </Link>
-            </div>
+      <main className="relative isolate flex flex-1 items-end overflow-hidden bg-ink">
+        <img
+          src={johnnyPlayingImage}
+          alt=""
+          className="absolute inset-0 -z-10 size-full object-cover opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 to-transparent"
+        />
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
+          {status !== undefined && (
+            <p className="font-display text-6xl font-bold text-ember">{status}</p>
+          )}
+          <h1 className="font-display text-display text-bone">{title}</h1>
+          <p className="max-w-prose text-lg text-chrome">{description}</p>
+          <JohnnyQuote line={isNotFound ? notFoundLine : serverErrorLine} size="lg" />
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink to={ROUTES.home} surface="dark">
+              Página inicial
+            </ButtonLink>
+            <ButtonLink to={ROUTES.catalog} variant="secondary" surface="dark">
+              Ver instrumentos
+            </ButtonLink>
           </div>
         </div>
       </main>
       <Footer />
-    </>
+      <ScrollRestoration />
+    </div>
   );
 };

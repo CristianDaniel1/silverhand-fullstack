@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
+import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
 import type { DialogPlacement } from './interfaces/dialog.interface';
 import { PLACEMENT_CLASSES } from './styles/dialog.styles';
@@ -9,6 +10,7 @@ export interface DialogProps {
   title: string;
   description?: string;
   placement?: DialogPlacement;
+  surface?: Surface;
   className?: string;
   children: ReactNode;
 }
@@ -23,12 +25,14 @@ export const Dialog = ({
   title,
   description,
   placement = 'center',
+  surface = 'light',
   className,
   children,
 }: DialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const isDark = surface === 'dark';
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -51,7 +55,8 @@ export const Dialog = ({
       onClose={onClose}
       onClick={handleBackdropClick}
       className={cn(
-        'max-w-none bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/70',
+        'max-w-none p-0 shadow-2xl backdrop:bg-ink/70',
+        isDark ? 'bg-ink text-bone' : 'bg-paper text-ink',
         PLACEMENT_CLASSES[placement],
         className,
       )}
@@ -63,7 +68,7 @@ export const Dialog = ({
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-smoke">
+              <p id={descriptionId} className={cn('mt-1', isDark ? 'text-chrome' : 'text-smoke')}>
                 {description}
               </p>
             )}
@@ -71,7 +76,10 @@ export const Dialog = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-control px-2 py-1 text-smoke hover:text-ink focus-visible:outline-2 focus-visible:outline-ember"
+            className={cn(
+              'rounded-control px-2 py-1 focus-visible:outline-2 focus-visible:outline-ember',
+              isDark ? 'text-chrome hover:text-bone' : 'text-smoke hover:text-ink',
+            )}
           >
             <span aria-hidden="true">✕</span>
             <span className="sr-only">Fechar</span>

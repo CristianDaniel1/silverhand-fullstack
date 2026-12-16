@@ -3,7 +3,7 @@ import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
 import type { ButtonSize, ButtonVariant } from './interfaces/button.interface';
 import { Spinner } from './Spinner';
-import { SIZE_CLASSES, VARIANT_CLASSES } from './styles/button.styles';
+import { buttonClasses } from './button.utils';
 
 interface ButtonProps extends ComponentPropsWithRef<'button'> {
   variant?: ButtonVariant;
@@ -28,14 +28,7 @@ export const Button = ({
     type={type}
     disabled={disabled || isLoading}
     aria-busy={isLoading || undefined}
-    className={cn(
-      'inline-flex items-center justify-center gap-2 rounded-control border-2 border-transparent font-semibold tracking-wide uppercase transition-colors duration-200 ease-snappy',
-      'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ember',
-      'disabled:cursor-not-allowed disabled:opacity-50',
-      VARIANT_CLASSES[variant][surface],
-      SIZE_CLASSES[size],
-      className,
-    )}
+    className={cn(buttonClasses(variant, size, surface), className)}
     {...props}
   >
     {isLoading && <Spinner label="Processando" className="-ml-1" />}
