@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 /** ViaCEP answer: the address, or `{ erro: true }` for an unknown CEP. */
 export const ViaCepResponseSchema = z.union([

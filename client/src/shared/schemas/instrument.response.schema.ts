@@ -1,15 +1,15 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import type { Instrument } from '../interfaces/instrument.interface';
 import { pageSchema } from './page.response.schema';
 
-export const InstrumentSchema: z.ZodType<Instrument> = z.object({
+export const InstrumentSchema: z.ZodMiniType<Instrument> = z.object({
   id: z.number(),
   slug: z.string(),
   name: z.string(),
   brand: z.string(),
-  description: z.string().nullable(),
-  legend: z.string().nullable(),
-  specs: z.record(z.string(), z.string()).nullable(),
+  description: z.nullable(z.string()),
+  legend: z.nullable(z.string()),
+  specs: z.nullable(z.record(z.string(), z.string())),
   price: z.number(),
   pixPrice: z.number(),
   maxInstallments: z.number(),
@@ -17,8 +17,8 @@ export const InstrumentSchema: z.ZodType<Instrument> = z.object({
   stock: z.number(),
   category: z.enum(['GUITARRA', 'CONTRABAIXO', 'VIOLAO']),
   isFeatured: z.boolean(),
-  image: z.string().nullable(),
-  images: z.array(z.object({ id: z.number(), url: z.string(), alt: z.string().nullable() })),
+  image: z.nullable(z.string()),
+  images: z.array(z.object({ id: z.number(), url: z.string(), alt: z.nullable(z.string()) })),
   archived: z.boolean(),
 });
 

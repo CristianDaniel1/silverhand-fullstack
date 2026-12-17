@@ -1,7 +1,9 @@
 import { Link } from 'react-router';
 import { AddToCartButton } from '@/features/cart';
 import { catalogPath, FeaturedInstruments } from '@/features/catalog';
+import shareImage from '@/assets/guitar-img-1.webp';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
+import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { FEATURED_SECTION_ID, ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
@@ -16,10 +18,11 @@ export const HomePage = () => {
 
   return (
     <main>
-      <title>SilverHand · Instrumentos de corda com alma de rock</title>
-      <meta
-        name="description"
-        content="Guitarras, contrabaixos e violões com preço real, desconto no Pix e parcelamento sem juros. Uma loja de fã com a voz do Johnny Silverhand."
+      <PublicPageMeta
+        title="Instrumentos de corda com alma de rock"
+        description="Guitarras, contrabaixos e violões com preço real, desconto no Pix e parcelamento sem juros. Uma loja de fã com a voz do Johnny Silverhand."
+        path={ROUTES.home}
+        image={shareImage}
       />
       <HeroSlider />
 

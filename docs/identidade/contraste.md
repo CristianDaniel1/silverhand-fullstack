@@ -10,8 +10,9 @@ Mínimos do WCAG 2.2 AA: 4.5:1 para texto comum, 3:1 para texto grande e partes 
 - ✅ **chrome** sobre **ink**: 10.42:1 (mínimo 4.5:1). Texto secundário no escuro.
 - ✅ **chrome** sobre **stage**: 9.65:1 (mínimo 4.5:1). Texto secundário em superfícies escuras.
 - ✅ **chrome** sobre **stage-raised**: 8.29:1 (mínimo 4.5:1). Abas e controles inativos no escuro.
-- ✅ **ember** sobre **ink**: 4.85:1 (mínimo 4.5:1). Destaques e links no escuro.
-- ✅ **ink** sobre **ember**: 4.85:1 (mínimo 4.5:1). Texto do botão principal.
+- ✅ **ember** sobre **ink**: 5.02:1 (mínimo 4.5:1). Destaques e links no escuro.
+- ✅ **ember** sobre **stage**: 4.65:1 (mínimo 4.5:1). "Rock!" da faixa do topo (texto pequeno).
+- ✅ **ink** sobre **ember**: 5.02:1 (mínimo 4.5:1). Texto do botão principal.
 - ✅ **paper** sobre **ember-deep**: 5.40:1 (mínimo 4.5:1). Botão principal no hover (claro).
 - ✅ **ink** sobre **paper**: 19.50:1 (mínimo 4.5:1). Texto principal no claro.
 - ✅ **ink** sobre **paper-muted**: 17.48:1 (mínimo 4.5:1). Texto em superfícies claras.
@@ -30,5 +31,5 @@ Mínimos do WCAG 2.2 AA: 4.5:1 para texto comum, 3:1 para texto grande e partes 
 - ✅ **relic** sobre **ink**: 8.85:1 (mínimo 4.5:1). Fala do Johnny no painel escuro.
 - ✅ **relic** sobre **ink 85%**: 5.95:1 (mínimo 4.5:1). Fala do Johnny no painel translúcido sobre uma foto clara (pior caso).
 - ✅ **chrome** sobre **ink 85%**: 7.00:1 (mínimo 4.5:1). Assinatura da fala no painel translúcido sobre uma foto clara (pior caso).
-- ✅ **ember** sobre **stage**: 4.49:1 (mínimo 3:1). Títulos grandes em ember no escuro.
-- ✅ **ember** sobre **paper**: 4.02:1 (mínimo 3:1). Foco e ícones em ember no claro.
+- ✅ **ember** sobre **stage**: 4.65:1 (mínimo 3:1). Títulos grandes em ember no escuro.
+- ✅ **ember** sobre **paper**: 3.88:1 (mínimo 3:1). Foco e ícones em ember no claro.

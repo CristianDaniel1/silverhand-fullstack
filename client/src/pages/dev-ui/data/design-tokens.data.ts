@@ -5,7 +5,7 @@ export const COLOR_TOKENS: ColorToken[] = [
   { name: 'stage', hex: '#1A1517', usage: 'Superfícies escuras' },
   { name: 'stage-raised', hex: '#2A2225', usage: 'Bordas e hover no escuro' },
   { name: 'oxblood', hex: '#7A1424', usage: 'Vinho da marca' },
-  { name: 'ember', hex: '#E2483D', usage: 'Ação (botões, destaques)' },
+  { name: 'ember', hex: '#E54B40', usage: 'Ação (botões, destaques)' },
   { name: 'ember-deep', hex: '#C4352B', usage: 'Texto e links em fundo claro' },
   { name: 'chrome', hex: '#B9BEC4', usage: 'Texto secundário no escuro' },
   { name: 'bone', hex: '#EFE9E1', usage: 'Texto principal no escuro' },

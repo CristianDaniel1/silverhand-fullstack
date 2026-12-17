@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import johnnyImage from '@/assets/johnny.webp';
-import johnnyMobileImage from '@/assets/johnny-mobile.jpg';
+import johnnyMobileImage from '@/assets/johnny-mobile.webp';
 import { catalogPath } from '@/features/catalog';
 import { CaretLeftIcon } from '@/shared/components/icons/CaretLeftIcon';
 import { CaretRightIcon } from '@/shared/components/icons/CaretRightIcon';

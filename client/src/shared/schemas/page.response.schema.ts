@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import type { Page } from '../interfaces/page.interface';
 
 /** Contract of a paginated list of `itemSchema`. */
-export const pageSchema = <Item>(itemSchema: z.ZodType<Item>): z.ZodType<Page<Item>> =>
+export const pageSchema = <Item>(itemSchema: z.ZodMiniType<Item>): z.ZodMiniType<Page<Item>> =>
   z.object({
     items: z.array(itemSchema),
     page: z.number(),

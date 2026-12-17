@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && pnpm seo-files && pnpm bundle-size",
+    "seo-files": "node scripts/generate-seo-files.ts",
+    "bundle-size": "node scripts/check-bundle-size.ts",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "pnpm contrast && vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "contrast": "node scripts/check-contrast.ts",
     "e2e": "playwright test",
     "e2e:install": "playwright install chromium"
@@ -44,6 +47,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "jsdom": "^31.3.0",

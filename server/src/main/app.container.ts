@@ -201,7 +201,7 @@ export class AppContainer {
         users: new UserRoutes(usersController),
         instruments: new InstrumentRoutes(instrumentsController, authMiddleware),
         cart: new CartRoutes(cartsController),
-        orders: new OrderRoutes(ordersController),
+        orders: new OrderRoutes(ordersController, rateLimit),
         admin: new AdminRoutes(adminController),
       },
       authMiddleware,

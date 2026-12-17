@@ -12,7 +12,7 @@ cada página, então login (`rock-in.webp`), cadastro (`rock-concert.webp`) e es
 mantêm as suas.
 
 - `johnny.webp` (1903×1070): Johnny, usado no hero e em "Esqueci a senha". Base do `AuthLayout`.
-- `johnny-mobile.jpg` (713×1070): recorte vertical do Johnny para o hero no celular.
+- `johnny-mobile.webp` (713×1070, 42 kB): recorte vertical do Johnny para o hero no celular (convertido do JPEG original na Etapa 10).
 - `Johnny-Silverhand-playing-guitar.webp` (999×526): Johnny tocando, na página de erro e 404.
 - `rock-in.webp` (1000×1000): imagem do login.
 - `rock-concert.webp` (1920×1080): imagem do cadastro.

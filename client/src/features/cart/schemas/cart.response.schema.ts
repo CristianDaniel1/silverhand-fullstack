@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { InstrumentSchema } from '@/shared/schemas/instrument.response.schema';
 import type { Cart, CartItem } from '../interfaces/cart.interface';
 
-export const CartItemSchema: z.ZodType<CartItem> = z.object({
+export const CartItemSchema: z.ZodMiniType<CartItem> = z.object({
   id: z.number(),
   instrumentId: z.number(),
   quantity: z.number(),
@@ -10,7 +10,7 @@ export const CartItemSchema: z.ZodType<CartItem> = z.object({
   instrument: InstrumentSchema,
 });
 
-export const CartSchema: z.ZodType<Cart> = z.object({
+export const CartSchema: z.ZodMiniType<Cart> = z.object({
   id: z.number(),
   items: z.array(CartItemSchema),
   totalItems: z.number(),

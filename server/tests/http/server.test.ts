@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { describe, expect, test } from 'vitest';
+import { signIn } from './factories.ts';
 import { API, app } from './test-app.ts';
 
 describe('HTTP server', () => {
@@ -21,6 +22,18 @@ describe('HTTP server', () => {
 
   test('rejects origins that are not allowed', async () => {
     await request(app).get('/health').set('Origin', 'https://evil.example').expect(403);
+  });
+
+  test('refuses a signed-in mutation sent from another site (CSRF)', async () => {
+    const { session } = await signIn();
+
+    const response = await session
+      .post(`${API}/cart/items`)
+      .set('Origin', 'https://evil.example')
+      .send({ instrumentId: 1, quantity: 1 })
+      .expect(403);
+
+    expect(response.body.code).toBe('FORBIDDEN');
   });
 
   test('rejects oversized and malformed JSON', async () => {

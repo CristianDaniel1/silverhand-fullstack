@@ -67,6 +67,12 @@ const PAIRS: ContrastPair[] = [
     usage: 'Destaques e links no escuro',
     minimum: BODY_TEXT,
   },
+  {
+    foreground: 'ember',
+    background: 'stage',
+    usage: '"Rock!" da faixa do topo (texto pequeno)',
+    minimum: BODY_TEXT,
+  },
   { foreground: 'ink', background: 'ember', usage: 'Texto do botão principal', minimum: BODY_TEXT },
   {
     foreground: 'paper',

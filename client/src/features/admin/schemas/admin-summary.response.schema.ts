@@ -1,10 +1,10 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { InstrumentSchema } from '@/shared/schemas/instrument.response.schema';
 import type { AdminSummary } from '../interfaces/admin-summary.interface';
 
-const countSchema = z.number().int();
+const countSchema = z.int();
 
-export const AdminSummarySchema: z.ZodType<AdminSummary> = z.object({
+export const AdminSummarySchema: z.ZodMiniType<AdminSummary> = z.object({
   ordersByStatus: z.object({
     PENDING_PAYMENT: countSchema,
     PAID: countSchema,

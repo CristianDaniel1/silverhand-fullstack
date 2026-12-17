@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { pageSchema } from '@/shared/schemas/page.response.schema';
 import type { OrderQuote } from '../interfaces/order-quote.interface';
 import type { Order } from '../interfaces/order.interface';
@@ -12,7 +12,7 @@ const OrderStatusSchema = z.enum([
   'REFUNDED',
 ]);
 
-export const OrderSchema: z.ZodType<Order> = z.object({
+export const OrderSchema: z.ZodMiniType<Order> = z.object({
   id: z.string(),
   userId: z.string(),
   status: OrderStatusSchema,
@@ -24,23 +24,23 @@ export const OrderSchema: z.ZodType<Order> = z.object({
   discount: z.number(),
   total: z.number(),
   shipping: z.object({ recipientName: z.string(), zipCode: z.string(), address: z.string() }),
-  payment: z
-    .object({
+  payment: z.nullable(
+    z.object({
       method: z.enum(['PIX', 'CARD']),
       status: z.enum(['PENDING', 'APPROVED', 'DECLINED', 'REFUNDED', 'CANCELED']),
       amount: z.number(),
       installments: z.number(),
-      pixCode: z.string().nullable(),
-      cardLast4: z.string().nullable(),
-      paidAt: z.string().nullable(),
-    })
-    .nullable(),
+      pixCode: z.nullable(z.string()),
+      cardLast4: z.nullable(z.string()),
+      paidAt: z.nullable(z.string()),
+    }),
+  ),
   items: z.array(
     z.object({
       id: z.number(),
       instrumentId: z.number(),
       instrumentName: z.string(),
-      instrumentImage: z.string().nullable(),
+      instrumentImage: z.nullable(z.string()),
       unitPrice: z.number(),
       quantity: z.number(),
       lineTotal: z.number(),
@@ -50,7 +50,7 @@ export const OrderSchema: z.ZodType<Order> = z.object({
 
 export const OrderPageSchema = pageSchema(OrderSchema);
 
-export const OrderQuoteSchema: z.ZodType<OrderQuote> = z.object({
+export const OrderQuoteSchema: z.ZodMiniType<OrderQuote> = z.object({
   subtotal: z.number(),
   shippingCost: z.number(),
   discount: z.number(),

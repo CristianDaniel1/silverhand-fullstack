@@ -29,3 +29,6 @@ dist-ssr
 playwright-report
 test-results
 blob-report
+
+# Test coverage reports
+coverage

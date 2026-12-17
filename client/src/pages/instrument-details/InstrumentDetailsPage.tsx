@@ -14,7 +14,8 @@ import {
 } from '@/features/catalog';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
-import { ROUTES } from '@/shared/constants/routes.constants';
+import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
+import { ROUTES, instrumentRoute } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { InstrumentFacts } from './components/InstrumentFacts';
 import { PurchaseConditions } from './components/PurchaseConditions';
@@ -36,12 +37,13 @@ export const InstrumentDetailsPage = () => {
 
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-16 px-4 py-8 sm:px-6 lg:px-8">
-      <title>{`${instrument.name} · SilverHand`}</title>
-      <meta
-        name="description"
-        content={
+      <PublicPageMeta
+        title={instrument.name}
+        description={
           instrument.description ?? `${instrument.name}, ${instrument.brand}. Compre na SilverHand.`
         }
+        path={instrumentRoute(instrument.slug)}
+        image={instrument.image ?? undefined}
       />
       <script type="application/ld+json">{productJsonLd(instrument)}</script>
 
