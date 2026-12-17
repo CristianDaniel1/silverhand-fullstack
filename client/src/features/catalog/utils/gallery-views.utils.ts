@@ -4,7 +4,7 @@ import { CLOSE_UP_FRAMES } from '../data/gallery-close-ups.data';
 
 /**
  * Views of the gallery: every real photo, or, with a single photo, close-ups framed from it
- * so the page still offers more than one angle.
+ * so the page still offers more than one angle. No photo at all means no views.
  *
  * @param name - Instrument name, for the alternative texts.
  * @param images - Gallery photos from the API.
@@ -25,7 +25,9 @@ export const galleryViews = (
     }));
   }
 
-  const photoUrl = images[0]?.url ?? coverImage ?? '';
+  const photoUrl = images[0]?.url ?? coverImage;
+  if (!photoUrl) return [];
+
   return CLOSE_UP_FRAMES.map((frame) => ({
     id: frame.label,
     url: photoUrl,

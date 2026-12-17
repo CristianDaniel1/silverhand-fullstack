@@ -1,7 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-
-/** API of the end-to-end run (see playwright.config.ts). */
-const E2E_API_URL = 'http://localhost:3100/api/v1';
+import { E2E_API_URL } from './e2e.constants';
 
 export interface Customer {
   name: string;

@@ -23,6 +23,19 @@ export class AuthMiddleware {
     return CustomError.unauthorized('INVALID_TOKEN', 'Sessão expirada, faça login novamente');
   }
 
+  /**
+   * Loads the user into req.user when a valid access token is sent; otherwise goes on as a guest.
+   * For public routes that show more to admins.
+   */
+  identifyUser = async (req: Request, res: Response, next: NextFunction) => {
+    const token = AuthMiddleware.readAccessToken(req);
+    const payload = token ? this.tokenService.verifyAccessToken(token) : null;
+    const user = payload ? await this.userRepository.findById(payload.userId) : null;
+
+    if (user) req.user = user;
+    next();
+  };
+
   /** Requires a valid access token (cookie or Bearer header) and loads the user into req.user. */
   validateJWT = async (req: Request, res: Response, next: NextFunction) => {
     const token = AuthMiddleware.readAccessToken(req);

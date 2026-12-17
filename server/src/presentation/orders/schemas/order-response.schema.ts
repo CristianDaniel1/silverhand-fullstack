@@ -33,6 +33,10 @@ export const OrderResponseSchema = z
     id: z.uuid(),
     userId: z.uuid(),
     status: z.enum(ORDER_STATUSES),
+    nextStatuses: z
+      .array(z.enum(ORDER_STATUSES))
+      .readonly()
+      .meta({ description: 'Status para os quais o pedido pode ir em seguida' }),
     orderedAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
     subtotal: PriceSchema,

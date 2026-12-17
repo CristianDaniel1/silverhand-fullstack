@@ -3,7 +3,10 @@ import { IdNumberParamsSchema } from '../shared/schemas/id-number.validator.ts';
 import { CatalogFacetsResponseSchema } from './schemas/catalog-facets-response.schema.ts';
 import { CreateInstrumentSchema } from './schemas/create-instrument.validator.ts';
 import { GetInstrumentsQuerySchema } from './schemas/get-instruments.validator.ts';
-import { IdOrSlugParamsSchema } from './schemas/instrument-params.validator.ts';
+import {
+  IdOrSlugParamsSchema,
+  InstrumentImageParamsSchema,
+} from './schemas/instrument-params.validator.ts';
 import {
   InstrumentPageResponseSchema,
   InstrumentResponseSchema,
@@ -14,7 +17,8 @@ export const instrumentDocs = new RouteDocsBuilder('/instruments', 'Catálogo')
   .add({
     method: 'get',
     path: '/',
-    summary: 'Lista instrumentos com filtros, busca, ordenação e paginação',
+    summary:
+      'Lista instrumentos com filtros, busca, ordenação e paginação (admin também vê arquivados)',
     access: 'public',
     query: GetInstrumentsQuerySchema,
     responses: {
@@ -31,7 +35,7 @@ export const instrumentDocs = new RouteDocsBuilder('/instruments', 'Catálogo')
   .add({
     method: 'get',
     path: '/:idOrSlug',
-    summary: 'Detalhes de um instrumento pelo id ou slug',
+    summary: 'Detalhes de um instrumento pelo id ou slug (arquivados só para admin)',
     access: 'public',
     params: IdOrSlugParamsSchema,
     responses: {
@@ -67,6 +71,17 @@ export const instrumentDocs = new RouteDocsBuilder('/instruments', 'Catálogo')
     params: IdNumberParamsSchema,
     file: { field: 'image', description: 'Imagem PNG, JPEG ou WEBP' },
     responses: { 201: { description: 'Imagem adicionada', schema: InstrumentResponseSchema } },
+  })
+  .add({
+    method: 'delete',
+    path: '/:id/images/:imageId',
+    summary: 'Remove uma imagem da galeria (admin)',
+    access: 'admin',
+    params: InstrumentImageParamsSchema,
+    responses: {
+      200: { description: 'Imagem removida', schema: InstrumentResponseSchema },
+      404: { description: 'Instrumento ou imagem não encontrados' },
+    },
   })
   .add({
     method: 'delete',

@@ -23,6 +23,7 @@ export const useOrderUpdate = <Params>({
     onSuccess: (order) => {
       queryClient.setQueryData(orderKeys.detail(order.id), order);
       void queryClient.invalidateQueries({ queryKey: orderKeys.mine() });
+      void queryClient.invalidateQueries({ queryKey: orderKeys.store() });
       const message = successMessage(order);
       if (message) toast.success(message);
     },

@@ -20,6 +20,7 @@ export class AppRoutes {
     router.use(`${API_PREFIX}/users`, [validateJWT], modules.users.routes);
     router.use(`${API_PREFIX}/cart`, [validateJWT], modules.cart.routes);
     router.use(`${API_PREFIX}/orders`, [validateJWT], modules.orders.routes);
+    router.use(`${API_PREFIX}/admin`, [validateJWT], modules.admin.routes);
 
     return router;
   }

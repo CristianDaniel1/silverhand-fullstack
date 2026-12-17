@@ -16,6 +16,24 @@ export const instrumentRoute = (slug: string) => `${ROUTES.catalog}/${slug}`;
 /** Path of an order page (confirmation and tracking). */
 export const orderRoute = (orderId: string) => `/pedidos/${orderId}`;
 
+/** Admin pages (inside /admin). */
+export const ADMIN_ROUTES = {
+  dashboard: '/admin',
+  orders: '/admin/pedidos',
+  instruments: '/admin/instrumentos',
+  newInstrument: '/admin/instrumentos/novo',
+  users: '/admin/usuarios',
+} as const;
+
+/** Path of an order in the admin panel. */
+export const adminOrderRoute = (orderId: string) => `${ADMIN_ROUTES.orders}/${orderId}`;
+
+/** Path of the form that edits an instrument. */
+export const adminInstrumentRoute = (id: number) => `${ADMIN_ROUTES.instruments}/${id}`;
+
+/** Query param with the page of an admin table (?pagina=2). */
+export const PAGE_PARAM = 'pagina';
+
 /** Query param of the login with the page to return to after signing in. */
 export const RETURN_TO_PARAM = 'voltar';
 

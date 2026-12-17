@@ -10,6 +10,8 @@ interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
   hint?: string;
   error?: string;
   surface?: Surface;
+  /** Classes of the whole field (label, control and messages), such as a grid span. */
+  fieldClassName?: string;
 }
 
 export const Textarea = ({
@@ -20,9 +22,17 @@ export const Textarea = ({
   surface = 'light',
   rows = 4,
   className,
+  fieldClassName,
   ...props
 }: TextareaProps) => (
-  <FormField id={id} label={label} hint={hint} error={error} surface={surface}>
+  <FormField
+    id={id}
+    label={label}
+    hint={hint}
+    error={error}
+    surface={surface}
+    className={fieldClassName}
+  >
     <textarea
       id={id}
       name={id}

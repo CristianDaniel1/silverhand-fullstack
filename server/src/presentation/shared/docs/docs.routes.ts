@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import swaggerUi from 'swagger-ui-express';
+import { adminDocs } from '../../admin/admin.docs.ts';
 import { authDocs } from '../../auth/auth.docs.ts';
 import { cartDocs } from '../../carts/carts.docs.ts';
 import { instrumentDocs } from '../../instruments/instruments.docs.ts';
@@ -18,6 +19,7 @@ export class DocsRoutes {
       instrumentDocs,
       cartDocs,
       orderDocs,
+      adminDocs,
     ]);
 
     router.get('/openapi.json', (req, res) => {

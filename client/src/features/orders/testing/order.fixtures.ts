@@ -16,6 +16,7 @@ export const buildOrder = (overrides: Partial<Order> = {}): Order => ({
   id: 'a1b2c3d4-0000-4000-8000-000000000001',
   userId: '0e7dc832-b949-49ed-9882-e496cfac5b3e',
   status: 'PENDING_PAYMENT',
+  nextStatuses: ['PAID', 'CANCELED'],
   orderedAt: '2026-12-15T12:00:00.000Z',
   updatedAt: '2026-12-15T12:00:00.000Z',
   subtotal: 1000,

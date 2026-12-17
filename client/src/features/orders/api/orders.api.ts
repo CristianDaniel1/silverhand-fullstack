@@ -3,7 +3,10 @@ import { parseResponse } from '@/shared/lib/parse-response';
 import type { OrderQuote, OrderQuoteParams } from '../interfaces/order-quote.interface';
 import type { CreateOrderBody, PayWithCardParams } from '../interfaces/order-request.interface';
 import type { Order } from '../interfaces/order.interface';
-import { ORDERS_PAGE_SIZE } from '../constants/orders.constants';
+import type { Page } from '@/shared/interfaces/page.interface';
+import type { StoreOrdersFilters } from '../interfaces/store-orders-filters.interface';
+import type { UpdateOrderStatusParams } from '../interfaces/update-order-status-params.interface';
+import { ADMIN_ORDERS_PAGE_SIZE, ORDERS_PAGE_SIZE } from '../constants/orders.constants';
 import { OrderPageSchema, OrderQuoteSchema, OrderSchema } from '../schemas/order.response.schema';
 
 export const fetchMyOrders = async (): Promise<Order[]> => {
@@ -13,9 +16,22 @@ export const fetchMyOrders = async (): Promise<Order[]> => {
   return parseResponse(OrderPageSchema, response.data).items;
 };
 
-export const fetchAllOrders = async (): Promise<Order[]> => {
-  const response = await http.get<unknown>('orders', { params: { limit: ORDERS_PAGE_SIZE } });
-  return parseResponse(OrderPageSchema, response.data).items;
+/** Orders of the whole store, newest first (admin). */
+export const fetchStoreOrders = async (
+  { status, page = 1, limit = ADMIN_ORDERS_PAGE_SIZE }: StoreOrdersFilters,
+  signal?: AbortSignal,
+): Promise<Page<Order>> => {
+  const response = await http.get<unknown>('orders', { params: { status, page, limit }, signal });
+  return parseResponse(OrderPageSchema, response.data);
+};
+
+/** Moves an order along its life cycle (admin); the API refuses transitions it does not allow. */
+export const updateOrderStatus = async ({
+  orderId,
+  status,
+}: UpdateOrderStatusParams): Promise<Order> => {
+  const response = await http.patch<unknown>(`orders/${orderId}/status`, { status });
+  return parseResponse(OrderSchema, response.data);
 };
 
 /** An order of the signed-in user (admins can read any order). */

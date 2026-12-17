@@ -1,5 +1,8 @@
 import type { CatalogFacets } from '../../domain/instruments/interfaces/catalog-facets.interface.ts';
-import type { InstrumentSort } from '../../domain/instruments/constants/instrument.constants.ts';
+import type {
+  ArchivedFilter,
+  InstrumentSort,
+} from '../../domain/instruments/constants/instrument.constants.ts';
 import type { InstrumentEntity } from '../../domain/instruments/entities/instrument.entity.ts';
 import type { InstrumentData } from '../../domain/instruments/interfaces/instrument-data.interface.ts';
 import type { InstrumentFilters } from '../../domain/instruments/interfaces/instrument-filters.interface.ts';
@@ -27,12 +30,18 @@ export class InstrumentRepositoryImpl implements InstrumentRepository {
 
   constructor(private readonly db: PrismaDb) {}
 
+  private static readonly ARCHIVED_WHERE: Record<ArchivedFilter, Prisma.InstrumentWhereInput> = {
+    exclude: { archivedAt: null },
+    include: {},
+    only: { archivedAt: { not: null } },
+  };
+
   private static toWhere(filters: InstrumentFilters): Prisma.InstrumentWhereInput {
     const { minPrice, maxPrice, search } = filters;
     const hasPriceRange = Boolean(minPrice || maxPrice);
 
     return {
-      ...(!filters.includeArchived && { archivedAt: null }),
+      ...InstrumentRepositoryImpl.ARCHIVED_WHERE[filters.archived],
       ...(filters.category && { category: filters.category }),
       ...(filters.stringNum && { stringNum: filters.stringNum }),
       ...(filters.brand && { brand: { equals: filters.brand, mode: 'insensitive' } }),
@@ -164,6 +173,26 @@ export class InstrumentRepositoryImpl implements InstrumentRepository {
       include: INSTRUMENT_INCLUDE,
     });
     return InstrumentMapper.toEntity(row);
+  }
+
+  async removeImage(id: number, imageId: number): Promise<InstrumentEntity> {
+    await this.db.instrumentImage.delete({ where: { id: imageId, instrumentId: id } });
+
+    const row = await this.db.instrument.findUniqueOrThrow({
+      where: { id },
+      include: INSTRUMENT_INCLUDE,
+    });
+    return InstrumentMapper.toEntity(row);
+  }
+
+  async findLowStock(threshold: number, limit: number): Promise<InstrumentEntity[]> {
+    const rows = await this.db.instrument.findMany({
+      where: { archivedAt: null, stock: { lte: threshold } },
+      include: INSTRUMENT_INCLUDE,
+      orderBy: [{ stock: 'asc' }, { name: 'asc' }],
+      take: limit,
+    });
+    return rows.map((row) => InstrumentMapper.toEntity(row));
   }
 
   async setArchived(id: number, archivedAt: Date | null): Promise<InstrumentEntity> {

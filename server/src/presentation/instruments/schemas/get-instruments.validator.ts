@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { INSTRUMENT_SORTS } from '../../../domain/instruments/constants/instrument.constants.ts';
+import {
+  ARCHIVED_FILTERS,
+  INSTRUMENT_SORTS,
+} from '../../../domain/instruments/constants/instrument.constants.ts';
 import { PaginationQuerySchema } from '../../shared/schemas/pagination.validator.ts';
 import { CategorySchema } from './category.validator.ts';
 
@@ -23,4 +26,8 @@ export const GetInstrumentsQuerySchema = PaginationQuerySchema.extend({
     .transform((featured) => featured === 'true')
     .optional(),
   sort: z.enum(INSTRUMENT_SORTS).default('newest'),
+  archived: z
+    .enum(ARCHIVED_FILTERS)
+    .default('exclude')
+    .meta({ description: 'Arquivados (só admin; para os demais é sempre exclude)' }),
 });

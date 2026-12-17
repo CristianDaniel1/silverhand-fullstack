@@ -1,5 +1,14 @@
-/** Orders shown at once in the profile and in the admin panel. */
+/** Orders shown at once in the profile. */
 export const ORDERS_PAGE_SIZE = 50;
+
+/** Rows of the admin orders table. */
+export const ADMIN_ORDERS_PAGE_SIZE = 20;
+
+/** Orders shown on the admin dashboard. */
+export const RECENT_ORDERS_COUNT = 5;
+
+/** Query param with the status filter of the admin orders table (?status=PAID). */
+export const ORDER_STATUS_PARAM = 'status';
 
 /** How long the order lists stay fresh. */
 export const ORDERS_STALE_TIME_MS = 60 * 1000;

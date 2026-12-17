@@ -126,12 +126,56 @@ export const router = createBrowserRouter([
       return { Component: AdminLayout };
     },
     children: [
-      { index: true, loader: () => redirect('pedidos') },
+      {
+        index: true,
+        lazy: async () => {
+          const { AdminDashboardPage } = await import('@/pages/admin-dashboard/AdminDashboardPage');
+          return { Component: AdminDashboardPage };
+        },
+      },
       {
         path: 'pedidos',
         lazy: async () => {
           const { AdminOrdersPage } = await import('@/pages/admin-orders/AdminOrdersPage');
           return { Component: AdminOrdersPage };
+        },
+      },
+      {
+        path: 'pedidos/:orderId',
+        lazy: async () => {
+          const { AdminOrderPage } = await import('@/pages/admin-order/AdminOrderPage');
+          return { Component: AdminOrderPage };
+        },
+      },
+      {
+        path: 'instrumentos',
+        lazy: async () => {
+          const { AdminInstrumentsPage } =
+            await import('@/pages/admin-instruments/AdminInstrumentsPage');
+          return { Component: AdminInstrumentsPage };
+        },
+      },
+      {
+        path: 'instrumentos/novo',
+        lazy: async () => {
+          const { AdminInstrumentPage } =
+            await import('@/pages/admin-instrument/AdminInstrumentPage');
+          return { Component: AdminInstrumentPage };
+        },
+      },
+      {
+        path: 'instrumentos/:instrumentId',
+        lazy: async () => {
+          const { AdminInstrumentPage } =
+            await import('@/pages/admin-instrument/AdminInstrumentPage');
+          return { Component: AdminInstrumentPage };
+        },
+      },
+      {
+        path: 'usuarios',
+        lazy: async () => {
+          const { AdminUsersPage } = await import('@/pages/admin-users/AdminUsersPage');
+          return { Component: AdminUsersPage };
         },
       },
     ],

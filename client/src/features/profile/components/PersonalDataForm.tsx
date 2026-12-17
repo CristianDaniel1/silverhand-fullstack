@@ -41,7 +41,7 @@ export const PersonalDataForm = ({ user }: PersonalDataFormProps) => {
         id="profile-name"
         label="Nome completo"
         autoComplete="name"
-        className="sm:col-span-2"
+        fieldClassName="sm:col-span-2"
         error={errors.name?.message}
         {...register('name')}
       />

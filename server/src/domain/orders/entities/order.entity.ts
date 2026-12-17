@@ -49,6 +49,11 @@ export class OrderEntity {
     return STOCK_RELEASING_STATUSES.includes(status);
   }
 
+  /** Statuses this order can move to next. */
+  get nextStatuses(): readonly OrderStatus[] {
+    return ORDER_TRANSITIONS[this.status];
+  }
+
   get isAwaitingPayment(): boolean {
     return this.status === 'PENDING_PAYMENT';
   }

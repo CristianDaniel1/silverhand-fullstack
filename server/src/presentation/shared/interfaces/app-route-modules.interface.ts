@@ -1,3 +1,4 @@
+import type { AdminRoutes } from '../../admin/admin.routes.ts';
 import type { AuthRoutes } from '../../auth/auth.routes.ts';
 import type { CartRoutes } from '../../carts/carts.routes.ts';
 import type { InstrumentRoutes } from '../../instruments/instruments.routes.ts';
@@ -10,4 +11,5 @@ export interface AppRouteModules {
   instruments: InstrumentRoutes;
   cart: CartRoutes;
   orders: OrderRoutes;
+  admin: AdminRoutes;
 }

@@ -31,13 +31,6 @@ export const CATEGORY_TITLES: Record<CatalogCategory, string> = {
   violao: 'Violões',
 };
 
-/** Category name shown to customers, from the API code. */
-export const CATEGORY_LABELS: Record<InstrumentCategoryCode, string> = {
-  GUITARRA: 'Guitarra',
-  CONTRABAIXO: 'Contrabaixo',
-  VIOLAO: 'Violão',
-};
-
 /** URL category of an API category code. */
 export const CATALOG_CATEGORY_BY_CODE: Record<InstrumentCategoryCode, CatalogCategory> = {
   GUITARRA: 'guitarra',

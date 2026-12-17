@@ -58,6 +58,7 @@ describe('Orders', () => {
 
     expect(order).toMatchObject({
       status: 'PENDING_PAYMENT',
+      nextStatuses: ['PAID', 'CANCELED'],
       total: 1859.9,
       shipping: { recipientName: user.name, zipCode: '01311000' },
       payment: {
@@ -209,7 +210,7 @@ describe('Orders', () => {
       .patch(`${API}/orders/${order.id}/status`)
       .send({ status: 'DELIVERED' })
       .expect(200);
-    expect(delivered.body.status).toBe('DELIVERED');
+    expect(delivered.body).toMatchObject({ status: 'DELIVERED', nextStatuses: [] });
     expect(await stockOf(instrument.id)).toBe(3);
 
     await session

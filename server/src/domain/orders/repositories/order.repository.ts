@@ -1,4 +1,5 @@
 import type { PaymentUpdate } from '../../payments/interfaces/payment-update.interface.ts';
+import type { Money } from '../../shared/value-objects/money.value-object.ts';
 import type { Page } from '../../shared/interfaces/page.interface.ts';
 import type { OrderStatus } from '../constants/order-status.constants.ts';
 import type { OrderEntity } from '../entities/order.entity.ts';
@@ -9,6 +10,10 @@ export abstract class OrderRepository {
   abstract create(order: NewOrder): Promise<OrderEntity>;
   abstract findById(id: string): Promise<OrderEntity | null>;
   abstract findMany(filters: OrderFilters): Promise<Page<OrderEntity>>;
+  /** How many orders are in each status (statuses without orders count 0). */
+  abstract countByStatus(): Promise<Record<OrderStatus, number>>;
+  /** Sum of the totals of the orders in the given statuses. */
+  abstract sumTotals(statuses: readonly OrderStatus[]): Promise<Money>;
   abstract updateStatus(id: string, status: OrderStatus): Promise<OrderEntity>;
   abstract updatePayment(orderId: string, update: PaymentUpdate): Promise<OrderEntity>;
 }

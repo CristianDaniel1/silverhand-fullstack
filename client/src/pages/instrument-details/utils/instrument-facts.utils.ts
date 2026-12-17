@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS } from '@/features/catalog';
+import { CATEGORY_LABELS } from '@/shared/data/instrument-categories.data';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
 import type { DetailFact } from '../interfaces/detail-fact.interface';
 

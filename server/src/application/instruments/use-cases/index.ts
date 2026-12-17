@@ -6,3 +6,4 @@ export * from './get-instrument.use-case.ts';
 export * from './get-instruments.use-case.ts';
 export * from './restore-instrument.use-case.ts';
 export * from './update-instrument.use-case.ts';
+export * from './remove-instrument-image.use-case.ts';

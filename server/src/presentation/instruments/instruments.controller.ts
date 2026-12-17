@@ -7,7 +7,10 @@ import { IdNumberParamsSchema } from '../shared/schemas/id-number.validator.ts';
 import type { InstrumentUseCases } from './interfaces/instrument-use-cases.interface.ts';
 import { CreateInstrumentSchema } from './schemas/create-instrument.validator.ts';
 import { GetInstrumentsQuerySchema } from './schemas/get-instruments.validator.ts';
-import { IdOrSlugParamsSchema } from './schemas/instrument-params.validator.ts';
+import {
+  IdOrSlugParamsSchema,
+  InstrumentImageParamsSchema,
+} from './schemas/instrument-params.validator.ts';
 import { UpdateInstrumentSchema } from './schemas/update-instrument.validator.ts';
 
 export class InstrumentsController extends BaseController {
@@ -17,7 +20,9 @@ export class InstrumentsController extends BaseController {
 
   getInstruments = async (req: Request, res: Response) => {
     const query = GetInstrumentsQuerySchema.parse(req.query);
-    const page = await this.useCases.getInstruments.execute(query);
+    // Archived instruments are an admin concern; the store never sees them.
+    const archived = req.user?.isAdmin ? query.archived : 'exclude';
+    const page = await this.useCases.getInstruments.execute({ ...query, archived });
 
     res
       .status(200)
@@ -31,7 +36,9 @@ export class InstrumentsController extends BaseController {
 
   getInstrument = async (req: Request, res: Response) => {
     const { idOrSlug } = IdOrSlugParamsSchema.parse(req.params);
-    const instrument = await this.useCases.getInstrument.execute(idOrSlug);
+    const instrument = await this.useCases.getInstrument.execute(idOrSlug, {
+      includeArchived: Boolean(req.user?.isAdmin),
+    });
 
     res.status(200).json(InstrumentResponseDto.fromEntity(instrument));
   };
@@ -57,6 +64,13 @@ export class InstrumentsController extends BaseController {
     const instrument = await this.useCases.addInstrumentImage.execute(id, image);
 
     res.status(201).json(InstrumentResponseDto.fromEntity(instrument));
+  };
+
+  removeInstrumentImage = async (req: Request, res: Response) => {
+    const { id, imageId } = InstrumentImageParamsSchema.parse(req.params);
+    const instrument = await this.useCases.removeInstrumentImage.execute(id, imageId);
+
+    res.status(200).json(InstrumentResponseDto.fromEntity(instrument));
   };
 
   archiveInstrument = async (req: Request, res: Response) => {

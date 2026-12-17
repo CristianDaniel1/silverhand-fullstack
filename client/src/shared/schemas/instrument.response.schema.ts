@@ -19,6 +19,7 @@ export const InstrumentSchema: z.ZodType<Instrument> = z.object({
   isFeatured: z.boolean(),
   image: z.string().nullable(),
   images: z.array(z.object({ id: z.number(), url: z.string(), alt: z.string().nullable() })),
+  archived: z.boolean(),
 });
 
 export const InstrumentPageSchema = pageSchema(InstrumentSchema);

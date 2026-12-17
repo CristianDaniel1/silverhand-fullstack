@@ -9,6 +9,8 @@ export class OrderResponseDto {
     public readonly id: string,
     public readonly userId: string,
     public readonly status: OrderStatus,
+    /** Statuses the order can move to next (empty when final). */
+    public readonly nextStatuses: readonly OrderStatus[],
     public readonly orderedAt: string,
     public readonly updatedAt: string,
     public readonly subtotal: number,
@@ -27,6 +29,7 @@ export class OrderResponseDto {
       order.id,
       order.userId,
       order.status,
+      order.nextStatuses,
       order.orderedAt.toISOString(),
       order.updatedAt.toISOString(),
       order.subtotal.toDecimal(),

@@ -30,6 +30,14 @@ export const InstrumentGallery = ({ name, images, coverImage }: InstrumentGaller
     thumbnailRefs.current[nextIndex]?.focus();
   };
 
+  if (!selectedView) {
+    return (
+      <div className="flex aspect-square w-full items-center justify-center border border-dashed border-line bg-paper-muted text-smoke">
+        Foto em breve
+      </div>
+    );
+  }
+
   return (
     <div className="relative">
       <button
@@ -39,14 +47,14 @@ export const InstrumentGallery = ({ name, images, coverImage }: InstrumentGaller
         className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden border border-line bg-paper shadow-lg focus-visible:outline-3 focus-visible:outline-ember"
       >
         <img
-          src={selectedView?.url}
-          alt={selectedView?.alt}
+          src={selectedView.url}
+          alt={selectedView.alt}
           width={800}
           height={800}
           fetchPriority="high"
           className={cn(
             'size-full object-cover transition-transform duration-500 ease-snappy',
-            selectedView?.mainClassName,
+            selectedView.mainClassName,
           )}
         />
         <span
@@ -102,7 +110,7 @@ export const InstrumentGallery = ({ name, images, coverImage }: InstrumentGaller
         className="w-[min(64rem,calc(100%-2rem))]"
       >
         <img
-          src={selectedView?.url}
+          src={selectedView.url}
           alt={`${name}, foto inteira`}
           className="mx-auto max-h-[75dvh] w-full object-contain"
         />

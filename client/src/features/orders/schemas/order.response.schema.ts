@@ -3,10 +3,20 @@ import { pageSchema } from '@/shared/schemas/page.response.schema';
 import type { OrderQuote } from '../interfaces/order-quote.interface';
 import type { Order } from '../interfaces/order.interface';
 
+const OrderStatusSchema = z.enum([
+  'PENDING_PAYMENT',
+  'PAID',
+  'SHIPPED',
+  'DELIVERED',
+  'CANCELED',
+  'REFUNDED',
+]);
+
 export const OrderSchema: z.ZodType<Order> = z.object({
   id: z.string(),
   userId: z.string(),
-  status: z.enum(['PENDING_PAYMENT', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELED', 'REFUNDED']),
+  status: OrderStatusSchema,
+  nextStatuses: z.array(OrderStatusSchema),
   orderedAt: z.string(),
   updatedAt: z.string(),
   subtotal: z.number(),

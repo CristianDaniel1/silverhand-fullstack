@@ -1,10 +1,14 @@
-import type { OrderStatus } from '../../domain/orders/constants/order-status.constants.ts';
+import {
+  ORDER_STATUSES,
+  type OrderStatus,
+} from '../../domain/orders/constants/order-status.constants.ts';
 import type { OrderEntity } from '../../domain/orders/entities/order.entity.ts';
 import type { NewOrder } from '../../domain/orders/interfaces/new-order.interface.ts';
 import type { OrderFilters } from '../../domain/orders/interfaces/order-filters.interface.ts';
 import type { OrderRepository } from '../../domain/orders/repositories/order.repository.ts';
 import type { PaymentUpdate } from '../../domain/payments/interfaces/payment-update.interface.ts';
 import type { Page } from '../../domain/shared/interfaces/page.interface.ts';
+import { Money } from '../../domain/shared/value-objects/money.value-object.ts';
 import type { PrismaDb } from '../../data/postgres/index.ts';
 import { ORDER_INCLUDE } from '../constants/prisma-includes.constants.ts';
 import { MoneyMapper } from '../mappers/money.mapper.ts';
@@ -67,6 +71,25 @@ export class OrderRepositoryImpl implements OrderRepository {
       this.db.order.count({ where }),
     ]);
     return { items: rows.map((row) => OrderMapper.toEntity(row)), total };
+  }
+
+  async countByStatus(): Promise<Record<OrderStatus, number>> {
+    const groups = await this.db.order.groupBy({ by: ['status'], _count: { _all: true } });
+    const counts = Object.fromEntries(ORDER_STATUSES.map((status) => [status, 0])) as Record<
+      OrderStatus,
+      number
+    >;
+
+    for (const group of groups) counts[group.status] = group._count._all;
+    return counts;
+  }
+
+  async sumTotals(statuses: readonly OrderStatus[]): Promise<Money> {
+    const { _sum: sum } = await this.db.order.aggregate({
+      where: { status: { in: [...statuses] } },
+      _sum: { total: true },
+    });
+    return sum.total ? MoneyMapper.fromDecimal(sum.total) : Money.ZERO;
   }
 
   async updateStatus(id: string, status: OrderStatus): Promise<OrderEntity> {

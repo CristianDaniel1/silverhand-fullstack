@@ -48,4 +48,11 @@ describe('InstrumentGallery', () => {
 
     expect(screen.getByRole('dialog', { name: 'Stratocaster' })).toHaveAttribute('open');
   });
+
+  test('shows a placeholder instead of an empty image when there is no photo yet', () => {
+    render(<InstrumentGallery name="Guitarra nova" images={[]} coverImage={null} />);
+
+    expect(screen.getByText('Foto em breve')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
 });

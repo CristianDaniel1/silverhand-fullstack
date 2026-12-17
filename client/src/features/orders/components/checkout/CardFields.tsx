@@ -25,7 +25,7 @@ export const CardFields = ({ fields, errors, installmentOptions = [] }: CardFiel
       label="Número do cartão"
       inputMode="numeric"
       autoComplete="cc-number"
-      className="sm:col-span-2"
+      fieldClassName="sm:col-span-2"
       error={errors.number}
       {...fields.number}
     />
@@ -61,7 +61,7 @@ export const CardFields = ({ fields, errors, installmentOptions = [] }: CardFiel
         id="installments"
         label="Parcelas"
         options={installmentOptions}
-        className="sm:col-span-2"
+        fieldClassName="sm:col-span-2"
         error={errors.installments}
         {...fields.installments}
       />

@@ -16,9 +16,11 @@ export class InstrumentRoutes {
     const { controller } = this;
     const adminOnly = [this.authMiddleware.validateJWT, AuthRolesMiddleware.requireAdmin];
 
-    router.get('/', controller.getInstruments);
+    const { identifyUser } = this.authMiddleware;
+
+    router.get('/', [identifyUser], controller.getInstruments);
     router.get('/facets', controller.getCatalogFacets);
-    router.get('/:idOrSlug', controller.getInstrument);
+    router.get('/:idOrSlug', [identifyUser], controller.getInstrument);
 
     router.post('/', adminOnly, controller.createInstrument);
     router.put('/:id', adminOnly, controller.updateInstrument);
@@ -27,6 +29,7 @@ export class InstrumentRoutes {
       [...adminOnly, UploadMiddleware.singleImage()],
       controller.addInstrumentImage,
     );
+    router.delete('/:id/images/:imageId', adminOnly, controller.removeInstrumentImage);
     router.delete('/:id', adminOnly, controller.archiveInstrument);
     router.post('/:id/restore', adminOnly, controller.restoreInstrument);
 

@@ -147,4 +147,46 @@ describe('Catalog', () => {
     expect(body.images).toHaveLength(2);
     expect(imageStorage.uploads).toEqual([{ folder: 'instruments', size: PNG_BYTES.length }]);
   });
+
+  test('shows archived instruments to admins only', async () => {
+    const forSale = await createInstrument();
+    const archived = await createInstrument({ archived: true });
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const { session: customer } = await signIn();
+
+    const onlyArchived = await admin.get(`${API}/instruments?archived=only`).expect(200);
+    expect(onlyArchived.body.items).toEqual([
+      expect.objectContaining({ id: archived.id, archived: true }),
+    ]);
+    const everything = await admin.get(`${API}/instruments?archived=include`).expect(200);
+    expect(everything.body.total).toBe(2);
+    await admin.get(`${API}/instruments/${archived.id}`).expect(200);
+
+    const asCustomer = await customer.get(`${API}/instruments?archived=only`).expect(200);
+    expect(asCustomer.body.items).toEqual([expect.objectContaining({ id: forSale.id })]);
+    await customer.get(`${API}/instruments/${archived.id}`).expect(404);
+    const asGuest = await request(app).get(`${API}/instruments?archived=include`).expect(200);
+    expect(asGuest.body.total).toBe(1);
+  });
+
+  test('removes gallery images for admins', async () => {
+    const instrument = await createInstrument();
+    const other = await createInstrument();
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const { session: customer } = await signIn();
+    const { body: withTwo } = await admin
+      .post(`${API}/instruments/${instrument.id}/images`)
+      .attach('image', PNG_BYTES, { filename: 'foto.png', contentType: 'image/png' })
+      .expect(201);
+    const [cover, added] = withTwo.images;
+
+    await customer.delete(`${API}/instruments/${instrument.id}/images/${added.id}`).expect(403);
+    await admin.delete(`${API}/instruments/${other.id}/images/${added.id}`).expect(404);
+
+    const { body } = await admin
+      .delete(`${API}/instruments/${instrument.id}/images/${cover.id}`)
+      .expect(200);
+    expect(body.images).toEqual([expect.objectContaining({ id: added.id })]);
+    expect(body.image).toBe(added.url);
+  });
 });

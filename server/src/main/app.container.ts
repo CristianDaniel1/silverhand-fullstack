@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import type { Logger } from 'pino';
+import * as adminUseCases from '../application/admin/use-cases/index.ts';
 import * as authUseCases from '../application/auth/use-cases/index.ts';
 import { SessionIssuerService } from '../application/auth/services/session-issuer.service.ts';
 import * as cartUseCases from '../application/carts/use-cases/index.ts';
@@ -28,6 +29,8 @@ import { SessionRepositoryImpl } from '../infrastructure/repositories/session.re
 import { UnitOfWorkImpl } from '../infrastructure/repositories/unit-of-work.impl.ts';
 import { UserRepositoryImpl } from '../infrastructure/repositories/user.repository.impl.ts';
 import { ResetPasswordEmailHtmlTemplate } from '../infrastructure/templates/reset-password-email.template.ts';
+import { AdminController } from '../presentation/admin/admin.controller.ts';
+import { AdminRoutes } from '../presentation/admin/admin.routes.ts';
 import { AuthController } from '../presentation/auth/auth.controller.ts';
 import { AuthRoutes } from '../presentation/auth/auth.routes.ts';
 import { CookieParserAdapter } from '../presentation/auth/cookie-parser.adapter.ts';
@@ -156,6 +159,7 @@ export class AppContainer {
         instrumentRepository,
         imageStorage,
       ),
+      removeInstrumentImage: new instrumentUseCases.RemoveInstrumentImage(instrumentRepository),
       archiveInstrument: new instrumentUseCases.ArchiveInstrument(instrumentRepository, clock),
       restoreInstrument: new instrumentUseCases.RestoreInstrument(instrumentRepository),
     });
@@ -184,6 +188,10 @@ export class AppContainer {
       updateOrderStatus: new orderUseCases.UpdateOrderStatus(orderRepository, statusService),
     });
 
+    const adminController = new AdminController({
+      getAdminSummary: new adminUseCases.GetAdminSummary(orderRepository, instrumentRepository),
+    });
+
     const authMiddleware = new AuthMiddleware(tokenService, userRepository);
     const rateLimit = new RateLimitMiddleware(envs.NODE_ENV !== 'test');
 
@@ -194,6 +202,7 @@ export class AppContainer {
         instruments: new InstrumentRoutes(instrumentsController, authMiddleware),
         cart: new CartRoutes(cartsController),
         orders: new OrderRoutes(ordersController),
+        admin: new AdminRoutes(adminController),
       },
       authMiddleware,
     );

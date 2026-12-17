@@ -1,5 +1,6 @@
-export type OrderStatus =
-  'PENDING_PAYMENT' | 'PAID' | 'SHIPPED' | 'DELIVERED' | 'CANCELED' | 'REFUNDED';
+import type { OrderStatus } from '@/shared/interfaces/order-status.interface';
+
+export type { OrderStatus };
 
 export type PaymentMethod = 'PIX' | 'CARD';
 
@@ -37,6 +38,8 @@ export interface Order {
   id: string;
   userId: string;
   status: OrderStatus;
+  /** Statuses the order can move to next, as the API allows (empty when final). */
+  nextStatuses: OrderStatus[];
   orderedAt: string;
   updatedAt: string;
   subtotal: number;

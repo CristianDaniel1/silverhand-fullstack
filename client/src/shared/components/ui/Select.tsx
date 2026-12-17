@@ -14,6 +14,8 @@ interface SelectProps extends ComponentPropsWithRef<'select'> {
   hint?: string;
   error?: string;
   surface?: Surface;
+  /** Classes of the whole field (label, control and messages), such as a grid span. */
+  fieldClassName?: string;
 }
 
 export const Select = ({
@@ -25,9 +27,17 @@ export const Select = ({
   error,
   surface = 'light',
   className,
+  fieldClassName,
   ...props
 }: SelectProps) => (
-  <FormField id={id} label={label} hint={hint} error={error} surface={surface}>
+  <FormField
+    id={id}
+    label={label}
+    hint={hint}
+    error={error}
+    surface={surface}
+    className={fieldClassName}
+  >
     <select
       id={id}
       name={id}

@@ -14,6 +14,9 @@ export abstract class InstrumentRepository {
   abstract create(data: InstrumentData, images: NewInstrumentImage[]): Promise<InstrumentEntity>;
   abstract update(id: number, data: Partial<InstrumentData>): Promise<InstrumentEntity>;
   abstract addImage(id: number, image: NewInstrumentImage): Promise<InstrumentEntity>;
+  abstract removeImage(id: number, imageId: number): Promise<InstrumentEntity>;
+  /** Instruments for sale with stock at or below the threshold, lowest stock first. */
+  abstract findLowStock(threshold: number, limit: number): Promise<InstrumentEntity[]>;
   abstract setArchived(id: number, archivedAt: Date | null): Promise<InstrumentEntity>;
   /**
    * Removes `quantity` units only if enough stock remains (atomic check-and-decrement).

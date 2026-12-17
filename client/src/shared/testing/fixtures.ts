@@ -33,5 +33,6 @@ export const buildInstrument = (overrides: Partial<Instrument> = {}): Instrument
   isFeatured: false,
   image: 'https://images.test/stratocaster.png',
   images: [],
+  archived: false,
   ...overrides,
 });

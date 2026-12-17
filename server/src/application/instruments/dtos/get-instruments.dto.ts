@@ -1,4 +1,5 @@
 import type {
+  ArchivedFilter,
   InstrumentCategory,
   InstrumentSort,
 } from '../../../domain/instruments/constants/instrument.constants.ts';
@@ -15,4 +16,6 @@ export interface GetInstrumentsDto extends PaginationDto {
   maxPrice?: number;
   featured?: boolean;
   sort: InstrumentSort;
+  /** Only admins may ask for archived instruments; the controller enforces it. */
+  archived: ArchivedFilter;
 }

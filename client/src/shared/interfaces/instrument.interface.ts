@@ -29,4 +29,6 @@ export interface Instrument {
   /** Cover image (first of the gallery). */
   image: string | null;
   images: InstrumentImage[];
+  /** Out of the catalog (only admins see archived instruments). */
+  archived: boolean;
 }
