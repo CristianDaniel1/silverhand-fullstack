@@ -18,3 +18,4 @@ export {
   instrumentIdFromLegacyParam,
   instrumentPath,
 } from './utils/instrument-url.utils';
+export { ToneFinder } from './components/tone-finder/ToneFinder';

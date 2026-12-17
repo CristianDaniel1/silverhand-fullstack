@@ -48,6 +48,13 @@ const storeRoutes: RouteObject[] = [
   },
   { path: 'instrumentos-de-cordas/:legacyParam', loader: legacyInstrumentLoader },
   {
+    path: 'qual-e-o-seu-som',
+    lazy: async () => {
+      const { ToneFinderPage } = await import('@/pages/tone-finder/ToneFinderPage');
+      return { Component: ToneFinderPage };
+    },
+  },
+  {
     path: 'checkout',
     loader: createAuthLoader(),
     lazy: async () => {

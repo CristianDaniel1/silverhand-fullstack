@@ -4,10 +4,25 @@ import type { TimelineStep } from '../interfaces/timeline-step.interface';
 
 /** The happy path of an order, in order. */
 export const ORDER_TIMELINE: TimelineStep[] = [
-  { status: 'PENDING_PAYMENT', label: 'Pedido feito', description: 'Aguardando o pagamento' },
-  { status: 'PAID', label: 'Pago', description: 'Pagamento confirmado' },
-  { status: 'SHIPPED', label: 'Enviado', description: 'A caminho do seu endereço' },
-  { status: 'DELIVERED', label: 'Entregue', description: 'Hora de tocar' },
+  {
+    status: 'PENDING_PAYMENT',
+    label: 'Pedido feito',
+    description: 'Aguardando o pagamento',
+    tourStage: 'Passagem de som',
+  },
+  {
+    status: 'PAID',
+    label: 'Pago',
+    description: 'Pagamento confirmado',
+    tourStage: 'Ingressos vendidos',
+  },
+  {
+    status: 'SHIPPED',
+    label: 'Enviado',
+    description: 'A caminho do seu endereço',
+    tourStage: 'Na estrada',
+  },
+  { status: 'DELIVERED', label: 'Entregue', description: 'Hora de tocar', tourStage: 'No palco' },
 ];
 
 /** Badge color of each status. */

@@ -15,6 +15,7 @@ import {
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
 import { ROUTES } from '@/shared/constants/routes.constants';
+import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { InstrumentFacts } from './components/InstrumentFacts';
 import { PurchaseConditions } from './components/PurchaseConditions';
 import { instrumentFacts } from './utils/instrument-facts.utils';
@@ -25,6 +26,7 @@ export const InstrumentDetailsPage = () => {
   const { slug = '' } = useParams();
   const { data: instrument } = useInstrument(slug);
   const [quantity, setQuantity] = useState(1);
+  const soldOutLine = useJohnnyLine('outOfStock');
 
   if (!instrument) return null;
 
@@ -99,6 +101,7 @@ export const InstrumentDetailsPage = () => {
               </div>
             )}
             <AddToCartButton instrument={instrument} quantity={quantity} size="lg" />
+            {isSoldOut && <JohnnyQuote line={soldOutLine} />}
             <PurchaseConditions instrument={instrument} />
             <InstrumentFacts facts={instrumentFacts(instrument)} />
             {instrument.description && (

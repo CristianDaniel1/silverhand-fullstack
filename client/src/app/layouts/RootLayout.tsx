@@ -1,10 +1,11 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import { useAuth } from '@/features/auth';
 import { Cart } from '@/features/cart';
+import { JukeboxDock } from '@/features/jukebox';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 
-/** Store layout: header, cart drawer and footer around the page. */
+/** Store layout: header, cart drawer, footer and the jukebox around the page. */
 export const RootLayout = () => {
   const { isError: isGuest } = useAuth();
 
@@ -22,6 +23,7 @@ export const RootLayout = () => {
         <Outlet />
       </div>
       <Footer />
+      <JukeboxDock />
       <ScrollRestoration />
     </div>
   );

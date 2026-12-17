@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AccountMenu } from '@/features/auth';
 import { CartButton } from '@/features/cart';
+import { JukeboxButton } from '@/features/jukebox';
 import { catalogPath, readCatalogFilters, SearchForm } from '@/features/catalog';
 import { Logo } from '@/shared/components/brand/Logo';
 import { HamburgerIcon } from '@/shared/components/icons/HamburgerIcon';
@@ -53,6 +54,7 @@ export const Header = () => {
           className="ml-auto hidden w-56 md:block lg:ml-0 xl:w-64"
         />
         <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <JukeboxButton />
           <AccountMenu />
           <CartButton />
         </div>

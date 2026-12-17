@@ -2,6 +2,7 @@
 export const ROUTES = {
   home: '/',
   catalog: '/instrumentos',
+  toneFinder: '/qual-e-o-seu-som',
   checkout: '/checkout',
   login: '/login',
   signUp: '/cadastro',

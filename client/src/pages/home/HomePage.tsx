@@ -10,7 +10,7 @@ import { STYLE_TILES } from './data/style-tiles.data';
 import { HeroSlider } from './HeroSlider';
 import { TILE_LABEL_CLASSES } from './styles/home-page.styles';
 
-/** Home page: hero, categories, Johnny's picks and the "SilverHand Style" mood board. */
+/** Home page: hero, categories, Johnny's picks, the tone finder and the "SilverHand Style" mood board. */
 export const HomePage = () => {
   const picksLine = useJohnnyLine('featuredPicks');
 
@@ -62,9 +62,25 @@ export const HomePage = () => {
         />
       </section>
 
+      <section aria-labelledby="tone-finder-title" className="bg-ink">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-2">
+            <h2 id="tone-finder-title" className="font-display text-display text-bone">
+              Não sabe por onde começar?
+            </h2>
+            <p className="max-w-prose text-chrome">
+              Quatro perguntas sobre o seu som e a gente separa os instrumentos certos.
+            </p>
+          </div>
+          <ButtonLink to={ROUTES.toneFinder} surface="dark" size="lg">
+            Qual é o seu som?
+          </ButtonLink>
+        </div>
+      </section>
+
       <section
         aria-labelledby="style-title"
-        className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
       >
         <h2 id="style-title" className="mb-6 font-display text-display text-ink">
           Silver<span className="text-ember-deep">Hand</span> Style

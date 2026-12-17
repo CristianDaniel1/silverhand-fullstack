@@ -37,6 +37,9 @@ export const OrderStatusTimeline = ({ order }: OrderStatusTimelineProps) => {
                 {step.label}
                 {state === 'done' && <span className="sr-only"> (concluído)</span>}
               </span>
+              <span className="font-mono text-xs tracking-wide text-smoke uppercase">
+                {step.tourStage}
+              </span>
               <span className="text-sm text-smoke">{step.description}</span>
             </li>
           );
