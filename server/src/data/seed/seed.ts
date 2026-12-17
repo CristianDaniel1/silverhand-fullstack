@@ -28,11 +28,6 @@ class DatabaseSeeder {
     return new Set([...mostExpensiveByCategory.values()].map((instrument) => instrument.name));
   }
 
-  /** Brand is the word after the instrument type: "Guitarra Fender Stratocaster" → "Fender". */
-  private static brandOf(name: string): string {
-    return name.split(' ')[1] ?? 'SilverHand';
-  }
-
   async run() {
     await this.seedUsers();
     await this.seedInstruments();
@@ -65,13 +60,11 @@ class DatabaseSeeder {
         create: {
           ...instrument,
           slug,
-          brand: DatabaseSeeder.brandOf(instrument.name),
           price: price.toFixed(2),
           isFeatured,
           images: { create: [{ url: image, alt: instrument.name, position: 0 }] },
         },
-        // Existing rows keep their data; only the demo highlights are (re)applied.
-        update: isFeatured ? { isFeatured } : {},
+        update: isFeatured ? { brand: instrument.brand, isFeatured } : { brand: instrument.brand },
       });
     }
   }

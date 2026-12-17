@@ -14,6 +14,7 @@ type InstrumentCategory = 'GUITARRA' | 'CONTRABAIXO' | 'VIOLAO';
 
 export interface SeedInstrument {
   name: string;
+  brand: string;
   price: number;
   stringNum: number;
   stock: number;
@@ -138,6 +139,7 @@ export const usersData: SeedUser[] = [
 export const instrumentsData: SeedInstrument[] = [
   {
     name: 'Contrabaixo Squier Jazz Bass Classic Vibe 70s - Natural',
+    brand: 'Squier',
     price: 5661.0,
     stringNum: 4,
     stock: 22,
@@ -147,6 +149,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Tagima Eletroacústico Aço Rio Negro - Natural Amber Satin',
+    brand: 'Tagima',
     price: 1160.1,
     stringNum: 6,
     stock: 35,
@@ -156,6 +159,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra PRS SE NF3 Maple - Metallic Orange',
+    brand: 'PRS',
     price: 11168.28,
     stringNum: 6,
     stock: 16,
@@ -165,6 +169,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Fender Precision Bass Deluxe Duff McKagan Signature - White Pearl',
+    brand: 'Fender',
     price: 17091.0,
     stringNum: 4,
     stock: 32,
@@ -174,6 +179,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Fender Stratocaster Player II HSS - Transparent Cherry Burst',
+    brand: 'Fender',
     price: 10431.0,
     stringNum: 6,
     stock: 22,
@@ -183,6 +189,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Fender Stratocaster Player II - Aged Cherry Burst',
+    brand: 'Fender',
     price: 9891.0,
     stringNum: 6,
     stock: 44,
@@ -192,6 +199,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Tagima Jazz Master TW-60 - Metallic Deep Silver',
+    brand: 'Tagima',
     price: 1385.1,
     stringNum: 6,
     stock: 24,
@@ -201,6 +209,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Squier Jazz Bass V Affinity 5 Cordas - Sunburst',
+    brand: 'Squier',
     price: 3644.1,
     stringNum: 5,
     stock: 27,
@@ -210,6 +219,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão GEWA Clássico Acústico Nylon Student VG500.140',
+    brand: 'GEWA',
     price: 801.0,
     stringNum: 6,
     stock: 50,
@@ -219,6 +229,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Tagima Woodstock TW-55 - Preta',
+    brand: 'Tagima',
     price: 1340.1,
     stringNum: 6,
     stock: 22,
@@ -228,6 +239,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Fender Jazzmaster Player II - 3-Color Sunburst',
+    brand: 'Fender',
     price: 9891.0,
     stringNum: 6,
     stock: 15,
@@ -237,6 +249,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Rozini Acústico Nylon João Violão RX209ACFCD',
+    brand: 'Rozini',
     price: 1259.1,
     stringNum: 6,
     stock: 34,
@@ -246,6 +259,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Sigma Clássico Nylon CM-2 Tampo de Cedro Maciço',
+    brand: 'Sigma',
     price: 2861.1,
     stringNum: 6,
     stock: 24,
@@ -255,6 +269,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Clássico Nylon Yamaha C80 II Spruce Natural Gloss',
+    brand: 'Yamaha',
     price: 1403.1,
     stringNum: 6,
     stock: 24,
@@ -264,6 +279,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Squier Precision Bass Debut - Dakota Red',
+    brand: 'Squier',
     price: 1799.1,
     stringNum: 4,
     stock: 27,
@@ -273,6 +289,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Yamaha BB234 - Raspberry Red',
+    brand: 'Yamaha',
     price: 3411.0,
     stringNum: 4,
     stock: 20,
@@ -282,6 +299,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Spector 5 Cordas Legend LG5S - Black Cherry',
+    brand: 'Spector',
     price: 3411.0,
     stringNum: 5,
     stock: 22,
@@ -291,6 +309,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Fender Telecaster Player II - Butterscotch Blonde',
+    brand: 'Fender',
     price: 10071.0,
     stringNum: 6,
     stock: 54,
@@ -300,6 +319,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Charvel So-Cal Pro-Mod Style 1 HSS FR E - Vermelha',
+    brand: 'Charvel',
     price: 11241.0,
     stringNum: 6,
     stock: 45,
@@ -309,6 +329,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Gretsch Electromatic Bigsby Semi-Acústica G5420T - Orange Stain',
+    brand: 'Gretsch',
     price: 8091.0,
     stringNum: 6,
     stock: 35,
@@ -318,6 +339,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Yamaha Pacifica PAC612 VIIX - Teal Green',
+    brand: 'Yamaha',
     price: 6740.1,
     stringNum: 6,
     stock: 35,
@@ -328,6 +350,7 @@ export const instrumentsData: SeedInstrument[] = [
 
   {
     name: 'Contrabaixo Spector 5 Cordas Performer PERF5 - Branco',
+    brand: 'Spector',
     price: 4553.1,
     stringNum: 5,
     stock: 27,
@@ -337,6 +360,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Yamaha 5 Cordas TRBX505 - Brick Burst',
+    brand: 'Yamaha',
     price: 5219.1,
     stringNum: 5,
     stock: 27,
@@ -346,6 +370,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Spector Performer PERF4 - Preto',
+    brand: 'Spector',
     price: 4274.1,
     stringNum: 4,
     stock: 27,
@@ -355,6 +380,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Contrabaixo Fender Precision Bass American Professional II - Mercury',
+    brand: 'Fender',
     price: 22491.0,
     stringNum: 4,
     stock: 27,
@@ -365,6 +391,7 @@ export const instrumentsData: SeedInstrument[] = [
 
   {
     name: 'Violão Godin Eletroacústico Aço Entourage - Burgundy',
+    brand: 'Godin',
     price: 8270.1,
     stringNum: 6,
     stock: 32,
@@ -374,6 +401,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Martin Eletroacústico Aço GPC-13E Captação Martin E-1 com Capa',
+    brand: 'Martin',
     price: 18891.1,
     stringNum: 6,
     stock: 32,
@@ -383,6 +411,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Sigma Eletroacústico Aço GME',
+    brand: 'Sigma',
     price: 2871.0,
     stringNum: 6,
     stock: 32,
@@ -392,6 +421,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Sigma Travel Guitar Eletroacústico Aço TM-15E com Capa',
+    brand: 'Sigma',
     price: 3869.1,
     stringNum: 6,
     stock: 32,
@@ -401,6 +431,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Violão Sigma Eletroacústico Aço GJME Grand Jumbo',
+    brand: 'Sigma',
     price: 3149.1,
     stringNum: 6,
     stock: 35,
@@ -411,6 +442,7 @@ export const instrumentsData: SeedInstrument[] = [
 
   {
     name: 'Guitarra Fender Stratocaster Eric Clapton Signature - Olympic White',
+    brand: 'Fender',
     price: 26991.0,
     stringNum: 6,
     stock: 23,
@@ -420,6 +452,7 @@ export const instrumentsData: SeedInstrument[] = [
   },
   {
     name: 'Guitarra Fender Stratocaster Player II HSS - Polar White',
+    brand: 'Fender',
     price: 10431.0,
     stringNum: 6,
     stock: 28,
