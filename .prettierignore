@@ -1,5 +1,6 @@
 pnpm-lock.yaml
 dist/
+dist-demo/
 coverage/
 server/src/generated/
 server/prisma/migrations/

@@ -43,10 +43,14 @@ jobs:
       - run: pnpm setup
       - run: pnpm --filter @silverhand/web exec playwright install --with-deps chromium
       - run: pnpm e2e
+      # The published demo: the static build with the mock API, no server
+      - run: pnpm e2e:demo
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: client/playwright-report
+          path: |
+            client/playwright-report
+            client/playwright-report-demo
           retention-days: 7

@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
 import { TEXT_LINK_CLASSES } from '@/shared/components/ui/styles/link.styles';
+import { demoResetToken, IS_DEMO } from '@/shared/constants/demo.constants';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { cn } from '@/shared/lib/cn';
 import { useRequestPasswordReset } from '../hooks/mutations/useRequestPasswordReset';
@@ -35,6 +36,18 @@ export const ForgotPasswordForm = () => {
           Se existir uma conta para {sentEmail}, enviamos um link para criar uma senha nova. Ele
           vale por 30 minutos.
         </AuthFormHeader>
+        {IS_DEMO && sentEmail && (
+          <p className="border border-line bg-paper-muted p-4 text-sm text-ink">
+            <strong>Modo demo:</strong> não há e-mail de verdade. O link chegaria assim:{' '}
+            <Link
+              to={`${ROUTES.resetPassword}?token=${encodeURIComponent(demoResetToken(sentEmail))}`}
+              className={TEXT_LINK_CLASSES}
+            >
+              criar uma senha nova
+            </Link>
+            .
+          </p>
+        )}
         <Link to={ROUTES.login} className={TEXT_LINK_CLASSES}>
           Voltar para o login
         </Link>

@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build && pnpm seo-files && pnpm bundle-size",
     "seo-files": "node scripts/generate-seo-files.ts",
     "bundle-size": "node scripts/check-bundle-size.ts",
+    "build:demo": "tsc -b && vite build --mode demo && pnpm seo-files",
+    "demo:seed": "node scripts/export-demo-seed.ts",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "pnpm contrast && vitest run",
@@ -15,6 +17,7 @@
     "test:coverage": "vitest run --coverage",
     "contrast": "node scripts/check-contrast.ts",
     "e2e": "playwright test",
+    "e2e:demo": "playwright test --config playwright.demo.config.ts",
     "e2e:install": "playwright install chromium"
   },
   "dependencies": {

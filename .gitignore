@@ -32,3 +32,5 @@ blob-report
 
 # Test coverage reports
 coverage
+dist-demo
+playwright-report-demo

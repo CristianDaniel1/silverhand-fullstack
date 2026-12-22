@@ -2,6 +2,8 @@ import { Outlet, ScrollRestoration } from 'react-router';
 import { useAuth } from '@/features/auth';
 import { Cart } from '@/features/cart';
 import { JukeboxDock } from '@/features/jukebox';
+import { IS_DEMO } from '@/shared/constants/demo.constants';
+import { DemoBanner } from './components/DemoBanner';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 
@@ -17,6 +19,7 @@ export const RootLayout = () => {
       >
         Pular para o conteúdo
       </a>
+      {IS_DEMO && <DemoBanner />}
       <Header />
       <Cart isGuest={isGuest} />
       <div id="conteudo" className="flex-1">

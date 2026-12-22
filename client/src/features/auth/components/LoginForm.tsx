@@ -5,11 +5,13 @@ import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
 import { PasswordInput } from '@/shared/components/ui/PasswordInput';
 import { TEXT_LINK_CLASSES } from '@/shared/components/ui/styles/link.styles';
+import { DEMO_ACCOUNT, IS_DEMO } from '@/shared/constants/demo.constants';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { cn } from '@/shared/lib/cn';
 import { useLogin } from '../hooks/mutations/useLogin';
 import { LoginSchema, type LoginFormValues } from '../schemas/login.schema';
 import { AuthFormHeader } from './AuthFormHeader';
+import { DemoAccountNotice } from './DemoAccountNotice';
 import { FormAlert } from './FormAlert';
 
 export const LoginForm = () => {
@@ -36,6 +38,12 @@ export const LoginForm = () => {
         </Link>
       </AuthFormHeader>
       <FormAlert message={error?.message} />
+      {IS_DEMO && (
+        <DemoAccountNotice
+          isPending={isPending}
+          onSignIn={() => login({ email: DEMO_ACCOUNT.email, password: DEMO_ACCOUNT.password })}
+        />
+      )}
       <Input
         id="email"
         label="E-mail"

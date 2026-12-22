@@ -56,6 +56,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      '**/dist-demo/**',
       '**/coverage/**',
       'server/src/generated/**',
       'client/public/**',
@@ -153,8 +154,16 @@ export default tseslint.config(
     files: ['client/src/shared/**/*.{ts,tsx}'],
     rules: clientBoundary([
       {
-        group: ['@/features/**', '@/pages/**', '@/app/**', '**/features/**', '**/pages/**'],
-        message: 'Shared code is business-neutral: it must not import features, pages or the app.',
+        group: [
+          '@/features/**',
+          '@/pages/**',
+          '@/app/**',
+          '@/demo/**',
+          '**/features/**',
+          '**/pages/**',
+        ],
+        message:
+          'Shared code is business-neutral: it must not import features, pages, the app or the demo.',
       },
     ]),
   },
@@ -178,6 +187,29 @@ export default tseslint.config(
   {
     files: ['client/src/app/**/*.{ts,tsx}'],
     rules: clientBoundary([FEATURE_INTERNALS]),
+  },
+  {
+    // The demo's mock API stands in for the server: it may use shared contracts only, and no
+    // other layer may import it (main.tsx loads it dynamically, in demo builds only).
+    files: ['client/src/demo/**/*.{ts,tsx}'],
+    rules: clientBoundary([
+      {
+        group: [
+          '@/features/**',
+          '@/pages/**',
+          '@/app/**',
+          '**/features/**',
+          '**/pages/**',
+          '**/app/**',
+        ],
+        message: 'The demo API mirrors the server: import only from @/shared.',
+      },
+    ]),
+  },
+  {
+    // The contract test checks the demo with the store's own API functions and schemas.
+    files: ['client/src/demo/demo.contract.test.ts'],
+    rules: clientBoundary([]),
   },
   prettier,
   {
