@@ -1,0 +1,19 @@
+# Build context of server/Dockerfile and client/Dockerfile (the repo root, for the pnpm workspace).
+**/node_modules
+**/dist
+**/dist-demo
+**/coverage
+**/playwright-report*
+**/test-results
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.demo
+server/postgres
+server/uploads
+server/src/generated
+.git
+.github
+.husky
+.claude
+docs

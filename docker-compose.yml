@@ -2,7 +2,21 @@
 # Credentials and ports come from .env (copy of .env.example; `pnpm setup` creates it).
 #   pnpm db:up    → Postgres, Mailpit (http://localhost:8025) and Adminer (http://localhost:8080)
 #   pnpm db:down  → stops everything (data stays in the silverhand-pg volume)
+#   pnpm docker:up → also builds and runs the API and the store (profile "full", see below)
 name: silverhand
+
+# Settings of the API container (profile "full"), shared by the migration/seed service.
+x-api-environment: &api-environment
+  NODE_ENV: production
+  JWT_SEED: ${API_JWT_SEED:?missing in .env (run pnpm setup)}
+  POSTGRES_URL: postgresql://${POSTGRES_USER:-silverhand}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-silverhand}_full?schema=public
+  APP_URL: http://localhost:${WEB_PORT:-8081}
+  API_PUBLIC_URL: http://localhost:${WEB_PORT:-8081}
+  ACCEPTED_ORIGINS: http://localhost:${WEB_PORT:-8081}
+  MAILER_HOST: mailpit
+  MAILER_PORT: 1025
+  MAILER_EMAIL: no-reply@silverhand.local
+  UPLOADS_DIR: uploads
 
 services:
   postgres:
@@ -46,5 +60,45 @@ services:
       postgres:
         condition: service_healthy
 
+  # ---- Profile "full" (pnpm docker:up): the API and the store in containers too. ----
+  # Self-contained: e-mails go to Mailpit and uploads to a volume (no Cloudinary). The JWT secret
+  # is API_JWT_SEED, which pnpm setup writes to .env. Store: http://localhost:8081
+
+  # Applies the migrations and the (idempotent) seed to its own database (<POSTGRES_DB>_full, so
+  # the pnpm dev data is never touched), then exits; the API waits for it.
+  api-migrate:
+    profiles: [full]
+    build: { context: ., dockerfile: server/Dockerfile, target: build }
+    working_dir: /repo/server
+    command: sh -c "pnpm db:deploy && pnpm db:seed"
+    environment: *api-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    profiles: [full]
+    build: { context: ., dockerfile: server/Dockerfile }
+    container_name: silverhand-api
+    environment: *api-environment
+    volumes:
+      - silverhand-uploads:/app/uploads
+    depends_on:
+      api-migrate:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_healthy
+
+  web:
+    profiles: [full]
+    build: { context: ., dockerfile: client/Dockerfile }
+    container_name: silverhand-web
+    ports:
+      - '127.0.0.1:${WEB_PORT:-8081}:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   silverhand-pg:
+  silverhand-uploads:

@@ -2,7 +2,7 @@
 // Usage: pnpm setup   (requires Docker running)
 import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   databaseUrlFromInfra,
@@ -41,6 +41,12 @@ if (existsSync(infraEnvPath)) {
   const template = readFileSync(resolve(root, '.env.example'), 'utf8');
   writeFileSync(infraEnvPath, setEnvValues(template, inherited));
   console.log('✓ .env created from .env.example');
+}
+
+// Secret of the API container (pnpm docker:up). Added to older .env files too.
+if (!/^API_JWT_SEED=./m.test(readFileSync(infraEnvPath, 'utf8'))) {
+  appendFileSync(infraEnvPath, `\nAPI_JWT_SEED=${randomBytes(32).toString('hex')}\n`);
+  console.log('✓ API_JWT_SEED added to .env (API container of pnpm docker:up)');
 }
 
 const infraEnv = readInfraEnv();

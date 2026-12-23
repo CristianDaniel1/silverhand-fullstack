@@ -27,6 +27,8 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
+    "docker:up": "docker compose --profile full up -d --build --wait",
+    "docker:down": "docker compose --profile full down",
     "db:migrate": "pnpm --filter @silverhand/api db:migrate",
     "db:seed": "pnpm --filter @silverhand/api db:seed",
     "db:reset": "pnpm --filter @silverhand/api db:reset",
