@@ -4,8 +4,8 @@
 
 ## API (`server/tests`, Vitest + Supertest)
 
-- **Domínio** (`tests/domain`): `Money`, carrinho, pedido (máquina de status) e cálculo de preço. Sem banco.
-- **HTTP** (`tests/http`): cada rota de verdade contra um Postgres de teste (`silverhand_test`, criado pelo `pnpm setup`), com o banco limpo entre os testes. Cobre auth e sessão, catálogo, carrinho, pedidos e pagamento, usuários, admin e CSRF por origem. Inclui os casos de segurança: ninguém age sobre recurso alheio nem promove a si mesmo.
+- **Domínio** (`tests/domain`): `Money`, carrinho, pedido (máquina de status), cálculo de preço e avaliação (nota válida e nome exibido). Sem banco.
+- **HTTP** (`tests/http`): cada rota de verdade contra um Postgres de teste (`silverhand_test`, criado pelo `pnpm setup`), com o banco limpo entre os testes. Cobre auth e sessão, catálogo, carrinho, pedidos e pagamento, avaliações (só quem comprou, uma por cliente e a média do instrumento), usuários, admin e CSRF por origem. Inclui os casos de segurança: ninguém age sobre recurso alheio nem promove a si mesmo.
 - O script `test` aplica as migrations no banco de teste antes da suíte.
 
 ```bash
@@ -27,11 +27,11 @@ pnpm --filter @silverhand/web test:coverage
 ## E2E (Playwright)
 
 - `pnpm e2e` (`client/e2e`): sobe a API e a loja contra um banco isolado (`silverhand_e2e`). Cobre:
-  - a compra completa com Pix;
+  - a compra completa com Pix, terminando com a avaliação do instrumento comprado e a lista de avaliações no perfil;
   - o admin criando um instrumento e mudando o status de um pedido;
   - acessibilidade com axe nas páginas principais.
 - `pnpm e2e:demo` (`client/e2e-demo`): gera o build demo e o serve como arquivos estáticos, sem API. Cobre:
-  - a compra com Pix, com o pedido continuando lá depois de recarregar a página;
+  - a compra com Pix, com o pedido continuando lá depois de recarregar a página, e a avaliação do instrumento;
   - o painel admin;
   - sair, entrar pelo atalho e resetar;
   - cartão recusado;

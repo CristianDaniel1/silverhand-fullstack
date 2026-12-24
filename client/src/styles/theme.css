@@ -18,6 +18,8 @@
   --color-chrome: #b9bec4;
   /* Dark gold of the original store's prices. Light surfaces only. */
   --color-gold: #b45309;
+  /* Brighter gold of the rating stars (graphics: 3:1 on paper). Light surfaces only. */
+  --color-star: #bf8700;
   --color-bone: #f1f2f4;
   /* Johnny's lines, blue like the subtitles of the game. Always on a dark panel (see JohnnyQuote). */
   --color-relic: #2bbde7;

@@ -2,6 +2,7 @@ import type { InstrumentCategory } from '../../../domain/instruments/constants/i
 import type { InstrumentEntity } from '../../../domain/instruments/entities/instrument.entity.ts';
 import type { InstrumentSpecs } from '../../../domain/instruments/interfaces/instrument-specs.interface.ts';
 import { OrderPricingService } from '../../../domain/orders/services/order-pricing.service.ts';
+import type { InstrumentRating } from '../../../domain/instruments/interfaces/instrument-rating.interface.ts';
 import { InstrumentImageResponseDto } from './instrument-image-response.dto.ts';
 
 // Stateless domain rules, shared by every response.
@@ -29,6 +30,8 @@ export class InstrumentResponseDto {
     /** Cover image (first of the gallery). */
     public readonly image: string | null,
     public readonly images: InstrumentImageResponseDto[],
+    /** Average of the reviews and how many there are. */
+    public readonly rating: InstrumentRating,
     public readonly archived: boolean,
     public readonly createdAt: string,
   ) {}
@@ -51,6 +54,7 @@ export class InstrumentResponseDto {
       instrument.isFeatured,
       instrument.coverImage,
       instrument.images.map((image) => InstrumentImageResponseDto.fromImage(image)),
+      { ...instrument.rating },
       instrument.isArchived,
       instrument.createdAt.toISOString(),
     );

@@ -17,6 +17,7 @@ export const buildInstrument = (overrides: Partial<InstrumentProps> = {}): Instr
     category: 'GUITARRA',
     isFeatured: false,
     images: [],
+    rating: { average: 0, count: 0 },
     createdAt: new Date('2026-01-01'),
     updatedAt: new Date('2026-01-01'),
     archivedAt: null,

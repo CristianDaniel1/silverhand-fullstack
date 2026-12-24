@@ -24,6 +24,7 @@ SilverHand é um e-commerce full-stack de instrumentos de corda (guitarras, cont
 
 - **Catálogo:** busca, filtros por categoria, cordas, marca e preço, ordenação e paginação. Tudo fica na URL, então dá para compartilhar e voltar no histórico.
 - **Produto:** galeria, especificações, estoque, parcelamento calculado pela API e a "lenda" do instrumento na voz do Johnny.
+- **Avaliações:** nota de 1 a 5 estrelas e comentário opcional, só de quem comprou o instrumento. A média aparece nos cards e na página do produto, com a distribuição das notas, e cada cliente vê as suas avaliações no perfil. O seed já traz avaliações de exemplo.
 - **Carrinho e checkout:** limite pelo estoque, endereço preenchido pelo CEP (ViaCEP), frete por região, 10% de desconto no Pix e cartão em até 10x.
 - **Pedidos:** timeline de status em linguagem de turnê ("passagem de som", "na estrada", "no palco"), cancelamento e nova tentativa de pagamento.
 - **Conta:** cadastro, login com refresh token, recuperação de senha por e-mail, perfil, endereço e foto.
@@ -101,6 +102,7 @@ A demo é gerada com `pnpm build:demo`. O código dela fica em `client/src/demo`
 
 - **Estoque:** o carrinho respeita o estoque (até 10 unidades por instrumento). O pedido reserva as unidades numa transação, então duas compras simultâneas nunca vendem a mesma última unidade.
 - **Preço:** 10% de desconto no Pix; frete grátis a partir de R$ 3.000 (abaixo disso, valor por região do CEP); cartão em até 10x sem juros, com parcela mínima de R$ 100. Os valores são calculados em centavos no domínio.
+- **Avaliação:** só avalia quem tem um pedido pago, enviado ou entregue com o instrumento; cada cliente tem uma avaliação por instrumento (enviar de novo edita). A média e a contagem ficam guardadas no instrumento e são recalculadas na mesma transação que grava a avaliação.
 - **Pedido:** `PENDING_PAYMENT` → `PAID` → `SHIPPED` → `DELIVERED`. Pedidos aguardando pagamento podem ser cancelados e os pagos podem ser reembolsados; nos dois casos o estoque volta.
 - **Pagamento simulado:** o Pix gera um código fictício confirmado por uma rota de simulação. No cartão, `4242 4242 4242 4242` é aprovado e `4000 0000 0000 0002` é recusado.
 - **Sessão:** token de acesso de 15 minutos e refresh token rotativo de 30 dias em cookies `httpOnly`. Reutilizar um refresh token antigo encerra todas as sessões da conta.
@@ -114,6 +116,7 @@ Todas as rotas ficam sob `/api/v1`. A documentação completa é gerada das pró
 | Autenticação | `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `GET /auth/check`                                     |
 | Senha        | `POST /auth/request-password-reset`, `POST /auth/reset-password`                                                             |
 | Catálogo     | `GET /instruments` (filtros, busca, ordenação e paginação), `GET /instruments/facets`, `GET /instruments/:idOrSlug`          |
+| Avaliações   | `GET /instruments/:id/reviews`, `GET`, `PUT` e `DELETE /instruments/:id/reviews/me`, `GET /reviews/mine`                     |
 | Carrinho     | `GET /cart`, `POST /cart/items`, `PATCH /cart/items/:id`, `DELETE /cart/items/:id`, `DELETE /cart`                           |
 | Pedidos      | `GET /orders/quote`, `POST /orders`, `GET /orders/mine`, `GET /orders/:id`, `POST /orders/:id/cancel`                        |
 | Pagamento    | `POST /orders/:id/payment/pix/confirm`, `POST /orders/:id/payment/card`                                                      |

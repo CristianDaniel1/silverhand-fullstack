@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('demo mode (no API)', () => {
-  test('starts signed in, buys with Pix and sees the order paid', async ({ page }) => {
+  test('starts signed in, buys with Pix, sees the order paid and reviews it', async ({ page }) => {
+    let guitarName = '';
+
     await test.step('open the store, already signed in', async () => {
       await page.goto('/');
       await expect(page.getByText('Modo demo:')).toBeVisible();
@@ -11,10 +13,10 @@ test.describe('demo mode (no API)', () => {
 
     await test.step('add a guitar and check out with Pix', async () => {
       await page.goto('/instrumentos?categoria=guitarra');
-      await page
-        .getByRole('button', { name: /^Adicionar .+ ao carrinho$/ })
-        .first()
-        .click();
+      const addButton = page.getByRole('button', { name: /^Adicionar .+ ao carrinho$/ }).first();
+      const label = (await addButton.getAttribute('aria-label')) ?? '';
+      guitarName = label.replace(/^Adicionar /, '').replace(/ ao carrinho$/, '');
+      await addButton.click();
       await expect(page.getByRole('button', { name: 'Abrir carrinho, 1 itens' })).toBeVisible();
 
       await page.goto('/checkout');
@@ -33,6 +35,27 @@ test.describe('demo mode (no API)', () => {
     await test.step('the order survives a reload', async () => {
       await page.reload();
       await expect(page.getByRole('heading', { name: 'Pedido confirmado' })).toBeVisible();
+    });
+
+    await test.step('review the guitar it bought', async () => {
+      await page.goto('/instrumentos?categoria=guitarra');
+      await page.getByRole('link', { name: guitarName, exact: true }).click();
+
+      const reviews = page.getByRole('region', { name: 'Avaliações' });
+      // Click the star, as people do; the radio itself is visually hidden.
+      const fiveStars = reviews.getByRole('radio', { name: '5 estrelas, Excelente' });
+      await fiveStars.locator('xpath=..').click();
+      await expect(fiveStars).toBeChecked();
+      await reviews.getByLabel('Comentário (opcional)').fill('Comprei, toquei alto e aprovei.');
+      await reviews.getByRole('button', { name: 'Publicar avaliação' }).click();
+
+      await expect(reviews.getByRole('heading', { name: 'Sua avaliação' })).toBeVisible();
+      await expect(reviews.getByText('Comprei, toquei alto e aprovei.')).toHaveCount(2);
+
+      await page.goto('/perfil?aba=avaliacoes');
+      const myReviews = page.getByRole('tabpanel', { name: 'Avaliações' });
+      await expect(myReviews.getByRole('link', { name: guitarName, exact: true })).toBeVisible();
+      await expect(myReviews.getByText('Comprei, toquei alto e aprovei.')).toBeVisible();
     });
   });
 

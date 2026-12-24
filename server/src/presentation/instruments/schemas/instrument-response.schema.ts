@@ -24,6 +24,9 @@ export const InstrumentResponseSchema = z
     images: z.array(
       z.object({ id: z.number().int(), url: z.string(), alt: z.string().nullable() }),
     ),
+    rating: z
+      .object({ average: z.number(), count: z.number().int() })
+      .meta({ description: 'Média das avaliações (0 sem avaliações) e quantas são' }),
     archived: z.boolean(),
     createdAt: z.iso.datetime(),
   })

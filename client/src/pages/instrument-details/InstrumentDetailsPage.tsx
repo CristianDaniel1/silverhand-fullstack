@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { useAuth } from '@/features/auth';
 import { AddToCartButton } from '@/features/cart';
 import {
   CATALOG_CATEGORY_BY_CODE,
@@ -12,8 +13,10 @@ import {
   StockBadge,
   useInstrument,
 } from '@/features/catalog';
+import { InstrumentReviews, REVIEWS_SECTION_ID, reviewCountLabel } from '@/features/reviews';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
+import { RatingStars } from '@/shared/components/ui/RatingStars';
 import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
 import { ROUTES, instrumentRoute } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
@@ -28,6 +31,7 @@ export const InstrumentDetailsPage = () => {
   const { data: instrument } = useInstrument(slug);
   const [quantity, setQuantity] = useState(1);
   const soldOutLine = useJohnnyLine('outOfStock');
+  const { userAuth } = useAuth();
 
   if (!instrument) return null;
 
@@ -83,6 +87,18 @@ export const InstrumentDetailsPage = () => {
               <h1 className="text-2xl leading-snug text-balance text-ink sm:text-3xl">
                 {instrument.name}
               </h1>
+              <a
+                href={`#${REVIEWS_SECTION_ID}`}
+                className="flex w-fit items-center gap-2 text-smoke hover:text-ink"
+              >
+                <RatingStars
+                  rating={instrument.rating.average}
+                  label={instrument.rating.count ? undefined : 'Sem avaliações'}
+                />
+                <span className="underline-offset-4 hover:underline">
+                  {reviewCountLabel(instrument.rating.count)}
+                </span>
+              </a>
               <StockBadge stock={instrument.stock} className="w-fit" />
             </div>
             <InstrumentPrice instrument={instrument} size="lg" />
@@ -134,6 +150,8 @@ export const InstrumentDetailsPage = () => {
           <SpecsTable specs={instrument.specs} />
         </section>
       )}
+
+      <InstrumentReviews instrumentId={instrument.id} isSignedIn={Boolean(userAuth)} />
 
       <RelatedInstruments
         instrument={instrument}

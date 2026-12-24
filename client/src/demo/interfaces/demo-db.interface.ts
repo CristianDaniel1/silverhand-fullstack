@@ -40,8 +40,25 @@ export interface DemoInstrument {
   category: InstrumentCategoryCode;
   isFeatured: boolean;
   images: DemoImage[];
+  /** Average and count of the reviews, kept in step with them (as the API stores them). */
+  rating: DemoRating;
   createdAt: string;
   archivedAt: string | null;
+}
+
+export interface DemoRating {
+  average: number;
+  count: number;
+}
+
+export interface DemoReview {
+  id: number;
+  instrumentId: number;
+  userId: string;
+  rating: number;
+  comment: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface DemoCartItem {
@@ -110,6 +127,7 @@ export interface DemoDb {
   instruments: DemoInstrument[];
   carts: DemoCart[];
   orders: DemoOrder[];
-  /** Last numeric id handed out (instruments, images, carts and their items). */
+  reviews: DemoReview[];
+  /** Last numeric id handed out (instruments, images, carts and their items, reviews). */
   lastId: number;
 }

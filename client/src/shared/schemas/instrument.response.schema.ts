@@ -19,6 +19,7 @@ export const InstrumentSchema: z.ZodMiniType<Instrument> = z.object({
   isFeatured: z.boolean(),
   image: z.nullable(z.string()),
   images: z.array(z.object({ id: z.number(), url: z.string(), alt: z.nullable(z.string()) })),
+  rating: z.object({ average: z.number(), count: z.number() }),
   archived: z.boolean(),
 });
 

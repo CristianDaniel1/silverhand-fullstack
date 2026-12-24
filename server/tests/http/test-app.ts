@@ -42,7 +42,7 @@ export const prisma = container.prisma;
 /** Empties every table, so each test starts from a known state. */
 export const resetDatabase = async () => {
   await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE payments, order_items, orders, cart_items, carts, sessions, instrument_images, instruments, users RESTART IDENTITY CASCADE',
+    'TRUNCATE TABLE reviews, payments, order_items, orders, cart_items, carts, sessions, instrument_images, instruments, users RESTART IDENTITY CASCADE',
   );
   mailer.sent.length = 0;
   imageStorage.uploads.length = 0;

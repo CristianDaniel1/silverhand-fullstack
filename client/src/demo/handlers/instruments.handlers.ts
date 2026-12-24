@@ -167,6 +167,7 @@ export const instrumentHandlers = [
       category: fields.category ?? 'GUITARRA',
       isFeatured: fields.isFeatured ?? false,
       images: [],
+      rating: { average: 0, count: 0 },
       createdAt: nowIso(),
       archivedAt: null,
     };

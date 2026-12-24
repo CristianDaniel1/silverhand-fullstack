@@ -92,6 +92,18 @@ export class OrderRepositoryImpl implements OrderRepository {
     return sum.total ? MoneyMapper.fromDecimal(sum.total) : Money.ZERO;
   }
 
+  async hasPurchased(
+    userId: string,
+    instrumentId: number,
+    statuses: readonly OrderStatus[],
+  ): Promise<boolean> {
+    const order = await this.db.order.findFirst({
+      where: { userId, status: { in: [...statuses] }, items: { some: { instrumentId } } },
+      select: { id: true },
+    });
+    return order !== null;
+  }
+
   async updateStatus(id: string, status: OrderStatus): Promise<OrderEntity> {
     const row = await this.db.order.update({
       where: { id },

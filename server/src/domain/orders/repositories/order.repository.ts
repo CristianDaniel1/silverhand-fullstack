@@ -14,6 +14,12 @@ export abstract class OrderRepository {
   abstract countByStatus(): Promise<Record<OrderStatus, number>>;
   /** Sum of the totals of the orders in the given statuses. */
   abstract sumTotals(statuses: readonly OrderStatus[]): Promise<Money>;
+  /** Whether the user has an order in one of the statuses that contains the instrument. */
+  abstract hasPurchased(
+    userId: string,
+    instrumentId: number,
+    statuses: readonly OrderStatus[],
+  ): Promise<boolean>;
   abstract updateStatus(id: string, status: OrderStatus): Promise<OrderEntity>;
   abstract updatePayment(orderId: string, update: PaymentUpdate): Promise<OrderEntity>;
 }

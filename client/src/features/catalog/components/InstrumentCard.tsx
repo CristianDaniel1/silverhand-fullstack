@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { RatingStars } from '@/shared/components/ui/RatingStars';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
 import { instrumentPath } from '../utils/instrument-url.utils';
 import { InstrumentPrice } from './InstrumentPrice';
@@ -43,6 +44,21 @@ export const InstrumentCard = ({ instrument, action }: InstrumentCardProps) => (
           </Link>
         </h3>
       </div>
+      <p className="flex items-center gap-1.5 text-xs text-smoke">
+        <RatingStars
+          rating={instrument.rating.average}
+          size="sm"
+          label={instrument.rating.count ? undefined : 'Sem avaliações'}
+        />
+        <span>
+          ({instrument.rating.count}
+          <span className="sr-only">
+            {' '}
+            {instrument.rating.count === 1 ? 'avaliação' : 'avaliações'}
+          </span>
+          )
+        </span>
+      </p>
       <InstrumentPrice instrument={instrument} className="mt-auto pt-2" />
       {/* Above the link overlay, so the action keeps its own click. */}
       {action && <div className="relative z-10">{action}</div>}

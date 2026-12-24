@@ -71,4 +71,33 @@ export const DEMO_USERS: DemoUser[] = [
     'Avenida Sete de Setembro, 45, Centro, Salvador - BA',
     '15350946056',
   ),
+  customer(
+    '00000000-0000-4000-8000-000000000005',
+    'Judy Alvarez',
+    'judy@demo.silverhand.dev',
+    '30130010',
+    'Avenida Afonso Pena, 900, Centro, Belo Horizonte - MG',
+    '20485719304',
+  ),
+  customer(
+    '00000000-0000-4000-8000-000000000006',
+    'Panam Palmer',
+    'panam@demo.silverhand.dev',
+    '70040010',
+    'Eixo Monumental, 50, Asa Norte, Brasília - DF',
+    '73826104544',
+  ),
+  customer(
+    '00000000-0000-4000-8000-000000000007',
+    'Jackie Welles',
+    'jackie@demo.silverhand.dev',
+    '90010150',
+    'Rua dos Andradas, 1200, Centro Histórico, Porto Alegre - RS',
+    '46109372803',
+  ),
 ];
+
+/** The made-up customers who wrote the sample reviews, in the order of reviews.seed.json. */
+export const DEMO_REVIEWER_IDS = DEMO_USERS.filter((user) => user.role === 'USER_ROLE').map(
+  (user) => user.id,
+);

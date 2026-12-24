@@ -44,6 +44,16 @@ export const JOHNNY_LINES = {
     'Zero resultados. Afrouxa os filtros, samurai.',
     'Procurei em tudo. Muda a busca que eu procuro de novo.',
   ],
+  noReviews: [
+    'Ninguém avaliou ainda. Compra, toca alto e depois conta pra gente.',
+    'Zero avaliações. Ou é joia escondida, ou ninguém teve coragem.',
+    'Silêncio total por aqui. Seja o primeiro a fazer barulho.',
+  ],
+  noOwnReviews: [
+    'Nenhuma avaliação? Até crítico de rock tem opinião.',
+    'Comprou, tocou, curtiu? Conta pro mundo. Eu não sou teu empresário, mas recomendo.',
+    'Zero resenhas. Teus instrumentos merecem mais que silêncio.',
+  ],
   outOfStock: [
     'Esgotou. Alguém tocou mais rápido que você.',
     'Acabou o estoque. Avisa o pessoal que tem fila pra lenda.',

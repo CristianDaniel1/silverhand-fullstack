@@ -5,6 +5,7 @@ import { authDocs } from '../../auth/auth.docs.ts';
 import { cartDocs } from '../../carts/carts.docs.ts';
 import { instrumentDocs } from '../../instruments/instruments.docs.ts';
 import { orderDocs } from '../../orders/orders.docs.ts';
+import { reviewDocs, userReviewDocs } from '../../reviews/reviews.docs.ts';
 import { userDocs } from '../../users/users.docs.ts';
 import { API_PREFIX } from '../constants/api.constants.ts';
 import { OpenApiDocument } from './openapi.document.ts';
@@ -17,6 +18,8 @@ export class DocsRoutes {
       authDocs,
       userDocs,
       instrumentDocs,
+      reviewDocs,
+      userReviewDocs,
       cartDocs,
       orderDocs,
       adminDocs,

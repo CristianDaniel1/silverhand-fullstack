@@ -17,6 +17,16 @@ describe('productJsonLd', () => {
     });
   });
 
+  test('adds the average rating only when there are reviews', () => {
+    const unrated = JSON.parse(productJsonLd(buildInstrument()));
+    const rated = JSON.parse(
+      productJsonLd(buildInstrument({ rating: { average: 4.5, count: 12 } })),
+    );
+
+    expect(unrated.aggregateRating).toBeUndefined();
+    expect(rated.aggregateRating).toMatchObject({ ratingValue: 4.5, reviewCount: 12 });
+  });
+
   test('cannot close the script tag it lives in', () => {
     const jsonLd = productJsonLd(buildInstrument({ name: '</script><script>alert(1)</script>' }));
 

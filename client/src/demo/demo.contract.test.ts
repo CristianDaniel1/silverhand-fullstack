@@ -37,6 +37,13 @@ import {
   updateOrderStatus,
 } from '@/features/orders/api/orders.api';
 import { updateUser } from '@/features/profile/api/profile.api';
+import {
+  deleteReview,
+  fetchAuthoredReviews,
+  fetchInstrumentReviews,
+  fetchMyReview,
+  saveReview,
+} from '@/features/reviews/api/reviews.api';
 import { DEMO_ACCOUNT } from '@/shared/constants/demo.constants';
 import { server } from '@/shared/testing/msw/server';
 import { TEST_CARD_NUMBERS } from './data/test-cards.data';
@@ -182,5 +189,36 @@ describe('demo API contract', () => {
         changeUserRole({ userId: customer.id, role: 'ADMIN_ROLE' }),
       ).resolves.toMatchObject({ role: 'ADMIN_ROLE' });
     }
+  });
+
+  test('reviews: public list, purchase check and the own review', async () => {
+    const { items } = await fetchInstruments({ page: 1, limit: 1 });
+    const [instrument] = items;
+    if (!instrument) throw new Error('The demo seed has no instruments');
+
+    const page = await fetchInstrumentReviews({ instrumentId: instrument.id, page: 1 });
+    expect(page.summary.count).toBe(instrument.rating.count);
+    expect(page.summary.count).toBeGreaterThan(0);
+
+    await expect(fetchMyReview(instrument.id)).resolves.toEqual({ canReview: false, review: null });
+    await expect(
+      saveReview({ instrumentId: instrument.id, rating: 5, comment: '' }),
+    ).rejects.toMatchObject({ code: 'REVIEW_NOT_ALLOWED' });
+
+    await putInCart();
+    const order = await createOrder({ paymentMethod: 'PIX', shipping: SHIPPING });
+    await confirmPixPayment(order.id);
+
+    await expect(
+      saveReview({ instrumentId: instrument.id, rating: 4, comment: 'Braço confortável.' }),
+    ).resolves.toMatchObject({ rating: 4, authorName: 'Fã J.' });
+    await expect(fetchAuthoredReviews(1)).resolves.toMatchObject({
+      items: [{ rating: 4, instrument: { id: instrument.id, slug: instrument.slug } }],
+    });
+    const rated = await fetchInstrument(instrument.slug);
+    expect(rated.rating.count).toBe(instrument.rating.count + 1);
+
+    await deleteReview(instrument.id);
+    await expect(fetchMyReview(instrument.id)).resolves.toMatchObject({ review: null });
   });
 });

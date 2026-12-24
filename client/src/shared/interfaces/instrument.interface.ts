@@ -7,6 +7,13 @@ export interface InstrumentImage {
   alt: string | null;
 }
 
+/** Rating of an instrument, summed up from its reviews. */
+export interface InstrumentRating {
+  /** Average with one decimal place; 0 when there are no reviews. */
+  average: number;
+  count: number;
+}
+
 /** Instrument of the catalog. Used by the catalog, the cart and the orders. */
 export interface Instrument {
   id: number;
@@ -29,6 +36,7 @@ export interface Instrument {
   /** Cover image (first of the gallery). */
   image: string | null;
   images: InstrumentImage[];
+  rating: InstrumentRating;
   /** Out of the catalog (only admins see archived instruments). */
   archived: boolean;
 }

@@ -70,3 +70,30 @@ export const createInstrument = async (
     },
   });
 };
+
+/** An order of one unit of the instrument, in the given status (for purchase checks). */
+export const createPurchase = async (
+  userId: string,
+  instrument: Awaited<ReturnType<typeof createInstrument>>,
+  status: 'PENDING_PAYMENT' | 'PAID' | 'SHIPPED' | 'DELIVERED' | 'CANCELED' = 'DELIVERED',
+) =>
+  prisma.order.create({
+    data: {
+      userId,
+      status,
+      subtotal: instrument.price,
+      total: instrument.price,
+      recipientName: 'Cliente',
+      shippingZipCode: '01311000',
+      shippingAddress: 'Av. Paulista, 1000 - São Paulo/SP',
+      items: {
+        create: [
+          {
+            instrumentId: instrument.id,
+            instrumentName: instrument.name,
+            unitPrice: instrument.price,
+          },
+        ],
+      },
+    },
+  });

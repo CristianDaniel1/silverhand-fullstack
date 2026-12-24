@@ -24,6 +24,7 @@ export class InstrumentMapper {
         alt: image.alt,
         position: image.position,
       })),
+      rating: { average: row.ratingAverage.toNumber(), count: row.reviewCount },
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       archivedAt: row.archivedAt,

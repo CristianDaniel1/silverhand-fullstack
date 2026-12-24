@@ -31,13 +31,37 @@ model Instrument {
   updatedAt   DateTime           @default(now()) @updatedAt @map("updated_at")
   archivedAt  DateTime?          @map("archived_at")
 
+  /// Average of the reviews (0 when there are none), kept in step with them
+  ratingAverage Decimal @default(0) @map("rating_average") @db.Decimal(2, 1)
+  reviewCount   Int     @default(0) @map("review_count")
+
   images     InstrumentImage[]
   cartItems  CartItem[]
   orderItems OrderItem[]
+  reviews    Review[]
 
   @@index([category])
   @@index([price])
   @@map("instruments")
+}
+
+/// A customer's rating of an instrument they bought. One per customer and instrument.
+model Review {
+  id           Int      @id @default(autoincrement())
+  instrumentId Int      @map("instrument_id")
+  userId       String   @map("user_id") @db.Uuid
+  /// From 1 to 5 stars
+  rating       Int
+  comment      String?  @db.VarChar(1000)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+
+  instrument Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, instrumentId])
+  @@index([instrumentId, createdAt])
+  @@map("reviews")
 }
 
 model InstrumentImage {
@@ -84,6 +108,7 @@ model User {
   cart     Cart?
   orders   Order[]
   sessions Session[]
+  reviews  Review[]
 
   @@map("users")
 }

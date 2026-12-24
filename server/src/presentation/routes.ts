@@ -15,11 +15,13 @@ export class AppRoutes {
     const { validateJWT } = this.authMiddleware;
 
     router.use(`${API_PREFIX}/auth`, modules.auth.routes);
+    router.use(`${API_PREFIX}/instruments/:instrumentId/reviews`, modules.reviews.routes);
     router.use(`${API_PREFIX}/instruments`, modules.instruments.routes);
 
     router.use(`${API_PREFIX}/users`, [validateJWT], modules.users.routes);
     router.use(`${API_PREFIX}/cart`, [validateJWT], modules.cart.routes);
     router.use(`${API_PREFIX}/orders`, [validateJWT], modules.orders.routes);
+    router.use(`${API_PREFIX}/reviews`, [validateJWT], modules.reviews.userRoutes);
     router.use(`${API_PREFIX}/admin`, [validateJWT], modules.admin.routes);
 
     return router;

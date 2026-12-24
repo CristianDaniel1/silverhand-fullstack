@@ -8,6 +8,7 @@ import {
   PersonalDataForm,
   ProfilePicture,
 } from '@/features/profile';
+import { AuthoredReviews } from '@/features/reviews';
 import { Tabs } from '@/shared/components/ui/Tabs';
 import { PROFILE_TAB_PARAM } from '@/shared/constants/routes.constants';
 import { formatDateLong } from '@/shared/utils/format.utils';
@@ -15,7 +16,7 @@ import { firstName } from '@/shared/utils/string.utils';
 
 /**
  * Account page with tabs, in a card over a guitar photo pinned to the viewport (as in the
- * original store); `?aba=pedidos` opens the orders. The loader guarantees a user.
+ * original store); `?aba=pedidos` opens the orders and `?aba=avaliacoes` the reviews. The loader guarantees a user.
  */
 export const ProfilePage = () => {
   const { userAuth } = useAuth();
@@ -26,6 +27,7 @@ export const ProfilePage = () => {
 
   const tabs = [
     { id: 'pedidos', label: 'Pedidos', content: <MyOrders /> },
+    { id: 'avaliacoes', label: 'Avaliações', content: <AuthoredReviews /> },
     { id: 'dados', label: 'Dados', content: <PersonalDataForm user={userAuth} /> },
     { id: 'endereco', label: 'Endereço', content: <AddressForm user={userAuth} /> },
     { id: 'seguranca', label: 'Segurança', content: <ChangePasswordForm userId={userAuth.id} /> },

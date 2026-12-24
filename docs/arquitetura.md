@@ -8,7 +8,7 @@ As camadas só dependem das camadas abaixo delas: `app → pages → features �
 
 - `app/`: providers (TanStack Query, toasts), router com rotas lazy, loaders e guards, e os layouts (loja, autenticação e admin).
 - `pages/`: uma pasta por rota. A página compõe features e não guarda regra de negócio.
-- `features/`: `auth`, `catalog`, `cart`, `orders`, `profile`, `admin` e `jukebox`. Cada uma tem a sua `api/` (chamadas e query keys), `components/`, `schemas/`, `interfaces/` e, quando precisa, `hooks/`, `store/` e `data/`. Uma feature não importa outra; quem junta é a página. De fora, só se importa pelos arquivos da raiz da feature (`index.ts`, `forms.ts`).
+- `features/`: `auth`, `catalog`, `cart`, `orders`, `reviews`, `profile`, `admin` e `jukebox`. Cada uma tem a sua `api/` (chamadas e query keys), `components/`, `schemas/`, `interfaces/` e, quando precisa, `hooks/`, `store/` e `data/`. Uma feature não importa outra; quem junta é a página. De fora, só se importa pelos arquivos da raiz da feature (`index.ts`, `forms.ts`).
 - `shared/`: design system (`components/ui`), cliente HTTP, `parseResponse`, schemas compartilhados, formatadores, constantes e utilitários de teste. Não conhece nenhuma feature.
 - `demo/`: a API falsa do modo demo (veja abaixo). Só importa de `shared`, e nenhuma camada importa dela.
 
@@ -23,10 +23,10 @@ Toda resposta da API passa por `parseResponse` com um schema `zod/mini`. Uma res
 
 ## Back-end (`server/src`)
 
-Clean Architecture, com DDD onde há regra de negócio de verdade (carrinho, pedidos, pagamento). Catálogo e usuários são CRUD bem tipado.
+Clean Architecture, com DDD onde há regra de negócio de verdade (carrinho, pedidos, pagamento, avaliações). Catálogo e usuários são CRUD bem tipado.
 
-- `domain/`: entidades (`Cart`, `Order`, `Payment`, `Instrument`, `User`), objetos de valor (`Money`, em centavos), serviços de domínio (preço do pedido, máquina de status) e os contratos dos repositórios. Não importa nada de fora; o lint garante.
-- `application/`: casos de uso por contexto (`CreateOrder`, `PayOrderWithCard`, `UpdateOrderStatus`, `AddToCart`, `RequestPasswordReset`…), DTOs e as portas: `PaymentGateway`, `UnitOfWork`, `Email`, `ImageStorage`, `Token`, `PasswordHasher` e `Clock`. Não conhece Express nem Prisma.
+- `domain/`: entidades (`Cart`, `Order`, `Payment`, `Instrument`, `Review`, `User`), objetos de valor (`Money`, em centavos), serviços de domínio (preço do pedido, máquina de status) e os contratos dos repositórios. Não importa nada de fora; o lint garante.
+- `application/`: casos de uso por contexto (`CreateOrder`, `PayOrderWithCard`, `UpdateOrderStatus`, `AddToCart`, `SaveReview`, `RequestPasswordReset`…), DTOs e as portas: `PaymentGateway`, `UnitOfWork`, `Email`, `ImageStorage`, `Token`, `PasswordHasher` e `Clock`. Não conhece Express nem Prisma.
 - `infrastructure/`: implementações das portas e repositórios (Prisma, JWT, bcrypt, Nodemailer, Cloudinary ou pasta local, e o `FakePaymentGateway`), além dos mappers entre banco e domínio.
 - `presentation/`: rotas, controllers finos, validação com Zod (que também gera o OpenAPI de `/docs`), middlewares de autenticação, papéis, rate limit, CSRF por origem e o tratamento central de erros.
 - `main/`: o container que instancia e liga tudo, sem framework de injeção.

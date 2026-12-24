@@ -3,11 +3,13 @@ import type {
   DemoDb,
   DemoInstrument,
   DemoOrder,
+  DemoReview,
   DemoUser,
 } from '../interfaces/demo-db.interface';
 import { toCents, toReais } from '../rules/money.rules';
 import { ORDER_TRANSITIONS } from '../rules/order-status.rules';
 import { maxInstallmentsFor, pixPriceOf } from '../rules/pricing.rules';
+import { authorDisplayName } from '../rules/review.rules';
 
 // Records → the exact JSON the API sends (see server/src/application/*/dtos).
 
@@ -19,6 +21,37 @@ export const toInstrumentResponse = (instrument: DemoInstrument) => {
     maxInstallments: maxInstallmentsFor(instrument.price),
     image: instrument.images[0]?.url ?? null,
     archived: archivedAt !== null,
+  };
+};
+
+/** A review as the API sends it: the author only by first name and last initial. */
+export const toReviewResponse = (review: DemoReview, db: DemoDb) => {
+  const author = db.users.find((user) => user.id === review.userId);
+  return {
+    id: review.id,
+    rating: review.rating,
+    comment: review.comment,
+    authorName: authorDisplayName(author?.name ?? 'Cliente'),
+    createdAt: review.createdAt,
+    updatedAt: review.updatedAt,
+  };
+};
+
+/** A review of the user's own list: no author, but the instrument it is about. */
+export const toAuthoredReviewResponse = (review: DemoReview, db: DemoDb) => {
+  const instrument = db.instruments.find((candidate) => candidate.id === review.instrumentId);
+  return {
+    id: review.id,
+    rating: review.rating,
+    comment: review.comment,
+    createdAt: review.createdAt,
+    updatedAt: review.updatedAt,
+    instrument: {
+      id: review.instrumentId,
+      slug: instrument?.slug ?? '',
+      name: instrument?.name ?? 'Instrumento removido',
+      image: instrument?.images[0]?.url ?? null,
+    },
   };
 };
 

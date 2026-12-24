@@ -1,10 +1,12 @@
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
 
 /**
- * schema.org Product of an instrument, for search engines (price, stock and brand).
+ * schema.org Product of an instrument, for search engines (price, stock, brand and,
+ * when there are reviews, the average rating).
  * Serialized with "<" escaped, so a product text can never close the script tag.
  */
 export const productJsonLd = (instrument: Instrument): string => {
+  const { average, count } = instrument.rating;
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -22,6 +24,9 @@ export const productJsonLd = (instrument: Instrument): string => {
       availability:
         instrument.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     },
+    aggregateRating: count
+      ? { '@type': 'AggregateRating', ratingValue: average, reviewCount: count, bestRating: 5 }
+      : undefined,
   };
 
   return JSON.stringify(product).replace(/</g, '\\u003c');

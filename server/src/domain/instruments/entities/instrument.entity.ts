@@ -3,6 +3,7 @@ import type { Money } from '../../shared/value-objects/money.value-object.ts';
 import type { InstrumentCategory } from '../constants/instrument.constants.ts';
 import type { InstrumentImage } from '../interfaces/instrument-image.interface.ts';
 import type { InstrumentProps } from '../interfaces/instrument-props.interface.ts';
+import type { InstrumentRating } from '../interfaces/instrument-rating.interface.ts';
 import type { InstrumentSpecs } from '../interfaces/instrument-specs.interface.ts';
 
 /** A string instrument of the catalog. */
@@ -20,6 +21,7 @@ export class InstrumentEntity {
   public readonly category: InstrumentCategory;
   public readonly isFeatured: boolean;
   public readonly images: InstrumentImage[];
+  public readonly rating: InstrumentRating;
   public readonly createdAt: Date;
   public readonly updatedAt: Date;
   public readonly archivedAt: Date | null;
@@ -38,6 +40,7 @@ export class InstrumentEntity {
     this.category = props.category;
     this.isFeatured = props.isFeatured;
     this.images = props.images;
+    this.rating = props.rating;
     this.createdAt = props.createdAt;
     this.updatedAt = props.updatedAt;
     this.archivedAt = props.archivedAt;

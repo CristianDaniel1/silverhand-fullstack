@@ -8,6 +8,7 @@ import * as instrumentUseCases from '../application/instruments/use-cases/index.
 import { OrderPaymentService } from '../application/orders/services/order-payment.service.ts';
 import { OrderStatusService } from '../application/orders/services/order-status.service.ts';
 import * as orderUseCases from '../application/orders/use-cases/index.ts';
+import * as reviewUseCases from '../application/reviews/use-cases/index.ts';
 import type { ImageStorage } from '../application/ports/image-storage.port.ts';
 import * as userUseCases from '../application/users/use-cases/index.ts';
 import type { Envs } from '../config/envs.ts';
@@ -25,6 +26,7 @@ import { SystemClockAdapter } from '../infrastructure/adapters/system-clock.adap
 import { CartRepositoryImpl } from '../infrastructure/repositories/cart.repository.impl.ts';
 import { InstrumentRepositoryImpl } from '../infrastructure/repositories/instrument.repository.impl.ts';
 import { OrderRepositoryImpl } from '../infrastructure/repositories/order.repository.impl.ts';
+import { ReviewRepositoryImpl } from '../infrastructure/repositories/review.repository.impl.ts';
 import { SessionRepositoryImpl } from '../infrastructure/repositories/session.repository.impl.ts';
 import { UnitOfWorkImpl } from '../infrastructure/repositories/unit-of-work.impl.ts';
 import { UserRepositoryImpl } from '../infrastructure/repositories/user.repository.impl.ts';
@@ -44,6 +46,8 @@ import { AuthMiddleware } from '../presentation/middlewares/auth.middleware.ts';
 import { RateLimitMiddleware } from '../presentation/middlewares/rate-limit.middleware.ts';
 import { OrdersController } from '../presentation/orders/orders.controller.ts';
 import { OrderRoutes } from '../presentation/orders/orders.routes.ts';
+import { ReviewsController } from '../presentation/reviews/reviews.controller.ts';
+import { ReviewRoutes } from '../presentation/reviews/reviews.routes.ts';
 import { AppRoutes } from '../presentation/routes.ts';
 import { Server } from '../presentation/server.ts';
 import { API_PREFIX, UPLOADS_ROUTE } from '../presentation/shared/constants/api.constants.ts';
@@ -88,6 +92,7 @@ export class AppContainer {
     const instrumentRepository = new InstrumentRepositoryImpl(this.prisma);
     const cartRepository = new CartRepositoryImpl(this.prisma);
     const orderRepository = new OrderRepositoryImpl(this.prisma);
+    const reviewRepository = new ReviewRepositoryImpl(this.prisma);
     const unitOfWork = new UnitOfWorkImpl(this.prisma);
 
     const sessionIssuer = new SessionIssuerService(sessionRepository, tokenService, clock);
@@ -188,6 +193,21 @@ export class AppContainer {
       updateOrderStatus: new orderUseCases.UpdateOrderStatus(orderRepository, statusService),
     });
 
+    const reviewsController = new ReviewsController({
+      getInstrumentReviews: new reviewUseCases.GetInstrumentReviews(
+        instrumentRepository,
+        reviewRepository,
+      ),
+      getMyReview: new reviewUseCases.GetMyReview(reviewRepository, orderRepository),
+      saveReview: new reviewUseCases.SaveReview(
+        instrumentRepository,
+        reviewRepository,
+        orderRepository,
+      ),
+      deleteReview: new reviewUseCases.DeleteReview(reviewRepository),
+      getReviewsOfUser: new reviewUseCases.GetReviewsOfUser(reviewRepository),
+    });
+
     const adminController = new AdminController({
       getAdminSummary: new adminUseCases.GetAdminSummary(orderRepository, instrumentRepository),
     });
@@ -200,6 +220,7 @@ export class AppContainer {
         auth: new AuthRoutes(authController, authMiddleware, rateLimit),
         users: new UserRoutes(usersController),
         instruments: new InstrumentRoutes(instrumentsController, authMiddleware),
+        reviews: new ReviewRoutes(reviewsController, authMiddleware),
         cart: new CartRoutes(cartsController),
         orders: new OrderRoutes(ordersController, rateLimit),
         admin: new AdminRoutes(adminController),

@@ -27,3 +27,7 @@ export const formatDateTimeLong = (date: string | Date): string =>
     hour: '2-digit',
     minute: '2-digit',
   });
+
+/** Rating with one decimal place, such as "4,5". */
+export const formatRating = (rating: number): string =>
+  rating.toLocaleString(CURRENCY_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 });

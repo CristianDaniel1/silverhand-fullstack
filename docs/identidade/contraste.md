@@ -20,6 +20,7 @@ Mínimos do WCAG 2.2 AA: 4.5:1 para texto comum, 3:1 para texto grande e partes 
 - ✅ **smoke** sobre **paper-muted**: 5.28:1 (mínimo 4.5:1). Texto secundário em superfícies claras.
 - ✅ **ember-deep** sobre **paper**: 5.40:1 (mínimo 4.5:1). Links e destaques no claro.
 - ✅ **gold** sobre **paper**: 5.02:1 (mínimo 4.5:1). Preço nos cards.
+- ✅ **star** sobre **paper**: 3.14:1 (mínimo 3:1). Estrelas das avaliações.
 - ✅ **bone** sobre **oxblood**: 9.60:1 (mínimo 4.5:1). Texto em blocos vinho.
 - ✅ **paper** sobre **danger**: 6.57:1 (mínimo 4.5:1). Botão de perigo (claro).
 - ✅ **ink** sobre **danger-bright**: 6.98:1 (mínimo 4.5:1). Botão de perigo (escuro).
