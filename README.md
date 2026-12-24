@@ -8,6 +8,8 @@ SilverHand é um e-commerce full-stack de instrumentos de corda (guitarras, cont
 
 > Inicialmente, foi desenvolvido como projeto final da disciplina de **Programação Web** na Fatec, porém, tive a liberdade criativa e tentei focar na implementação de Clean Architecture.
 
+**Demo online:** [silverhand-demo.vercel.app](https://silverhand-demo.vercel.app). Roda só no navegador, sem servidor, e já abre logada numa conta de administrador.
+
 ## Telas
 
 <img src="docs/imagens/produto.jpg" alt="Página da guitarra PRS SE NF3 laranja, com galeria, preço, avaliações e formas de pagamento" width="100%" />
