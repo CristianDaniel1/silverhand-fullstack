@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 interface ContrastPair {
@@ -174,7 +174,6 @@ const PAIRS: ContrastPair[] = [
 
 const clientDir = resolve(import.meta.dirname, '..');
 const themeCss = readFileSync(resolve(clientDir, 'src/styles/theme.css'), 'utf8');
-const reportPath = resolve(clientDir, '../docs/identidade/contraste.md');
 
 const readColors = (css: string): Map<string, string> => {
   const colors = new Map<string, string>();
@@ -211,7 +210,6 @@ const contrastRatio = (foreground: string, background: string): number => {
 
 const colors = readColors(themeCss);
 const failures: string[] = [];
-const rows: string[] = [];
 
 for (const pair of PAIRS) {
   const foregroundHex = colors.get(pair.foreground);
@@ -225,33 +223,16 @@ for (const pair of PAIRS) {
     ? blendOverWhite(backgroundHex, pair.backgroundOpacity)
     : backgroundHex;
   const ratio = contrastRatio(foregroundHex, visibleBackground);
-  const isPassing = ratio >= pair.minimum;
-  if (!isPassing) {
+  if (ratio < pair.minimum) {
     failures.push(
-      `${pair.foreground} sobre ${pair.background}: ${ratio.toFixed(2)} < ${pair.minimum}`,
+      `${pair.foreground} sobre ${pair.background} (${pair.usage}): ${ratio.toFixed(2)} < ${pair.minimum}`,
     );
   }
-
-  rows.push(
-    `- ${isPassing ? '✅' : '❌'} **${pair.foreground}** sobre **${pair.background}${pair.backgroundOpacity ? ` ${pair.backgroundOpacity * 100}%` : ''}**: ${ratio.toFixed(2)}:1 (mínimo ${pair.minimum}:1). ${pair.usage}.`,
-  );
 }
-
-const report = `# Contraste das cores
-
-Gerado por \`pnpm --filter @silverhand/web contrast\` a partir de \`client/src/styles/theme.css\`.
-Mínimos do WCAG 2.2 AA: 4.5:1 para texto comum, 3:1 para texto grande e partes de interface.
-
-${rows.join('\n')}
-`;
-
-writeFileSync(reportPath, report);
 
 if (failures.length) {
   console.error(`Contraste insuficiente:\n${failures.join('\n')}`);
   process.exit(1);
 }
 
-console.log(
-  `✓ Contraste: ${PAIRS.length} pares dentro do AA (relatório em docs/identidade/contraste.md)`,
-);
+console.log(`✓ Contraste: ${PAIRS.length} pares dentro do AA`);

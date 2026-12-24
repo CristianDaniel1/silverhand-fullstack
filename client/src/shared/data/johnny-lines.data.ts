@@ -1,7 +1,6 @@
 /**
- * Johnny's lines by context. Text only, written by hand (no audio, no AI) and reviewed
- * against docs/identidade/voz-do-johnny.md. The functional message always comes first in
- * the UI; these lines are the seasoning next to it.
+ * Johnny's lines by context. Text only, written and reviewed by hand (no audio, no AI).
+ * The functional message always comes first in the UI; these lines are the seasoning next to it.
  */
 export const JOHNNY_LINES = {
   login: [

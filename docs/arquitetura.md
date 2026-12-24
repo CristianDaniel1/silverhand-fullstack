@@ -26,15 +26,15 @@ Toda resposta da API passa por `parseResponse` com um schema `zod/mini`. Uma res
 Clean Architecture, com DDD onde há regra de negócio de verdade (carrinho, pedidos, pagamento, avaliações). Catálogo e usuários são CRUD bem tipado.
 
 - `domain/`: entidades (`Cart`, `Order`, `Payment`, `Instrument`, `Review`, `User`), objetos de valor (`Money`, em centavos), serviços de domínio (preço do pedido, máquina de status) e os contratos dos repositórios. Não importa nada de fora; o lint garante.
-- `application/`: casos de uso por contexto (`CreateOrder`, `PayOrderWithCard`, `UpdateOrderStatus`, `AddToCart`, `SaveReview`, `RequestPasswordReset`…), DTOs e as portas: `PaymentGateway`, `UnitOfWork`, `Email`, `ImageStorage`, `Token`, `PasswordHasher` e `Clock`. Não conhece Express nem Prisma.
-- `infrastructure/`: implementações das portas e repositórios (Prisma, JWT, bcrypt, Nodemailer, Cloudinary ou pasta local, e o `FakePaymentGateway`), além dos mappers entre banco e domínio.
+- `application/`: casos de uso por contexto (`CreateOrder`, `PayOrderWithCard`, `UpdateOrderStatus`, `AddToCart`, `SaveReview`, `RequestPasswordReset`…), DTOs e as portas: `PaymentGateway`, `UnitOfWork`, `Email`, `ResetPasswordEmailTemplate`, `ImageStorage`, `TokenService`, `PasswordHasher`, `ErrorReporter` e `Clock`. Não conhece Express nem Prisma.
+- `infrastructure/`: implementações das portas e repositórios (Prisma, JWT, bcrypt, Nodemailer, Cloudinary ou pasta local, e o `FakePaymentGateway`), os mappers entre banco e domínio e o job que cancela pedidos sem pagamento.
 - `presentation/`: rotas, controllers finos, validação com Zod (que também gera o OpenAPI de `/docs`), middlewares de autenticação, papéis, rate limit, CSRF por origem e o tratamento central de erros.
 - `main/`: o container que instancia e liga tudo, sem framework de injeção.
 
 ### Um pedido, do clique ao banco
 
 1. No checkout, `createOrder` (`features/orders/api`) envia `POST /api/v1/orders` com a forma de pagamento e o endereço.
-2. O middleware valida o corpo com Zod e identifica o usuário pelo cookie.
+2. O middleware de autenticação identifica o usuário pelo cookie, e o controller valida o corpo com Zod.
 3. O caso de uso `CreateOrder` abre uma transação (`UnitOfWork`). Ele trava e lê o carrinho (um envio repetido encontra o carrinho vazio), calcula o preço no domínio (frete, desconto no Pix, parcelas) e baixa o estoque com uma atualização condicional (`stock >= quantidade`). Assim, duas compras não vendem a mesma última unidade. Depois cria o pedido com uma cópia de nome e preço de cada item e esvazia o carrinho.
 4. Com cartão, o `PaymentGateway` tenta o pagamento na hora; com Pix, o código é criado na mesma transação e o pedido fica aguardando a confirmação simulada. Toda mudança de status trava o pedido antes de conferir o status atual, e uma cobrança aprovada para um pedido que já foi cancelado é estornada.
 5. A resposta volta como DTO, o front valida com o schema do pedido e leva para a página do pedido.

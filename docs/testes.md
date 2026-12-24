@@ -15,7 +15,7 @@ pnpm --filter @silverhand/api test
 ## Front-end (`client/src`, Vitest + Testing Library + MSW)
 
 - **Componentes e hooks:** testes ao lado do arquivo testado (`*.test.tsx`). A rede é simulada com MSW (`shared/testing/msw`).
-- **Contraste:** um teste confere os pares de cores do tema contra o WCAG AA e escreve o relatório em `docs/identidade/contraste.md`.
+- **Contraste:** um script (`client/scripts/check-contrast.ts`) confere os pares de cores do tema contra o WCAG AA e falha se algum ficar abaixo do mínimo.
 - **Demo:** regras de preço e cartão, o banco no `localStorage` (inclusive cheio ou bloqueado) e fluxos pelos handlers.
 - **Contrato da demo** (`src/demo/demo.contract.test.ts`): chama as funções de API reais do front contra os handlers da demo. Assim, as respostas passam pelos mesmos schemas usados contra a API, e se a demo sair do formato, o teste falha.
 

@@ -1,24 +1,20 @@
-# SilverHand
+# 🎸 SilverHand
+
+<img src="docs/imagens/home.jpg" alt="Página inicial do SilverHand, com o Johnny no hero" width="100%" />
 
 **A loja de guitarras que o Johnny Silverhand abriria se tivesse largado o Samurai.**
 
-SilverHand é um e-commerce full-stack de instrumentos de corda (guitarras, contrabaixos e violões). Tem catálogo com filtros na URL, carrinho, checkout com Pix e cartão simulados, acompanhamento de pedidos e painel administrativo. A personalidade vem da voz do Johnny: falas curtas, em texto, espalhadas pelos estados da loja.
+SilverHand é um e-commerce full-stack de instrumentos de corda (guitarras, contrabaixos e violões). Tem catálogo com filtros na URL, carrinho, checkout com Pix e cartão simulados, acompanhamento de pedidos e painel administrativo.
 
-**Demo online:** _link em breve_. A demo roda só no navegador, sem servidor, já logada numa conta de administrador. Mais detalhes em [Demo x versão completa](#demo-x-versão-completa).
-
-> Projeto de fã, acadêmico e sem fins comerciais. Nasceu como projeto final da disciplina de Programação Web na Fatec. Johnny Silverhand e Cyberpunk 2077 pertencem à CD PROJEKT RED. Nenhum produto é vendido e nenhum pagamento é cobrado.
-
-<img src="docs/imagens/home.jpg" alt="Página inicial do SilverHand, com o Johnny no hero" width="800" />
+> Inicialmente, foi desenvolvido como projeto final da disciplina de **Programação Web** na Fatec, porém, tive a liberdade criativa e tentei focar na implementação de Clean Architecture.
 
 ## Telas
 
-| Catálogo                                                                | Produto                                                                  |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| <img src="docs/imagens/catalogo.jpg" alt="Catálogo de guitarras" />     | <img src="docs/imagens/produto.jpg" alt="Página de uma guitarra" />      |
-| **Checkout**                                                            | **Pedido**                                                               |
-| <img src="docs/imagens/checkout.jpg" alt="Revisão do pedido com Pix" /> | <img src="docs/imagens/pedido.jpg" alt="Pedido confirmado e timeline" /> |
-| **Admin**                                                               | **Celular**                                                              |
-| <img src="docs/imagens/admin.jpg" alt="Visão geral do painel admin" />  | <img src="docs/imagens/mobile.jpg" alt="Home no celular" width="240" />  |
+<img src="docs/imagens/produto.jpg" alt="Página da guitarra PRS SE NF3 laranja, com galeria, preço, avaliações e formas de pagamento" width="100%" />
+
+<img src="docs/imagens/catalogo.jpg" alt="Catálogo de guitarras com filtros, avaliações e preços" width="100%" />
+
+<img src="docs/imagens/carrinho.jpg" alt="Carrinho aberto com um violão Martin, uma Stratocaster e uma PRS" width="100%" />
 
 ## O que a loja faz
 
@@ -60,15 +56,6 @@ O `pnpm setup` pode rodar de novo sem apagar dados.
 | Mailpit (e-mails de recuperação) | [http://localhost:8025](http://localhost:8025)                |
 | Adminer (banco, opcional)        | `pnpm db:up` e [http://localhost:8080](http://localhost:8080) |
 
-### Contas do seed
-
-| Perfil        | E-mail                   | Senha             |
-| ------------- | ------------------------ | ----------------- |
-| Cliente       | `cris@silverhand.com`    | `123456`          |
-| Administrador | `ana.carolina@email.com` | `SenhaSegura123!` |
-
-As outras contas estão em `server/src/data/seed/data.ts`.
-
 ### Tudo em containers (opcional)
 
 ```bash
@@ -84,28 +71,6 @@ A loja fica em [http://localhost:8081](http://localhost:8081). O nginx serve o f
 - `server/.env`: configuração da API. Modelo: `server/.env.example`. Os e-mails vão para o Mailpit; sem Cloudinary, as fotos ficam numa pasta local servida pela API.
 - `server/.env.test`: banco dos testes. Modelo: `server/.env.test.example`.
 - `client/.env`: endereço da API (`VITE_API_URL`) e, em produção, o endereço público do site (`VITE_SITE_URL`). Modelo: `client/.env.example`.
-
-## Demo x versão completa
-
-|                      | Versão completa (local)   | Demo (online)                                      |
-| -------------------- | ------------------------- | -------------------------------------------------- |
-| Servidor             | API Express + PostgreSQL  | Nenhum: o MSW responde à API dentro do navegador   |
-| Dados                | Banco de dados            | `localStorage` do navegador ("Resetar demo" limpa) |
-| Conta                | Cadastro e login          | Conta admin "Fã do Johnny", já logada              |
-| Recuperação de senha | E-mail com link (Mailpit) | O link aparece na própria tela                     |
-| Fotos enviadas       | Cloudinary ou pasta local | Reduzidas para WebP e guardadas no navegador       |
-| Regras de negócio    | Oficiais, no back-end     | Espelhadas nos handlers, com testes de contrato    |
-
-A demo é gerada com `pnpm build:demo`. O código dela fica em `client/src/demo` e entra só nesse build. O build normal não carrega nada dela.
-
-## Regras de negócio
-
-- **Estoque:** o carrinho respeita o estoque (até 10 unidades por instrumento). O pedido reserva as unidades numa transação, então duas compras simultâneas nunca vendem a mesma última unidade. Enviar o checkout duas vezes cria um pedido só.
-- **Preço:** 10% de desconto no Pix; frete grátis a partir de R$ 3.000 (abaixo disso, valor por região do CEP); cartão em até 10x sem juros, com parcela mínima de R$ 100. Os valores são calculados em centavos no domínio.
-- **Avaliação:** só avalia quem tem um pedido pago, enviado ou entregue com o instrumento; cada cliente tem uma avaliação por instrumento (enviar de novo edita). A média e a contagem ficam guardadas no instrumento e são recalculadas na mesma transação que grava a avaliação.
-- **Pedido:** `PENDING_PAYMENT` → `PAID` → `SHIPPED` → `DELIVERED`. Pedidos aguardando pagamento podem ser cancelados e os pagos podem ser reembolsados; nos dois casos o estoque volta. Um pedido sem pagamento é cancelado sozinho depois de 24 horas.
-- **Pagamento simulado:** o Pix gera um código fictício confirmado por uma rota de simulação. No cartão, `4242 4242 4242 4242` é aprovado e `4000 0000 0000 0002` é recusado.
-- **Sessão:** token de acesso de 15 minutos e refresh token rotativo de 30 dias em cookies `httpOnly`. Reutilizar um refresh token antigo encerra todas as sessões da conta.
 
 ## API
 
@@ -127,24 +92,48 @@ Os erros seguem sempre o formato `{ "error": "mensagem", "code": "OUT_OF_STOCK",
 
 ## Arquitetura
 
+O repositório é um monorepo com dois pacotes, `client/` (React) e `server/` (Express), que conversam por HTTP.
+
+### Back-end: Clean Architecture
+
+As setas mostram quem depende de quem: todas apontam para dentro, na direção do domínio.
+
 ```mermaid
-flowchart LR
-  subgraph Navegador
-    UI[React: app → pages → features → shared]
-    MSW[Modo demo: MSW + localStorage]
-  end
-  UI -- HTTP /api/v1 --> API[Express: presentation]
-  UI -. build demo .-> MSW
-  API --> APP[application: casos de uso e portas]
-  APP --> DOM[domain: entidades e regras]
-  APP --> INFRA[infrastructure: Prisma, JWT, e-mail, imagens, pagamento falso]
-  INFRA --> DB[(PostgreSQL)]
+flowchart TD
+  MAIN["<b>main</b><br/>container que instancia e liga tudo"]
+  PRES["<b>presentation</b><br/>rotas, controllers, validação e middlewares"]
+  INFRA["<b>infrastructure</b><br/>Prisma, JWT, e-mail, imagens e pagamento simulado"]
+  APP["<b>application</b><br/>casos de uso e portas"]
+  DOM["<b>domain</b><br/>entidades, regras e contratos dos repositórios"]
+
+  MAIN --> PRES
+  MAIN --> INFRA
+  PRES -->|chama os casos de uso| APP
+  INFRA -.->|implementa as portas| APP
+  INFRA -.->|implementa os repositórios| DOM
+  APP --> DOM
 ```
 
-- **Front-end:** organizado por features (`app → pages → features → shared`), com as fronteiras garantidas por regras de lint. O estado do servidor fica no TanStack Query, os filtros na URL e o estado de interface no Zustand. As respostas da API são validadas com Zod.
-- **Back-end:** Clean Architecture com DDD onde há regra de negócio de verdade (carrinho, pedidos e pagamento). O domínio não depende de nada, e a aplicação conversa com o mundo por portas (e-mail, imagens, pagamento, tokens, transações).
+- **O domínio não conhece ninguém.** Preço, limites do carrinho, status do pedido e avaliações são regras em TypeScript puro, testadas sem banco.
+- **A aplicação só conhece interfaces.** Um caso de uso pede um `PaymentGateway` ou um `UnitOfWork`, sem saber que por trás há um pagamento simulado e o Prisma. Trocar o Cloudinary por uma pasta local, por exemplo, não muda nenhum caso de uso.
+- **O lint protege as camadas.** Importar Express, Prisma ou Zod no domínio ou na aplicação é erro de ESLint e quebra o CI.
 
-Mais detalhes em [docs/arquitetura.md](docs/arquitetura.md) e [docs/testes.md](docs/testes.md).
+### Front-end: organizado por features
+
+```mermaid
+flowchart LR
+  APP["<b>app</b><br/>rotas, layouts e providers"] --> PAGES["<b>pages</b><br/>uma por rota"]
+  PAGES --> FEATURES["<b>features</b><br/>catalog, cart, orders, auth…"]
+  FEATURES --> SHARED["<b>shared</b><br/>design system, cliente HTTP e utilitários"]
+```
+
+- **Uma feature não importa outra.** Quem junta o carrinho com o catálogo é a página, e o lint também garante isso.
+- **Cada estado no seu lugar:** dados do servidor no TanStack Query, filtros na URL e estado de interface no Zustand.
+- **Respostas validadas:** as respostas da API passam por um schema Zod antes de chegar à tela.
+
+O build de demonstração (`pnpm build:demo`) roda sem servidor: o MSW responde às chamadas da API dentro do próprio navegador.
+
+O caminho completo de um pedido, o modo demo e a infraestrutura estão em [docs/arquitetura.md](docs/arquitetura.md). A estratégia de testes está em [docs/testes.md](docs/testes.md).
 
 ## Scripts
 
@@ -161,20 +150,20 @@ Mais detalhes em [docs/arquitetura.md](docs/arquitetura.md) e [docs/testes.md](d
 | `pnpm db:seed` / `pnpm db:reset` | Popula o banco / recria o banco do zero                                      |
 | `pnpm db:studio`                 | Abre o Prisma Studio                                                         |
 
-## Deploy da demo (Vercel)
+## Mais telas
 
-1. Crie um projeto na Vercel a partir do repositório, com **Root Directory** `client`. O resto vem do `client/vercel.json` (build `pnpm build:demo`, saída `dist`, fallback de SPA e cabeçalhos de cache).
-2. Em **Environment Variables**, defina:
-   - `ENABLE_EXPERIMENTAL_COREPACK=1`, para a Vercel usar o pnpm fixado no `package.json`;
-   - `VITE_SITE_URL` com o endereço final (por exemplo `https://seu-projeto.vercel.app`), para gerar o `sitemap.xml` e os links canônicos.
-3. Faça o deploy. Depois de mudar `VITE_SITE_URL`, publique de novo, porque o valor entra no build.
+<img src="docs/imagens/login.jpg" alt="Tela de login, com uma foto de show e uma fala do Johnny" width="100%" />
+
+<img src="docs/imagens/cadastro.jpg" alt="Tela de cadastro sobre a foto de um show" width="100%" />
+
+<img src="docs/imagens/pedido.jpg" alt="Pedido confirmado, com a timeline de status e o resumo da compra" width="100%" />
+
+<img src="docs/imagens/admin.jpg" alt="Lista de instrumentos no painel administrativo" width="100%" />
 
 ## Créditos
 
-- Johnny Silverhand, imagens e o universo de Cyberpunk 2077: © CD PROJEKT RED. Uso de fã, sem fins comerciais. A origem das imagens está em [docs/identidade/imagens.md](docs/identidade/imagens.md).
+- Johnny Silverhand, imagens e o universo de Cyberpunk 2077: © CD PROJEKT RED. Uso de fã, sem fins comerciais.
 - Músicas da jukebox: vídeos oficiais dos artistas no YouTube, incorporados com `youtube-nocookie.com`. Nenhum áudio é hospedado no projeto.
 - Fotos dos instrumentos: usadas apenas para ilustrar o catálogo fictício; as marcas pertencem aos seus donos.
 
 O código está sob a licença [MIT](LICENSE). Ela não cobre as imagens, as marcas e as músicas acima, que pertencem aos seus donos.
-
-Feito por [Cristian Daniel](https://github.com/CristianDaniel1).
