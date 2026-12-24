@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useAuth } from '@/features/auth';
 import { AddToCartButton } from '@/features/cart';
@@ -15,13 +14,13 @@ import {
 } from '@/features/catalog';
 import { InstrumentReviews, REVIEWS_SECTION_ID, reviewCountLabel } from '@/features/reviews';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
-import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
 import { RatingStars } from '@/shared/components/ui/RatingStars';
 import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
 import { ROUTES, instrumentRoute } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { InstrumentFacts } from './components/InstrumentFacts';
 import { PurchaseConditions } from './components/PurchaseConditions';
+import { PurchasePanel } from './components/PurchasePanel';
 import { instrumentFacts } from './utils/instrument-facts.utils';
 import { productJsonLd } from './utils/product-json-ld.utils';
 
@@ -29,7 +28,6 @@ import { productJsonLd } from './utils/product-json-ld.utils';
 export const InstrumentDetailsPage = () => {
   const { slug = '' } = useParams();
   const { data: instrument } = useInstrument(slug);
-  const [quantity, setQuantity] = useState(1);
   const soldOutLine = useJohnnyLine('outOfStock');
   const { userAuth } = useAuth();
 
@@ -66,13 +64,13 @@ export const InstrumentDetailsPage = () => {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="truncate text-ink">
+            <li aria-current="page" className="max-w-full truncate text-ink">
               {instrument.name}
             </li>
           </ol>
         </nav>
 
-        <article className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <article className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <InstrumentGallery
             key={instrument.id}
             name={instrument.name}
@@ -102,28 +100,7 @@ export const InstrumentDetailsPage = () => {
               <StockBadge stock={instrument.stock} className="w-fit" />
             </div>
             <InstrumentPrice instrument={instrument} size="lg" />
-            {!isSoldOut && (
-              <div className="flex flex-wrap items-center gap-4">
-                <QuantityStepper
-                  quantity={quantity}
-                  itemName={instrument.name}
-                  max={instrument.stock}
-                  onDecrease={() => setQuantity((current) => Math.max(1, current - 1))}
-                  onIncrease={() =>
-                    setQuantity((current) => Math.min(instrument.stock, current + 1))
-                  }
-                />
-                <p className="text-sm text-smoke">
-                  {instrument.stock === 1 ? '1 disponível' : `${instrument.stock} disponíveis`}
-                </p>
-              </div>
-            )}
-            <AddToCartButton
-              instrument={instrument}
-              quantity={quantity}
-              size="lg"
-              variant="primary"
-            />
+            <PurchasePanel key={instrument.id} instrument={instrument} />
             {isSoldOut && <JohnnyQuote line={soldOutLine} />}
             <PurchaseConditions instrument={instrument} />
             <InstrumentFacts facts={instrumentFacts(instrument)} />
@@ -151,7 +128,11 @@ export const InstrumentDetailsPage = () => {
         </section>
       )}
 
-      <InstrumentReviews instrumentId={instrument.id} isSignedIn={Boolean(userAuth)} />
+      <InstrumentReviews
+        key={instrument.id}
+        instrumentId={instrument.id}
+        isSignedIn={Boolean(userAuth)}
+      />
 
       <RelatedInstruments
         instrument={instrument}

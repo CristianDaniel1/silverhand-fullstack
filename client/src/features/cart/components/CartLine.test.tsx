@@ -74,6 +74,13 @@ describe('CartLine', () => {
     expect(screen.getByText('Só temos 2')).toBeInTheDocument();
   });
 
+  test('stops at the limit per item when the stock is larger', () => {
+    renderWithProviders(<CartLine cartItem={buildCartItem(10, 30)} />);
+
+    expect(screen.getByRole('button', { name: 'Aumentar quantidade' })).toBeDisabled();
+    expect(screen.getByText('Limite de 10 unidades')).toBeInTheDocument();
+  });
+
   test('removes the item when decreasing from one unit', async () => {
     let wasDeleted = false;
     server.use(

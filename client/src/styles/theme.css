@@ -61,7 +61,7 @@
   --animate-caret: caret 1s steps(1) infinite;
   --animate-rise: rise 0.4s var(--ease-snappy) backwards;
 
-  --breakpoint-xs: 480px;
+  --breakpoint-xs: 30rem;
 }
 
 @keyframes caret {

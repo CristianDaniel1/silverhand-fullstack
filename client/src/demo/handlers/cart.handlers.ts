@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw';
+import { MAX_QUANTITY_PER_ITEM } from '@/shared/constants/store-policy.constants';
 import { getDb, nextId, saveDb } from '../db/demo-db';
 import type { DemoCart, DemoCartItem } from '../interfaces/demo-db.interface';
 import { apiPath } from '../utils/api-url.utils';
@@ -6,9 +7,6 @@ import { businessRule, notFound } from '../utils/demo-error.utils';
 import { lineTotalOf, toCartResponse, toInstrumentResponse } from '../utils/mappers.utils';
 import { readJson } from '../utils/request.utils';
 import { requireUser } from '../utils/session.utils';
-
-/** Same limit as the API's MAX_QUANTITY_PER_ITEM. */
-const MAX_QUANTITY_PER_ITEM = 10;
 
 /** The signed-in user's cart, created on first use. */
 export const cartOf = (userId: string): DemoCart => {

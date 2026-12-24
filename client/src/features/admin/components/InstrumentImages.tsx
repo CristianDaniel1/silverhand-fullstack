@@ -2,11 +2,12 @@ import { useState, type ChangeEvent } from 'react';
 import { CameraIcon } from '@/shared/components/icons/CameraIcon';
 import { TrashIcon } from '@/shared/components/icons/TrashIcon';
 import { Button } from '@/shared/components/ui/Button';
+import { ACCEPTED_IMAGE_INPUT } from '@/shared/constants/image.constants';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
 import { cn } from '@/shared/lib/cn';
+import { imageFileProblem } from '@/shared/utils/image-file.utils';
 import { useRemoveInstrumentImage } from '../hooks/mutations/useRemoveInstrumentImage';
 import { useUploadInstrumentImage } from '../hooks/mutations/useUploadInstrumentImage';
-import { imageFileProblem } from '../utils/image-file.utils';
 
 interface InstrumentImagesProps {
   instrument: Instrument;
@@ -88,7 +89,7 @@ export const InstrumentImages = ({ instrument }: InstrumentImagesProps) => {
         <input
           type="file"
           className="sr-only"
-          accept="image/png,image/jpeg,image/webp"
+          accept={ACCEPTED_IMAGE_INPUT}
           onChange={handleFileChange}
           disabled={upload.isPending}
           aria-describedby={fileProblem ? 'instrument-image-problem' : undefined}

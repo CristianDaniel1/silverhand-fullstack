@@ -12,7 +12,7 @@ export const CheckoutStepper = ({ currentStep }: CheckoutStepperProps) => {
 
   return (
     <nav aria-label="Etapas do checkout">
-      <ol className="flex items-center gap-2 sm:gap-4">
+      <ol className="flex items-center gap-1 min-[375px]:gap-2 sm:gap-4">
         {CHECKOUT_STEPS.map((step, index) => {
           const isCurrent = index === currentIndex;
           const isDone = index < currentIndex;
@@ -22,7 +22,7 @@ export const CheckoutStepper = ({ currentStep }: CheckoutStepperProps) => {
               <span
                 aria-current={isCurrent ? 'step' : undefined}
                 className={cn(
-                  'flex items-center gap-2 text-sm font-semibold sm:text-base',
+                  'flex items-center gap-2 text-xs font-semibold min-[375px]:text-sm sm:text-base',
                   isCurrent ? 'text-ink' : 'text-smoke',
                 )}
               >
@@ -41,7 +41,7 @@ export const CheckoutStepper = ({ currentStep }: CheckoutStepperProps) => {
                 {isDone && <span className="sr-only"> (concluída)</span>}
               </span>
               {index < CHECKOUT_STEPS.length - 1 && (
-                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+                <span aria-hidden="true" className="hidden h-px flex-1 bg-line min-[375px]:block" />
               )}
             </li>
           );

@@ -29,7 +29,7 @@ const EditInstrument = ({ id }: EditInstrumentProps) => {
     <>
       <title>{`${instrument.name} · Painel SilverHand`}</title>
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <h1 className="font-display text-3xl text-ink">{instrument.name}</h1>
           {instrument.archived && <Badge className="self-start">Arquivado: fora da loja</Badge>}
         </div>

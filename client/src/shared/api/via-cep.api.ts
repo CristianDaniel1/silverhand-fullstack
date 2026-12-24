@@ -6,11 +6,15 @@ import { onlyDigits } from '../utils/mask.utils';
  * Street address of a CEP, such as "Avenida Paulista, Bela Vista, São Paulo - SP".
  * Only the CEP leaves the browser (to ViaCEP); nothing else about the user is sent.
  *
+ * @param signal - Cancels the request.
  * @returns The address, or undefined when the CEP does not exist.
  */
-export const fetchAddressByZipCode = async (zipCode: string): Promise<string | undefined> => {
+export const fetchAddressByZipCode = async (
+  zipCode: string,
+  signal: AbortSignal,
+): Promise<string | undefined> => {
   const response = await fetch(`${VIA_CEP_URL}/${onlyDigits(zipCode)}/json/`, {
-    signal: AbortSignal.timeout(VIA_CEP_TIMEOUT_MS),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(VIA_CEP_TIMEOUT_MS)]),
   });
   if (!response.ok) throw new Error(`ViaCEP respondeu ${response.status}`);
 

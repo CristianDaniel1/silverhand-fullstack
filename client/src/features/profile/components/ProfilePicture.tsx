@@ -1,8 +1,11 @@
 import type { ChangeEvent } from 'react';
+import { toast } from 'sonner';
 import defaultProfileImage from '@/assets/profile.jpg';
 import { CameraIcon } from '@/shared/components/icons/CameraIcon';
+import { ACCEPTED_IMAGE_INPUT } from '@/shared/constants/image.constants';
 import type { User } from '@/shared/interfaces/user.interface';
 import { cn } from '@/shared/lib/cn';
+import { imageFileProblem } from '@/shared/utils/image-file.utils';
 import { useUploadProfilePicture } from '../hooks/mutations/useUploadProfilePicture';
 
 interface ProfilePictureProps {
@@ -14,8 +17,15 @@ export const ProfilePicture = ({ user }: ProfilePictureProps) => {
 
   const handleChangeImage = (event: ChangeEvent<HTMLInputElement>) => {
     const image = event.target.files?.[0];
-    if (image) mutate({ id: user.id, image });
     event.target.value = '';
+    if (!image) return;
+
+    const problem = imageFileProblem(image);
+    if (problem) {
+      toast.error(problem);
+      return;
+    }
+    mutate({ id: user.id, image });
   };
 
   return (
@@ -34,7 +44,7 @@ export const ProfilePicture = ({ user }: ProfilePictureProps) => {
         <input
           type="file"
           className="sr-only"
-          accept="image/png,image/jpeg,image/webp"
+          accept={ACCEPTED_IMAGE_INPUT}
           onChange={handleChangeImage}
           disabled={isPending}
           aria-label="Trocar foto de perfil (PNG, JPEG ou WEBP até 2 MB)"

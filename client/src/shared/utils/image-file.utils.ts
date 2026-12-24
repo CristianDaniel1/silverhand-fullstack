@@ -1,4 +1,4 @@
-import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES } from '../constants/admin.constants';
+import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_BYTES } from '../constants/image.constants';
 
 /**
  * Checks a photo before sending it, with the same rules as the API.

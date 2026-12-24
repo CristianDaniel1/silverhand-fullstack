@@ -79,7 +79,7 @@ export const AdminInstrumentList = () => {
           <p className="text-sm text-smoke">
             {data.total} {data.total === 1 ? 'instrumento' : 'instrumentos'}
           </p>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-2xl border-collapse text-left text-sm">
               <caption className="sr-only">Instrumentos</caption>
               <thead>
@@ -112,7 +112,7 @@ export const AdminInstrumentList = () => {
                         <img
                           src={instrument.image}
                           alt=""
-                          className="size-12 border border-line object-contain"
+                          className="size-12 max-w-none border border-line object-contain"
                           loading="lazy"
                         />
                       ) : (

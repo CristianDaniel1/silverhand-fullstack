@@ -4,6 +4,8 @@ import { Input } from '@/shared/components/ui/Input';
 import type { PriceLimits } from '../interfaces/price-limits.interface';
 
 interface PriceRangeFormProps {
+  /** Distinguishes the ids of the desktop sidebar and the mobile sheet. */
+  idPrefix: string;
   minPrice?: number;
   maxPrice?: number;
   /** Cheapest and most expensive prices of the catalog, as placeholders. */
@@ -17,7 +19,13 @@ const readPrice = (formData: FormData, field: string): number | undefined => {
 };
 
 /** Minimum and maximum price, applied together. */
-export const PriceRangeForm = ({ minPrice, maxPrice, limits, onApply }: PriceRangeFormProps) => {
+export const PriceRangeForm = ({
+  idPrefix,
+  minPrice,
+  maxPrice,
+  limits,
+  onApply,
+}: PriceRangeFormProps) => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -35,7 +43,8 @@ export const PriceRangeForm = ({ minPrice, maxPrice, limits, onApply }: PriceRan
       <p className="text-sm font-semibold tracking-wider text-ink uppercase">Preço (R$)</p>
       <div className="grid grid-cols-2 gap-3">
         <Input
-          id="minPrice"
+          id={`${idPrefix}-min-price`}
+          name="minPrice"
           label="Mínimo"
           type="number"
           inputMode="numeric"
@@ -44,7 +53,8 @@ export const PriceRangeForm = ({ minPrice, maxPrice, limits, onApply }: PriceRan
           placeholder={limits ? String(Math.floor(limits.min)) : undefined}
         />
         <Input
-          id="maxPrice"
+          id={`${idPrefix}-max-price`}
+          name="maxPrice"
           label="Máximo"
           type="number"
           inputMode="numeric"

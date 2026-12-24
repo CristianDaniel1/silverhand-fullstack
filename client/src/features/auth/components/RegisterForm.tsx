@@ -26,9 +26,11 @@ export const RegisterForm = () => {
     resolver: zodResolver(RegisterSchema),
     defaultValues: REGISTER_DEFAULT_VALUES,
   });
-  const { status: lookupStatus, lookUp } = useAddressLookup((address) =>
-    setValue('address', address, { shouldValidate: true }),
-  );
+  const {
+    status: lookupStatus,
+    lookUp,
+    cancelLookUp,
+  } = useAddressLookup((address) => setValue('address', address, { shouldValidate: true }));
 
   const submitAccount = ({ confirmPassword: _confirmPassword, ...account }: RegisterFormValues) =>
     registerUser(account);
@@ -92,7 +94,7 @@ export const RegisterForm = () => {
         autoComplete="street-address"
         hint={ADDRESS_LOOKUP_HINTS[lookupStatus]}
         error={errors.address?.message}
-        {...register('address')}
+        {...register('address', { onChange: cancelLookUp })}
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <PasswordInput

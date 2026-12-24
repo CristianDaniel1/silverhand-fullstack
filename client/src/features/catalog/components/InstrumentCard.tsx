@@ -31,7 +31,7 @@ export const InstrumentCard = ({ instrument, action }: InstrumentCardProps) => (
     </div>
     <div className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-4">
       <div>
-        <p className="text-xs font-semibold tracking-widest text-smoke uppercase">
+        <p className="truncate text-xs font-semibold tracking-widest text-smoke uppercase">
           {instrument.brand}
         </p>
         <h3 className="mt-1 line-clamp-2 text-ink lg:text-lg">

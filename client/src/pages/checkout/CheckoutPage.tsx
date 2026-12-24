@@ -12,7 +12,7 @@ import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 /** Checkout: the route loader guarantees a signed-in user. */
 export const CheckoutPage = () => {
   const queryClient = useQueryClient();
-  const { userAuth } = useAuth();
+  const { userAuth, isError: hasSessionError, refetch: refetchSession } = useAuth();
   const { data: cart, isPending, isError, refetch } = useCart();
   const emptyCartLine = useJohnnyLine('emptyCart');
 
@@ -22,6 +22,14 @@ export const CheckoutPage = () => {
     .join(',');
 
   const renderContent = () => {
+    if (hasSessionError && !userAuth) {
+      return (
+        <ErrorState
+          description="Não foi possível carregar sua conta."
+          onRetry={() => void refetchSession()}
+        />
+      );
+    }
     if (isPending || !userAuth) return <Skeleton className="h-96" />;
     if (isError) {
       return (

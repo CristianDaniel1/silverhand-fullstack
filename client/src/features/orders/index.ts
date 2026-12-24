@@ -5,4 +5,3 @@ export { RecentOrders } from './components/admin/RecentOrders';
 export { CheckoutFlow } from './components/checkout/CheckoutFlow';
 export { MyOrders } from './components/MyOrders';
 export { OrderDetails } from './components/order/OrderDetails';
-export type { PaymentMethod } from './interfaces/order.interface';

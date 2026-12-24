@@ -12,8 +12,8 @@ export const useCheckoutStep = () => {
   const stepParam = searchParams.get(CHECKOUT_STEP_PARAM);
   const currentStep: CheckoutStepId = isCheckoutStep(stepParam) ? stepParam : 'entrega';
 
-  const goToStep = (step: CheckoutStepId, shouldReplace = false) => {
-    setSearchParams({ [CHECKOUT_STEP_PARAM]: step }, { replace: shouldReplace });
+  const goToStep = (step: CheckoutStepId) => {
+    setSearchParams({ [CHECKOUT_STEP_PARAM]: step });
   };
 
   return { currentStep, goToStep };

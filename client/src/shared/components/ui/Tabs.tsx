@@ -37,7 +37,12 @@ export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }
       <div
         role="tablist"
         aria-label={label}
-        className={cn('flex gap-1 border-b', isDark ? 'border-stage-raised' : 'border-line')}
+        className={cn(
+          'flex gap-1 overflow-x-auto',
+          isDark
+            ? 'shadow-[inset_0_-1px_0_var(--color-stage-raised)]'
+            : 'shadow-[inset_0_-1px_0_var(--color-line)]',
+        )}
       >
         {tabs.map((tab, index) => {
           const isActive = tab.id === activeTabId;
@@ -57,8 +62,8 @@ export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }
               onClick={() => setActiveTabId(tab.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={cn(
-                '-mb-px border-b-2 px-4 py-3 font-semibold transition-colors',
-                'focus-visible:outline-2 focus-visible:outline-ember',
+                'shrink-0 border-b-2 px-4 py-3 font-semibold whitespace-nowrap transition-colors',
+                'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ember',
                 isActive && (isDark ? 'border-ember text-bone' : 'border-ember-deep text-ink'),
                 !isActive &&
                   (isDark

@@ -51,7 +51,7 @@ export const AdminUserList = ({ currentUserId }: AdminUserListProps) => {
           <p className="text-sm text-smoke">
             {data.total} {data.total === 1 ? 'usuário' : 'usuários'}
           </p>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-2xl border-collapse text-left text-sm">
               <caption className="sr-only">Usuários</caption>
               <thead>

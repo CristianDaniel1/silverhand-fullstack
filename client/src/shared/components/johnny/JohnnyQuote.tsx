@@ -21,7 +21,7 @@ export const JohnnyQuote = ({ line, surface = 'light', className }: JohnnyQuoteP
   return (
     <figure
       className={cn(
-        'w-fit font-mono',
+        'w-fit font-mono wrap-anywhere',
         isDark
           ? 'rounded-control bg-ink/85 px-4 py-3 backdrop-blur-sm'
           : 'border-l-2 border-ember py-1 pl-4',

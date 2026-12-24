@@ -20,7 +20,12 @@ export const InstrumentPrice = ({ instrument, size = 'sm', className }: Instrume
 
   return (
     <div className={cn('flex flex-col gap-0.5', className)}>
-      <p className={cn('font-semibold text-gold tabular-nums', isLarge ? 'text-4xl' : 'text-xl')}>
+      <p
+        className={cn(
+          'font-semibold text-gold tabular-nums',
+          isLarge ? 'text-4xl' : 'text-base min-[360px]:text-xl',
+        )}
+      >
         {formatCurrency(price)}
       </p>
       <p className={detailClassName}>

@@ -9,7 +9,7 @@ const CLIENT_DIR = resolve(import.meta.dirname, '..');
 const DIST = resolve(CLIENT_DIR, 'dist');
 
 /** Private or transactional pages that search engines should skip. */
-const DISALLOWED_PATHS = ['/admin', '/checkout', '/perfil', '/pedidos', '/dev'];
+const DISALLOWED_PATHS = ['/admin', '/checkout', '/perfil', '/pedidos'];
 
 const PUBLIC_PATHS = [
   '/',

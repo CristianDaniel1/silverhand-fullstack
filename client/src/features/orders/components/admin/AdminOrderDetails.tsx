@@ -31,7 +31,7 @@ export const AdminOrderDetails = ({ order }: AdminOrderDetailsProps) => (
       <OrderStatusActions order={order} />
     </section>
 
-    <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <section aria-labelledby="order-items-title">
         <h2 id="order-items-title" className="mb-2 font-display text-xl text-ink">
           Itens

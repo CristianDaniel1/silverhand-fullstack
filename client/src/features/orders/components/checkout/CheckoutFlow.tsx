@@ -65,7 +65,7 @@ export const CheckoutFlow = ({ user, cartSignature, items, onOrderPlaced }: Chec
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="flex flex-col gap-8">
         <CheckoutStepper currentStep={step} />
         {step === 'entrega' && (

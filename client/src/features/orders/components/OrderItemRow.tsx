@@ -7,7 +7,7 @@ interface OrderItemRowProps {
 
 /** A line of an order, with the name and price frozen at checkout. */
 export const OrderItemRow = ({ orderItem }: OrderItemRowProps) => (
-  <li className="grid grid-cols-[4rem_1fr_auto] items-center gap-4 border-b border-line py-3">
+  <li className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-b border-line py-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto]">
     <img
       src={orderItem.instrumentImage ?? undefined}
       alt=""
@@ -21,6 +21,8 @@ export const OrderItemRow = ({ orderItem }: OrderItemRowProps) => (
         {orderItem.quantity} × {formatCurrency(orderItem.unitPrice)}
       </p>
     </div>
-    <p className="font-semibold text-ink tabular-nums">{formatCurrency(orderItem.lineTotal)}</p>
+    <p className="col-start-2 font-semibold text-ink tabular-nums sm:col-start-auto">
+      {formatCurrency(orderItem.lineTotal)}
+    </p>
   </li>
 );

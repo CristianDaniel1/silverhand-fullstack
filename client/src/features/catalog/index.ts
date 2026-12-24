@@ -1,5 +1,6 @@
 export { fetchInstrument } from './api/catalog.api';
 export { catalogKeys } from './api/catalog.keys';
+export { INSTRUMENT_STALE_TIME_MS } from './constants/catalog.constants';
 export { useInstrument } from './hooks/queries/useInstrument';
 export { CatalogView } from './components/CatalogView';
 export { FeaturedInstruments } from './components/FeaturedInstruments';
@@ -9,7 +10,6 @@ export { RelatedInstruments } from './components/RelatedInstruments';
 export { SearchForm } from './components/SearchForm';
 export { SpecsTable } from './components/SpecsTable';
 export { StockBadge } from './components/StockBadge';
-export { CATALOG_PATH } from './constants/catalog-url.constants';
 export { CATALOG_CATEGORY_BY_CODE, CATEGORY_TITLES } from './data/catalog-filters.data';
 export type { CatalogCategory } from './interfaces/catalog-filters.interface';
 export { readCatalogFilters } from './hooks/useCatalogParams';

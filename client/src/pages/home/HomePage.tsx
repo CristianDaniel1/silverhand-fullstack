@@ -35,7 +35,7 @@ export const HomePage = () => {
                 to={catalogPath({ category: tile.category })}
                 className="group flex h-full flex-col gap-1 px-6 py-8 transition-colors hover:bg-stage focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ember"
               >
-                <span className="flex items-center gap-2 font-display text-3xl text-bone transition-colors group-hover:text-ember">
+                <span className="flex items-center gap-2 font-display text-3xl text-bone transition-colors group-hover:text-ember sm:text-2xl md:text-3xl">
                   {tile.title}
                   <CaretRightIcon className="size-[0.7em] translate-y-[0.12em] transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
@@ -90,7 +90,7 @@ export const HomePage = () => {
                   className="size-full object-cover brightness-75 transition-transform duration-700 ease-snappy group-hover:scale-105"
                 />
                 <span aria-hidden="true" className={TILE_LABEL_CLASSES}>
-                  <span className="text-3xl text-ember xs:text-5xl sm:text-7xl">S</span>
+                  <span className="text-3xl text-ember xs:text-5xl md:text-7xl">S</span>
                   {tile.word}
                 </span>
               </Link>

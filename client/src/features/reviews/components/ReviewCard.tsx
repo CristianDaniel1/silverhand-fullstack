@@ -10,7 +10,7 @@ export const ReviewCard = ({ review }: ReviewCardProps) => (
   <article className="flex flex-col gap-2">
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <RatingStars rating={review.rating} size="sm" />
-      <p className="font-semibold text-ink">{review.authorName}</p>
+      <p className="min-w-0 font-semibold text-ink">{review.authorName}</p>
       <p className="text-sm text-smoke">
         <time dateTime={review.createdAt}>{formatDateLong(review.createdAt)}</time>
         <span aria-hidden="true"> · </span>

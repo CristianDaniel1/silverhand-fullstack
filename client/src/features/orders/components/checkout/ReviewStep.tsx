@@ -37,7 +37,7 @@ export const ReviewStep = ({
         aria-labelledby="review-shipping"
         className="flex justify-between gap-4 border border-line p-4"
       >
-        <div>
+        <div className="min-w-0">
           <h3 id="review-shipping" className="font-semibold text-ink">
             Entrega
           </h3>
@@ -54,7 +54,7 @@ export const ReviewStep = ({
         aria-labelledby="review-payment"
         className="flex justify-between gap-4 border border-line p-4"
       >
-        <div>
+        <div className="min-w-0">
           <h3 id="review-payment" className="font-semibold text-ink">
             Pagamento
           </h3>

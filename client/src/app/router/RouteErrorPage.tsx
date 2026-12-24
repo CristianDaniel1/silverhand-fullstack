@@ -1,12 +1,11 @@
-import { isRouteErrorResponse, ScrollRestoration, useRouteError } from 'react-router';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
 import johnnyPlayingImage from '@/assets/Johnny-Silverhand-playing-guitar.webp';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { isApiError } from '@/shared/lib/api-error';
-import { Footer } from '../layouts/components/Footer';
-import { Header } from '../layouts/components/Header';
+import { StoreShell } from '../layouts/components/StoreShell';
 import type { PageErrorInfo } from './interfaces/page-error-info.interface';
 
 /** Status and message of whatever a route threw (an unknown URL, an API error, a bug). */
@@ -29,9 +28,8 @@ export const RouteErrorPage = () => {
     (isNotFound ? 'O endereço não existe ou mudou de lugar.' : 'Tente de novo em instantes.');
 
   return (
-    <div className="flex min-h-dvh flex-col bg-paper">
+    <StoreShell contentClassName="flex flex-col">
       <title>{`${title} · SilverHand`}</title>
-      <Header />
       <main className="relative isolate flex flex-1 items-end overflow-hidden bg-ink">
         <img
           src={johnnyPlayingImage}
@@ -57,8 +55,6 @@ export const RouteErrorPage = () => {
           </div>
         </div>
       </main>
-      <Footer />
-      <ScrollRestoration />
-    </div>
+    </StoreShell>
   );
 };

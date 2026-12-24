@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test } from 'vitest';
+import { Toaster } from '@/shared/components/ui/Toaster';
 import { API_URL, server } from '@/shared/testing/msw/server';
 import { renderWithProviders } from '@/shared/testing/render';
 import type { InstrumentReviewsPage, MyReview, Review } from '../interfaces/review.interface';
@@ -99,6 +100,22 @@ describe('InstrumentReviews', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Publicar avaliação' }));
 
     await waitFor(() => expect(sentBody).toEqual({ rating: 4, comment: 'Braço confortável.' }));
+  });
+
+  test('says the review was updated after editing it', async () => {
+    serveReviews([REVIEW], { canReview: true, review: REVIEW });
+    server.use(http.put(`${REVIEWS_URL}/me`, () => HttpResponse.json(REVIEW)));
+    renderWithProviders(
+      <>
+        <Toaster />
+        <InstrumentReviews instrumentId={INSTRUMENT_ID} isSignedIn />
+      </>,
+    );
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+
+    expect(await screen.findByText('Avaliação atualizada')).toBeInTheDocument();
   });
 
   test('shows an error with a retry when the reviews do not load', async () => {

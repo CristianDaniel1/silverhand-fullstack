@@ -30,9 +30,11 @@ export const ShippingStep = ({
     resolver: zodResolver(ShippingSchema),
     defaultValues: { ...defaultShipping, zipCode: maskZipCode(defaultShipping.zipCode) },
   });
-  const { status: lookupStatus, lookUp } = useAddressLookup((address) =>
-    setValue('address', address, { shouldValidate: true }),
-  );
+  const {
+    status: lookupStatus,
+    lookUp,
+    cancelLookUp,
+  } = useAddressLookup((address) => setValue('address', address, { shouldValidate: true }));
 
   const zipCodeField = register('zipCode', {
     onChange: (event: { target: HTMLInputElement }) => {
@@ -71,7 +73,7 @@ export const ShippingStep = ({
         autoComplete="street-address"
         hint={ADDRESS_LOOKUP_HINTS[lookupStatus]}
         error={errors.address?.message}
-        {...register('address')}
+        {...register('address', { onChange: cancelLookUp })}
       />
       <Button type="submit" className="self-end">
         Continuar para o pagamento

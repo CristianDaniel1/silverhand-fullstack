@@ -56,6 +56,7 @@ export const FilterPanel = ({
         onChange={(event) => onBrandChange(event.target.value || undefined)}
       />
       <PriceRangeForm
+        idPrefix={idPrefix}
         minPrice={filters.minPrice}
         maxPrice={filters.maxPrice}
         limits={priceLimits}

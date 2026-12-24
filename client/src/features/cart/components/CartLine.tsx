@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { TrashIcon } from '@/shared/components/icons/TrashIcon';
 import { QuantityStepper } from '@/shared/components/ui/QuantityStepper';
 import { instrumentRoute } from '@/shared/constants/routes.constants';
+import { MAX_QUANTITY_PER_ITEM } from '@/shared/constants/store-policy.constants';
 import { cn } from '@/shared/lib/cn';
 import { formatCurrency } from '@/shared/utils/format.utils';
 import { useDeleteCartItem } from '../hooks/mutations/useDeleteCartItem';
@@ -16,11 +17,18 @@ interface CartLineProps {
   onNavigate?: () => void;
 }
 
+/** Why the quantity cannot go up: the stock ended or the store's limit per item was reached. */
+const quantityLimitMessage = (stock: number): string => {
+  if (stock > MAX_QUANTITY_PER_ITEM) return `Limite de ${MAX_QUANTITY_PER_ITEM} unidades`;
+  return stock === 1 ? 'Só temos 1 unidade' : `Só temos ${stock}`;
+};
+
 export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineProps) => {
   const { id, quantity, instrument, lineTotal } = cartItem;
   const { mutate: updateQuantity } = useUpdateCartItem();
   const { mutate: deleteItem } = useDeleteCartItem();
-  const isAtStockLimit = quantity >= instrument.stock;
+  const maxQuantity = Math.min(instrument.stock, MAX_QUANTITY_PER_ITEM);
+  const isAtLimit = quantity >= maxQuantity;
   const productPath = instrumentRoute(instrument.slug);
 
   const handleDecrease = () => {
@@ -36,7 +44,9 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
     <li
       className={cn(
         'grid gap-x-4 gap-y-2 border-b border-line py-4',
-        isReadOnly ? 'grid-cols-[4.5rem_1fr_auto]' : 'grid-cols-[7rem_1fr_auto]',
+        isReadOnly
+          ? 'grid-cols-[4.5rem_minmax(0,1fr)] xs:grid-cols-[4.5rem_minmax(0,1fr)_auto]'
+          : 'grid-cols-[7rem_minmax(0,1fr)] xs:grid-cols-[7rem_minmax(0,1fr)_auto]',
       )}
     >
       {/* Decorative duplicate of the name link below, so it stays out of the tab order. */}
@@ -45,7 +55,10 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
         onClick={onNavigate}
         tabIndex={-1}
         aria-hidden="true"
-        className="group row-span-2 self-center overflow-hidden rounded-sm border border-line bg-paper"
+        className={cn(
+          'group self-center overflow-hidden rounded-sm border border-line bg-paper',
+          isReadOnly ? 'row-span-2' : 'row-span-3 xs:row-span-2',
+        )}
       >
         <img
           src={instrument.image ?? undefined}
@@ -59,7 +72,7 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
         />
       </Link>
       <div className="min-w-0">
-        <p className="text-xs font-semibold tracking-widest text-smoke uppercase">
+        <p className="truncate text-xs font-semibold tracking-widest text-smoke uppercase">
           {instrument.brand}
         </p>
         <Link
@@ -73,22 +86,22 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
           {quantity} × {formatCurrency(instrument.price)}
         </p>
       </div>
-      <p className="text-right font-semibold text-ink tabular-nums">{formatCurrency(lineTotal)}</p>
+      <p className="font-semibold text-ink tabular-nums xs:text-right">
+        {formatCurrency(lineTotal)}
+      </p>
       {!isReadOnly && (
-        <div className="col-span-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 xs:col-span-2">
           <div className="flex flex-col gap-1">
             <QuantityStepper
               quantity={quantity}
               itemName={instrument.name}
-              max={instrument.stock}
+              max={maxQuantity}
               canDecreaseAtMinimum
               onDecrease={handleDecrease}
               onIncrease={() => updateQuantity({ id, quantity: quantity + 1 })}
             />
-            {isAtStockLimit && (
-              <p className="text-xs text-warning">
-                {instrument.stock === 1 ? 'Só temos 1 unidade' : `Só temos ${instrument.stock}`}
-              </p>
+            {isAtLimit && (
+              <p className="text-xs text-warning">{quantityLimitMessage(instrument.stock)}</p>
             )}
           </div>
           <button

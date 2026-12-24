@@ -23,7 +23,7 @@ export const LowStockList = () => {
         <li key={instrument.id} className="flex items-center justify-between gap-4 py-3">
           <Link
             to={adminInstrumentRoute(instrument.id)}
-            className="font-semibold text-ink underline decoration-line underline-offset-4 hover:text-ember-deep hover:decoration-ember-deep"
+            className="min-w-0 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-ember-deep hover:decoration-ember-deep"
           >
             {instrument.name}
           </Link>

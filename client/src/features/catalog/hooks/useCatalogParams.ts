@@ -46,7 +46,6 @@ export const useCatalogParams = () => {
   /** Sets or removes (when empty) several params at once, keeping the others. */
   const updateParams = (
     changes: Partial<Record<keyof CatalogFilters, string | number | undefined>>,
-    shouldReplace = false,
   ) => {
     setSearchParams(
       (currentParams) => {
@@ -58,7 +57,7 @@ export const useCatalogParams = () => {
         }
         return nextParams;
       },
-      { replace: shouldReplace, preventScrollReset: true },
+      { preventScrollReset: true },
     );
   };
 
@@ -69,8 +68,6 @@ export const useCatalogParams = () => {
     setBrand: (brand?: string) => updateParams({ brand }),
     setPriceRange: (minPrice?: number, maxPrice?: number) => updateParams({ minPrice, maxPrice }),
     setSort: (sort?: CatalogSort) => updateParams({ sort }),
-    // Typing updates the search often: replace the entry instead of filling the history.
-    setSearch: (search?: string) => updateParams({ search }, true),
     removeFilter: (filterKey: CatalogFilterKey) => updateParams({ [filterKey]: undefined }),
     /** Removes every filter but keeps the search and the sort. */
     clearFilters: () =>

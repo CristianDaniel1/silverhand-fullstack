@@ -8,26 +8,6 @@ import { homeLoader } from './loaders/home.loader';
 import { instrumentLoader, legacyInstrumentLoader } from './loaders/instrument.loader';
 import { RouteErrorPage } from './RouteErrorPage';
 
-// Design system catalog; removed from production builds.
-const devRoutes: RouteObject[] = import.meta.env.DEV
-  ? [
-      {
-        path: '/dev/ui',
-        lazy: async () => {
-          const { default: Component } = await import('@/pages/dev-ui/DevUiPage');
-          return { Component };
-        },
-      },
-      {
-        path: '/dev/ui/auth',
-        lazy: async () => {
-          const { default: Component } = await import('@/pages/dev-ui/DevAuthPreviewPage');
-          return { Component };
-        },
-      },
-    ]
-  : [];
-
 const storeRoutes: RouteObject[] = [
   { index: true, loader: homeLoader, Component: HomePage },
   {
@@ -180,5 +160,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  ...devRoutes,
 ]);

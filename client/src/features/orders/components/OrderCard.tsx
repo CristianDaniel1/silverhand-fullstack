@@ -23,7 +23,7 @@ export const OrderCard = ({ order }: OrderCardProps) => {
   const otherProductCount = order.items.length - 1;
 
   return (
-    <li className="group relative flex flex-wrap items-center gap-4 rounded-sm border border-line bg-paper p-4 transition-colors hover:border-smoke sm:flex-nowrap">
+    <li className="group relative flex flex-wrap items-center gap-4 rounded-sm border border-line bg-paper p-4 transition-colors hover:border-smoke md:flex-nowrap">
       <ul aria-hidden="true" className="flex shrink-0 -space-x-4">
         {shownItems.map((orderItem) => (
           <li
@@ -49,7 +49,7 @@ export const OrderCard = ({ order }: OrderCardProps) => {
         )}
       </ul>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-48 flex-1 md:min-w-0">
         <p className="font-semibold text-ink">
           <Link
             to={orderRoute(order.id)}
@@ -75,7 +75,7 @@ export const OrderCard = ({ order }: OrderCardProps) => {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="ml-auto flex items-center gap-4">
         <div className="flex flex-col items-end gap-1">
           <OrderStatusBadge status={order.status} />
           <span className="text-lg font-semibold text-gold tabular-nums">

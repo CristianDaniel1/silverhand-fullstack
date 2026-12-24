@@ -56,7 +56,7 @@ export const Dialog = ({
       onClose={onClose}
       onClick={handleBackdropClick}
       className={cn(
-        'max-w-none p-0 shadow-2xl backdrop:bg-ink/70',
+        'max-w-none p-0 text-left shadow-2xl backdrop:bg-ink/70',
         isDark ? 'bg-ink text-bone' : 'bg-paper text-ink',
         PLACEMENT_CLASSES[placement],
         className,
@@ -64,7 +64,7 @@ export const Dialog = ({
     >
       <div className="flex h-full flex-col gap-4 p-6">
         <header className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <h2 id={titleId} className="font-display text-2xl">
               {title}
             </h2>

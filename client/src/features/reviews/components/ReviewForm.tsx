@@ -19,7 +19,7 @@ interface ReviewFormProps {
 
 /** Rating and optional comment. Saving again edits the same review. */
 export const ReviewForm = ({ instrumentId, review, onSaved, onCancel }: ReviewFormProps) => {
-  const { mutate: save, isPending } = useSaveReview();
+  const { mutate: save, isPending } = useSaveReview(Boolean(review));
   const {
     control,
     register,

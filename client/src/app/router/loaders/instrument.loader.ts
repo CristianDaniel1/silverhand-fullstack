@@ -2,6 +2,7 @@ import { redirect, type LoaderFunctionArgs } from 'react-router';
 import {
   catalogKeys,
   fetchInstrument,
+  INSTRUMENT_STALE_TIME_MS,
   instrumentIdFromLegacyParam,
   instrumentPath,
 } from '@/features/catalog';
@@ -16,6 +17,7 @@ const loadInstrument = async (slugOrId: string) => {
     return await queryClient.fetchQuery({
       queryKey: catalogKeys.detail(slugOrId),
       queryFn: ({ signal }) => fetchInstrument(slugOrId, signal),
+      staleTime: INSTRUMENT_STALE_TIME_MS,
     });
   } catch (error) {
     if (isApiError(error) && error.isNotFound) throw instrumentNotFound();

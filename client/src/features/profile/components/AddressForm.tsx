@@ -26,7 +26,11 @@ export const AddressForm = ({ user }: AddressFormProps) => {
     resolver: zodResolver(AddressSchema),
     defaultValues: { zipCode: maskZipCode(user.zipCode), address: user.address },
   });
-  const { status: lookupStatus, lookUp } = useAddressLookup((address) =>
+  const {
+    status: lookupStatus,
+    lookUp,
+    cancelLookUp,
+  } = useAddressLookup((address) =>
     setValue('address', address, { shouldDirty: true, shouldValidate: true }),
   );
 
@@ -55,7 +59,7 @@ export const AddressForm = ({ user }: AddressFormProps) => {
         autoComplete="street-address"
         hint={ADDRESS_LOOKUP_HINTS[lookupStatus]}
         error={errors.address?.message}
-        {...register('address')}
+        {...register('address', { onChange: cancelLookUp })}
       />
       <div className="flex justify-end gap-3">
         <Button variant="ghost" disabled={!isDirty || isPending} onClick={() => reset()}>

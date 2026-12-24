@@ -58,7 +58,7 @@ export const JukeboxDock = () => {
         aria-labelledby="jukebox-title"
         hidden={!isOpen}
         onKeyDown={handleKeyDown}
-        className="fixed inset-x-4 bottom-4 z-40 flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-y-auto border border-stage-raised bg-ink p-4 text-bone shadow-2xl sm:right-4 sm:left-auto sm:w-96"
+        className="fixed inset-x-4 bottom-4 z-40 flex max-h-[calc(100dvh-6.5rem)] flex-col gap-4 overflow-y-auto border border-stage-raised bg-ink p-4 text-bone shadow-2xl sm:right-4 sm:left-auto sm:w-96 lg:max-h-[calc(100dvh-8rem)]"
       >
         <header className="flex items-center justify-between gap-4">
           <h2

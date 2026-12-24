@@ -54,7 +54,7 @@ export const InstrumentReviews = ({ instrumentId, isSignedIn }: InstrumentReview
     const reviews = data.pages.flatMap((page) => page.reviews.items);
 
     return (
-      <div className="grid gap-10 lg:grid-cols-[22rem_1fr]">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <div className="flex flex-col gap-8">
           {firstPage && <ReviewSummary summary={firstPage.summary} />}
           <MyReviewPanel instrumentId={instrumentId} isSignedIn={isSignedIn} />

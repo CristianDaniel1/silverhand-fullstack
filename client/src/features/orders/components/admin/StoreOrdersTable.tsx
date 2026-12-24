@@ -12,7 +12,7 @@ interface StoreOrdersTableProps {
 
 /** Orders of the store, each linking to its admin page. */
 export const StoreOrdersTable = ({ orders, caption }: StoreOrdersTableProps) => (
-  <div className="overflow-x-auto">
+  <div className="relative overflow-x-auto">
     <table className="w-full min-w-xl border-collapse text-left text-sm">
       <caption className="sr-only">{caption}</caption>
       <thead>

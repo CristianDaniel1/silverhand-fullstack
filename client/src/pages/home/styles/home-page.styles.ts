@@ -3,4 +3,4 @@ export const SLIDE_BUTTON_CLASSES =
 
 /** Word revealed over the "SilverHand Style" tiles on hover or focus. */
 export const TILE_LABEL_CLASSES =
-  'txt-shadow absolute inset-0 flex items-center justify-center font-display text-2xl text-bone opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 xs:text-3xl sm:text-5xl';
+  'txt-shadow absolute inset-0 flex items-center justify-center font-display text-2xl text-bone opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 xs:text-3xl md:text-5xl';

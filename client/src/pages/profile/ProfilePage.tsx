@@ -9,6 +9,7 @@ import {
   ProfilePicture,
 } from '@/features/profile';
 import { AuthoredReviews } from '@/features/reviews';
+import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Tabs } from '@/shared/components/ui/Tabs';
 import { PROFILE_TAB_PARAM } from '@/shared/constants/routes.constants';
 import { formatDateLong } from '@/shared/utils/format.utils';
@@ -19,11 +20,20 @@ import { firstName } from '@/shared/utils/string.utils';
  * original store); `?aba=pedidos` opens the orders and `?aba=avaliacoes` the reviews. The loader guarantees a user.
  */
 export const ProfilePage = () => {
-  const { userAuth } = useAuth();
+  const { userAuth, isError, refetch } = useAuth();
   const [searchParams] = useSearchParams();
   const requestedTab = searchParams.get(PROFILE_TAB_PARAM) ?? undefined;
 
-  if (!userAuth) return null;
+  if (!userAuth) {
+    return isError ? (
+      <main>
+        <ErrorState
+          description="Não foi possível carregar sua conta."
+          onRetry={() => void refetch()}
+        />
+      </main>
+    ) : null;
+  }
 
   const tabs = [
     { id: 'pedidos', label: 'Pedidos', content: <MyOrders /> },
@@ -42,7 +52,7 @@ export const ProfilePage = () => {
       <div className="mx-auto flex max-w-4xl animate-rise flex-col gap-10 rounded-control bg-paper p-6 shadow-2xl sm:p-10">
         <header className="flex flex-wrap items-center gap-6">
           <ProfilePicture user={userAuth} />
-          <div>
+          <div className="min-w-0">
             <h1 className="font-display text-display text-ink">Olá, {firstName(userAuth.name)}</h1>
             <p className="text-smoke">
               {userAuth.email} · na banda desde {formatDateLong(userAuth.createdAt)}

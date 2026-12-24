@@ -35,6 +35,19 @@ describe('route loaders', () => {
     });
   });
 
+  test('reuse a fresh session instead of asking the API on every navigation', async () => {
+    let sessionRequests = 0;
+    answerSessionWith(() => {
+      sessionRequests += 1;
+      return HttpResponse.json(buildUser());
+    });
+
+    await createAuthLoader()(loaderArgs('/checkout'));
+    await createAuthLoader()(loaderArgs('/checkout?passo=pagamento'));
+
+    expect(sessionRequests).toBe(1);
+  });
+
   test('keep signed-in users out of the login and sign-up pages', async () => {
     answerSessionWith(() => HttpResponse.json(buildUser()));
     expect(redirectTarget(await guestLoader())).toBe('/perfil');
