@@ -32,6 +32,9 @@ const isFormField = (field: string): field is FieldPath<InstrumentFormInput> =>
 
 /** Creates or edits an instrument. After creating, it opens the edit page to add photos. */
 export const InstrumentForm = ({ instrument }: InstrumentFormProps) => {
+  // reset() only works if register() runs on every render, which the React Compiler would skip.
+  'use no memo';
+
   const navigate = useNavigate();
   const createInstrument = useCreateInstrument();
   const updateInstrument = useUpdateInstrument();

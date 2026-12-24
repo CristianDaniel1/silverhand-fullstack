@@ -15,6 +15,9 @@ interface AddressFormProps {
 
 /** Default delivery address; the CEP fills the street through ViaCEP. */
 export const AddressForm = ({ user }: AddressFormProps) => {
+  // reset() only works if register() runs on every render, which the React Compiler would skip.
+  'use no memo';
+
   const { mutate: updateUser, isPending } = useUpdateUser();
   const {
     register,

@@ -12,6 +12,9 @@ interface PersonalDataFormProps {
 }
 
 export const PersonalDataForm = ({ user }: PersonalDataFormProps) => {
+  // reset() only works if register() runs on every render, which the React Compiler would skip.
+  'use no memo';
+
   const { mutate: updateUser, isPending } = useUpdateUser();
   const {
     register,

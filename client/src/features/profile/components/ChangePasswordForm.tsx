@@ -13,6 +13,9 @@ interface ChangePasswordFormProps {
 
 /** New password, confirmed with the current one. */
 export const ChangePasswordForm = ({ userId }: ChangePasswordFormProps) => {
+  // reset() only works if register() runs on every render, which the React Compiler would skip.
+  'use no memo';
+
   const { mutate: changePassword, isPending } = useChangePassword();
   const {
     register,

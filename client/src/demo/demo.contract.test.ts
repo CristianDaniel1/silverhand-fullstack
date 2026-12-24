@@ -58,15 +58,20 @@ const SHIPPING = {
 const APPROVED_CARD = {
   number: '4242424242424242',
   holderName: 'FA DO JOHNNY',
-  expiry: '12/30',
+  expiry: '12/40',
   cvv: '123',
+};
+
+/** The first item, failing the test when the demo answers an empty list. */
+const firstOf = <Item>(items: Item[]): Item => {
+  const [first] = items;
+  if (!first) throw new Error('The demo answered an empty list');
+  return first;
 };
 
 const putInCart = async () => {
   const { items } = await fetchInstruments({ page: 1, limit: 1 });
-  const [instrument] = items;
-  if (!instrument) throw new Error('The demo seed has no instruments');
-  return addToCart({ instrumentId: instrument.id, quantity: 1 });
+  return addToCart({ instrumentId: firstOf(items).id, quantity: 1 });
 };
 
 describe('demo API contract', () => {
@@ -78,9 +83,7 @@ describe('demo API contract', () => {
 
   test('catalog and session', async () => {
     const page = await fetchInstruments({ page: 1, category: 'guitarra' });
-    const [first] = page.items;
-    expect(first).toBeDefined();
-    if (!first) return;
+    const first = firstOf(page.items);
 
     await expect(fetchInstrument(first.slug)).resolves.toMatchObject({ id: first.id });
     await expect(fetchCatalogFacets()).resolves.toBeDefined();
@@ -144,23 +147,19 @@ describe('demo API contract', () => {
     await expect(fetchAdminSummary()).resolves.toBeDefined();
 
     const orders = await fetchStoreOrders({ status: 'PAID' });
-    const [paid] = orders.items;
-    expect(paid).toBeDefined();
-    if (paid) {
-      await expect(
-        updateOrderStatus({ orderId: paid.id, status: 'SHIPPED' }),
-      ).resolves.toMatchObject({ status: 'SHIPPED' });
-    }
+    const paid = firstOf(orders.items);
+    await expect(updateOrderStatus({ orderId: paid.id, status: 'SHIPPED' })).resolves.toMatchObject(
+      { status: 'SHIPPED' },
+    );
 
     const instruments = await fetchAdminInstruments({ archived: 'include', page: 1 });
-    const withImages = instruments.items.find((instrument) => instrument.images.length > 0);
-    const image = withImages?.images[0];
-    expect(image).toBeDefined();
-    if (withImages && image) {
-      await expect(
-        removeInstrumentImage({ instrumentId: withImages.id, imageId: image.id }),
-      ).resolves.toBeDefined();
-    }
+    const withImages = firstOf(
+      instruments.items.filter((instrument) => instrument.images.length > 0),
+    );
+    const image = firstOf(withImages.images);
+    await expect(
+      removeInstrumentImage({ instrumentId: withImages.id, imageId: image.id }),
+    ).resolves.toBeDefined();
 
     const created = await createInstrument({
       name: 'Arasaka Killer',
@@ -182,19 +181,15 @@ describe('demo API contract', () => {
     await expect(restoreInstrument(created.id)).resolves.toMatchObject({ archived: false });
 
     const users = await fetchUsers({ page: 1 });
-    const customer = users.items.find((user) => user.role === 'USER_ROLE');
-    expect(customer).toBeDefined();
-    if (customer) {
-      await expect(
-        changeUserRole({ userId: customer.id, role: 'ADMIN_ROLE' }),
-      ).resolves.toMatchObject({ role: 'ADMIN_ROLE' });
-    }
+    const customer = firstOf(users.items.filter((user) => user.role === 'USER_ROLE'));
+    await expect(
+      changeUserRole({ userId: customer.id, role: 'ADMIN_ROLE' }),
+    ).resolves.toMatchObject({ role: 'ADMIN_ROLE' });
   });
 
   test('reviews: public list, purchase check and the own review', async () => {
     const { items } = await fetchInstruments({ page: 1, limit: 1 });
-    const [instrument] = items;
-    if (!instrument) throw new Error('The demo seed has no instruments');
+    const instrument = firstOf(items);
 
     const page = await fetchInstrumentReviews({ instrumentId: instrument.id, page: 1 });
     expect(page.summary.count).toBe(instrument.rating.count);

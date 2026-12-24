@@ -1,10 +1,10 @@
+import { randomUUID } from 'node:crypto';
 import { APPROVED_TEST_CARD, E2E_API_URL } from './fixtures/e2e.constants';
 import { expect, test } from './fixtures/admin.fixture';
 
 test.describe('admin panel', () => {
   test('an admin registers an instrument and the store shows it', async ({ adminPage }) => {
-    // Unique per run, so repeated runs on the same database do not clash on the name.
-    const name = `Guitarra Teste E2E ${Date.now()}`;
+    const name = `Guitarra Teste E2E ${randomUUID()}`;
 
     await test.step('open the new instrument form from the panel', async () => {
       await adminPage.goto('/admin');

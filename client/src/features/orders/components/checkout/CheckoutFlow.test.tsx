@@ -91,7 +91,7 @@ describe('CheckoutFlow', () => {
 
     await userEvent.type(screen.getByLabelText('Número do cartão'), '4242424242424242');
     await userEvent.type(screen.getByLabelText('Nome impresso no cartão'), 'CRISTIAN DANIEL');
-    await userEvent.type(screen.getByLabelText('Validade'), '1230');
+    await userEvent.type(screen.getByLabelText('Validade'), '1240');
     await userEvent.type(screen.getByLabelText('CVV'), '123');
     await userEvent.selectOptions(screen.getByLabelText('Parcelas'), '3');
     await userEvent.click(screen.getByRole('button', { name: 'Revisar pedido' }));
@@ -110,7 +110,7 @@ describe('CheckoutFlow', () => {
         card: {
           number: '4242 4242 4242 4242',
           holderName: 'CRISTIAN DANIEL',
-          expiry: '12/30',
+          expiry: '12/40',
           cvv: '123',
         },
         installments: 3,

@@ -1,3 +1,4 @@
+import { randomInt, randomUUID } from 'node:crypto';
 import { test as base, expect } from '@playwright/test';
 import { E2E_API_URL } from './e2e.constants';
 
@@ -7,26 +8,25 @@ export interface Customer {
   password: string;
 }
 
-/** Eleven digits that differ between runs and workers (the API wants a unique CPF). */
-const uniqueCpf = (seed: number) => String(seed).slice(-11).padStart(11, '7');
+/** Eleven random digits (the API wants a unique CPF per account). */
+const randomCpf = () => Array.from({ length: 11 }, () => randomInt(10)).join('');
 
 /**
  * `customer`: a new account created through the API before each test, so every test starts
  * signed out with an empty cart and no orders, whatever the other tests did.
  */
 export const test = base.extend<{ customer: Customer }>({
-  customer: async ({ request }, use, testInfo) => {
-    const seed = Date.now() * 10 + testInfo.workerIndex;
+  customer: async ({ request }, use) => {
     const customer: Customer = {
       name: 'Fã do Johnny',
-      email: `fa.${seed}@silverhand.test`,
+      email: `fa.${randomUUID()}@silverhand.test`,
       password: 'samurai2077',
     };
 
     const response = await request.post(`${E2E_API_URL}/auth/register`, {
       data: {
         ...customer,
-        cpf: uniqueCpf(seed),
+        cpf: randomCpf(),
         zipCode: '01311000',
         address: 'Avenida Paulista, 1000, Bela Vista, São Paulo - SP',
       },

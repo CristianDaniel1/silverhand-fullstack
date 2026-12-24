@@ -102,6 +102,30 @@ describe('InstrumentForm', () => {
     );
   });
 
+  test('undoes the changes, specs included, and keeps working afterwards', async () => {
+    let sentBody: unknown;
+    const instrument = buildInstrument({ specs: { Corpo: 'Amieiro' } });
+    server.use(
+      http.put(`${API_URL}/instruments/${instrument.id}`, async ({ request }) => {
+        sentBody = await request.json();
+        return HttpResponse.json(instrument);
+      }),
+    );
+    renderWithProviders(<InstrumentForm instrument={instrument} />);
+
+    await userEvent.type(screen.getByLabelText('Marca'), ' Japan');
+    await userEvent.type(screen.getByLabelText('Valor 1'), ' claro');
+    await userEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(screen.getByLabelText('Marca')).toHaveValue('Fender');
+    expect(screen.getByLabelText('Valor 1')).toHaveValue('Amieiro');
+
+    await userEvent.type(screen.getByLabelText('Valor 1'), ' maciço');
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    await waitFor(() =>
+      expect(sentBody).toMatchObject({ brand: 'Fender', specs: { Corpo: 'Amieiro maciço' } }),
+    );
+  });
+
   test('edits an instrument, starting from its saved values', async () => {
     let sentBody: unknown;
     const instrument = buildInstrument({ specs: { Corpo: 'Amieiro' }, description: 'Clássica.' });

@@ -25,6 +25,7 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "playwright.demo.config.ts",
+    "scripts",
     "e2e",
     "e2e-demo"
   ]
