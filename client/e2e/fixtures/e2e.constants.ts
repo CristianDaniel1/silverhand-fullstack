@@ -7,6 +7,15 @@ export const E2E_API_URL = 'http://localhost:3100/api/v1';
  */
 export const SEED_ADMIN = { email: 'ana.carolina@email.com', password: 'SenhaSegura123!' };
 
+/**
+ * A guitar of the seed. Tests name it instead of taking "the first one", and create instruments
+ * in other categories, so tests running in parallel never change which guitar they get.
+ */
+export const SEED_GUITAR = {
+  name: 'Guitarra Fender Stratocaster Player II - Aged Cherry Burst',
+  slug: 'guitarra-fender-stratocaster-player-ii-aged-cherry-burst',
+};
+
 /** Test card the fake payment gateway approves. */
 export const APPROVED_TEST_CARD = {
   number: '4242 4242 4242 4242',

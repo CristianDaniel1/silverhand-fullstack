@@ -37,6 +37,9 @@ interface StoredDemo {
   reviews: { instrumentId: number; comment: string | null }[];
 }
 
+/** What the tests need to open the first instrument of the demo. */
+type LayoutInstrument = Pick<StoredInstrument, 'id' | 'slug' | 'name'>;
+
 interface LayoutDataOptions {
   storageKey: string;
   orderId: string;
@@ -44,7 +47,7 @@ interface LayoutDataOptions {
 }
 
 /** Runs in the browser: fills the saved demo with a cart, an order and a review to lay out. */
-const fillDemo = ({ storageKey, orderId, textLength }: LayoutDataOptions): string => {
+const fillDemo = ({ storageKey, orderId, textLength }: LayoutDataOptions): LayoutInstrument => {
   const demo = JSON.parse(localStorage.getItem(storageKey) ?? '{}') as StoredDemo;
   const [account] = demo.users;
   const [instrument] = demo.instruments;
@@ -121,25 +124,30 @@ const fillDemo = ({ storageKey, orderId, textLength }: LayoutDataOptions): strin
   } as StoredDemo['reviews'][number]);
 
   localStorage.setItem(storageKey, JSON.stringify(demo));
-  return instrument.slug;
+  return { id: instrument.id, slug: instrument.slug, name: instrument.name };
 };
 
 /**
  * Leaves the demo with a cart, an order and a review of the signed-in account.
  *
- * @returns The slug of the first instrument, whose page shows every section.
+ * @returns The first instrument, whose page shows every section.
  */
-export const prepareLayoutData = async (page: Page, textLength: TextLength): Promise<string> => {
+export const prepareLayoutData = async (
+  page: Page,
+  textLength: TextLength,
+): Promise<LayoutInstrument> => {
   await page.goto('/');
   await expect(page.getByRole('button', { name: /^(Fã|Minha conta)$/ })).toBeAttached();
   await expect(page.getByRole('button', { name: /^Adicionar / }).first()).toBeVisible();
+  // The demo is first saved when the store asks for the cart, maybe after the page is up.
+  await page.waitForFunction((key) => localStorage.getItem(key) !== null, DEMO_STORAGE_KEY);
 
-  const slug = await page.evaluate(fillDemo, {
+  const instrument = await page.evaluate(fillDemo, {
     storageKey: DEMO_STORAGE_KEY,
     orderId: LAYOUT_ORDER_ID,
     textLength,
   });
   await page.reload();
   await expect(page.getByRole('button', { name: 'Abrir carrinho, 12 itens' })).toBeVisible();
-  return slug;
+  return instrument;
 };

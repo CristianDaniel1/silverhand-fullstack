@@ -45,6 +45,8 @@ export default defineConfig({
         API_PUBLIC_URL: `http://localhost:${API_PORT}`,
         ACCEPTED_ORIGINS: WEB_URL,
         LOG_LEVEL: 'warn',
+        // Every test signs in from the same address, which would hit the limit of 20 per 15 min.
+        RATE_LIMIT_ENABLED: 'false',
       },
     },
     {

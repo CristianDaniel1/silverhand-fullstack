@@ -31,7 +31,7 @@ export const test = base.extend<{ customer: Customer }>({
         address: 'Avenida Paulista, 1000, Bela Vista, São Paulo - SP',
       },
     });
-    expect(response.ok(), await response.text()).toBe(true);
+    await expect(response).toBeOK();
 
     await use(customer);
   },

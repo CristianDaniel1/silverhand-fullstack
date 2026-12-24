@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { APPROVED_TEST_CARD, E2E_API_URL } from './fixtures/e2e.constants';
 import { expect, test } from './fixtures/admin.fixture';
+import { addSeedGuitarToCart } from './fixtures/cart';
 
 test.describe('admin panel', () => {
   test('an admin registers an instrument and the store shows it', async ({ adminPage }) => {
-    const name = `Guitarra Teste E2E ${randomUUID()}`;
+    const name = `Contrabaixo Teste E2E ${randomUUID()}`;
 
     await test.step('open the new instrument form from the panel', async () => {
       await adminPage.goto('/admin');
@@ -19,7 +20,7 @@ test.describe('admin panel', () => {
     await test.step('fill and save the instrument', async () => {
       await adminPage.getByLabel('Nome', { exact: true }).fill(name);
       await adminPage.getByLabel('Marca').fill('SilverHand');
-      await adminPage.getByLabel('Categoria').selectOption('GUITARRA');
+      await adminPage.getByLabel('Categoria').selectOption('CONTRABAIXO');
       await adminPage.getByLabel('Preço (R$)').fill('2077');
       await adminPage.getByLabel('Estoque').fill('5');
       await adminPage.getByLabel('Nome 1').fill('Corpo');
@@ -49,22 +50,12 @@ test.describe('admin panel', () => {
 
     await test.step('the customer buys a guitar with an approved card', async () => {
       // `request` is still signed in as the customer the fixture registered.
-      const catalog = await request.get(`${E2E_API_URL}/instruments`, {
-        params: { category: 'guitarra', limit: 1 },
-      });
-      const { items } = (await catalog.json()) as { items: { id: number }[] };
-      const guitar = items[0];
-      expect(guitar, 'the seed has guitars').toBeDefined();
-
-      const addToCart = await request.post(`${E2E_API_URL}/cart/items`, {
-        data: { instrumentId: guitar?.id, quantity: 1 },
-      });
-      expect(addToCart.ok(), await addToCart.text()).toBe(true);
+      await addSeedGuitarToCart(request);
 
       const order = await request.post(`${E2E_API_URL}/orders`, {
         data: { paymentMethod: 'CARD', card: APPROVED_TEST_CARD },
       });
-      expect(order.ok(), await order.text()).toBe(true);
+      await expect(order).toBeOK();
       orderId = ((await order.json()) as { id: string }).id;
     });
 
@@ -80,9 +71,10 @@ test.describe('admin panel', () => {
     await test.step('the customer sees the order on the way', async () => {
       const customerContext = await browser.newContext();
       const customerPage = await customerContext.newPage();
-      await customerPage.request.post(`${E2E_API_URL}/auth/login`, {
+      const login = await customerPage.request.post(`${E2E_API_URL}/auth/login`, {
         data: { email: customer.email, password: customer.password },
       });
+      await expect(login).toBeOK();
 
       await customerPage.goto(`/pedidos/${orderId}`);
       const timeline = customerPage.getByRole('list', { name: 'Andamento do pedido' });

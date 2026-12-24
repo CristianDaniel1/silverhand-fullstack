@@ -54,9 +54,10 @@ test.describe('store behavior', () => {
     await page.keyboard.press('Tab');
     const skipLink = page.getByRole('link', { name: 'Pular para o conteúdo' });
     await expect(skipLink).toBeFocused();
-    await expect(skipLink).toHaveAttribute(
-      'href',
-      `#${await page.getByRole('main').getAttribute('id')}`,
-    );
+    await page.keyboard.press('Enter');
+
+    // The next Tab goes on from the content, past the header and the panel's menu.
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('main').locator(':focus')).toBeVisible();
   });
 });

@@ -42,9 +42,12 @@ jobs:
       # Docker services and .env files; the e2e API recreates its own database (silverhand_e2e)
       - run: pnpm setup
       - run: pnpm --filter @silverhand/web exec playwright install --with-deps chromium
-      - run: pnpm e2e
-      # The published demo: the static build with the mock API, no server
-      - run: pnpm e2e:demo
+      - id: e2e
+        run: pnpm e2e
+      # The published demo: the static build with the mock API, no server. Runs even if the
+      # tests above failed, so one run shows every failure.
+      - if: ${{ !cancelled() && steps.e2e.conclusion != 'skipped' }}
+        run: pnpm e2e:demo
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@v4

@@ -231,7 +231,7 @@ export class AppContainer {
     });
 
     const authMiddleware = new AuthMiddleware(tokenService, userRepository);
-    const rateLimit = new RateLimitMiddleware(envs.NODE_ENV !== 'test');
+    const rateLimit = new RateLimitMiddleware(envs.RATE_LIMIT_ENABLED);
 
     const appRoutes = new AppRoutes(
       {

@@ -9,7 +9,7 @@ import { E2E_API_URL, SEED_ADMIN } from './e2e.constants';
 export const test = customerTest.extend<{ adminPage: Page }>({
   adminPage: async ({ page }, use) => {
     const response = await page.request.post(`${E2E_API_URL}/auth/login`, { data: SEED_ADMIN });
-    expect(response.ok(), await response.text()).toBe(true);
+    await expect(response).toBeOK();
 
     await use(page);
   },

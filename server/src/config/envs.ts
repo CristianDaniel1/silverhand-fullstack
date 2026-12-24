@@ -39,6 +39,8 @@ const envSchema = z
     /** Public URL of this API (locally stored images). */
     API_PUBLIC_URL: z.url().optional(),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
+    /** On unless turned off; the end-to-end run makes many sign-ins from one address. */
+    RATE_LIMIT_ENABLED: z.stringbool().optional(),
     ACCEPTED_ORIGINS: z
       .string()
       .optional()
@@ -94,6 +96,7 @@ export const envs = {
   ...data,
   API_PUBLIC_URL: data.API_PUBLIC_URL ?? `http://localhost:${data.PORT}`,
   LOG_LEVEL: data.LOG_LEVEL ?? (data.NODE_ENV === 'test' ? 'silent' : 'info'),
+  RATE_LIMIT_ENABLED: data.RATE_LIMIT_ENABLED ?? data.NODE_ENV !== 'test',
 };
 
 export type Envs = typeof envs;

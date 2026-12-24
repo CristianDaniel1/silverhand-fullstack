@@ -101,8 +101,16 @@ test.describe('demo mode (no API)', () => {
     await page.getByRole('button', { name: 'Entrar na conta demo' }).click();
     await expect(page).toHaveURL('/');
 
+    await page
+      .getByRole('button', { name: /^Adicionar .+ ao carrinho$/ })
+      .first()
+      .click();
+    await expect(page.getByRole('button', { name: 'Abrir carrinho, 1 itens' })).toBeVisible();
+
+    // The reset reloads the page: the account comes back signed in, with an empty cart.
     await page.getByRole('button', { name: 'Resetar demo' }).click();
-    await expect(page.getByText('Modo demo:')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Abrir carrinho', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Fã', exact: true })).toBeVisible();
   });
 
   test('a declined test card keeps the order awaiting payment', async ({ page }) => {
@@ -125,5 +133,10 @@ test.describe('demo mode (no API)', () => {
     await expect(
       page.getByRole('alert').filter({ hasText: 'O cartão final 0002 foi recusado.' }),
     ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Seu pedido' })).toBeVisible();
+    const timeline = page.getByRole('list', { name: 'Andamento do pedido' });
+    await expect(
+      timeline.getByRole('listitem').filter({ hasText: 'Aguardando o pagamento' }),
+    ).toHaveAttribute('aria-current', 'step');
   });
 });

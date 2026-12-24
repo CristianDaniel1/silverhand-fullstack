@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
+import playwright from 'eslint-plugin-playwright';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
@@ -212,6 +213,20 @@ export default tseslint.config(
     rules: clientBoundary([]),
   },
   prettier,
+  {
+    // A forgotten `await` lets a Playwright test pass without checking anything.
+    ...playwright.configs['flat/recommended'],
+    files: ['client/e2e/**/*.ts', 'client/e2e-demo/**/*.ts'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: {
+      ...playwright.configs['flat/recommended'].rules,
+      '@typescript-eslint/no-floating-promises': 'error',
+      // Some specs check through helpers.
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['checkPage'] }],
+    },
+  },
   {
     // Playwright fixtures receive a `use` callback that is not React's hook.
     files: ['client/e2e/**/*.ts'],

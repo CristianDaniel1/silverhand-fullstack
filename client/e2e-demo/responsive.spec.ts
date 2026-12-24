@@ -18,9 +18,10 @@ const expectNoSidewaysScroll = async (page: Page, screen: string) => {
   expect.soft(overflows, `${screen} is wider than the screen`).toEqual([]);
 };
 
-const checkPage = async (page: Page, path: string) => {
+/** Asks for the heading, so an error page or a redirect does not pass for the screen. */
+const checkPage = async (page: Page, path: string, heading: string | RegExp) => {
   await page.goto(path);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
   await expect(page.locator('main .animate-pulse')).toHaveCount(0);
   await expectNoSidewaysScroll(page, path);
 };
@@ -31,23 +32,27 @@ for (const textLength of TEXT_LENGTHS) {
       test.use({ viewport: { width, height: 800 }, contextOptions: { reducedMotion: 'reduce' } });
 
       test('the store fits the screen', async ({ page }) => {
-        const slug = await prepareLayoutData(page, textLength);
+        const instrument = await prepareLayoutData(page, textLength);
 
-        await checkPage(page, '/');
+        await checkPage(page, '/', /Silver/);
         await page.getByRole('button', { name: /^Abrir carrinho/ }).click();
         await expect(page.getByRole('link', { name: 'Finalizar compra' })).toBeVisible();
         await expectNoSidewaysScroll(page, 'cart drawer');
 
-        await checkPage(page, '/instrumentos');
-        await checkPage(page, `/instrumentos?q=${'stratocaster'.repeat(8)}`);
-        await checkPage(page, `/instrumentos/${slug}`);
-        await checkPage(page, '/perfil');
-        await checkPage(page, '/perfil?aba=avaliacoes');
-        await checkPage(page, `/pedidos/${LAYOUT_ORDER_ID}`);
-        await checkPage(page, '/esqueci-minha-senha');
-        await checkPage(page, '/pagina-que-nao-existe');
+        await checkPage(page, '/instrumentos', 'Todos os instrumentos');
+        await checkPage(
+          page,
+          `/instrumentos?q=${'stratocaster'.repeat(8)}`,
+          'Todos os instrumentos',
+        );
+        await checkPage(page, `/instrumentos/${instrument.slug}`, instrument.name);
+        await checkPage(page, '/perfil', /^Olá/);
+        await checkPage(page, '/perfil?aba=avaliacoes', /^Olá/);
+        await checkPage(page, `/pedidos/${LAYOUT_ORDER_ID}`, 'Seu pedido');
+        await checkPage(page, '/esqueci-minha-senha', 'Esqueceu a senha?');
+        await checkPage(page, '/pagina-que-nao-existe', 'Página não encontrada');
 
-        await checkPage(page, '/checkout');
+        await checkPage(page, '/checkout', 'Finalizar compra');
         await page.getByRole('button', { name: 'Continuar para o pagamento' }).click();
         await page.getByRole('radio', { name: /Cartão/ }).check();
         await expectNoSidewaysScroll(page, 'checkout payment');
@@ -58,14 +63,14 @@ for (const textLength of TEXT_LENGTHS) {
       });
 
       test('the admin panel fits the screen', async ({ page }) => {
-        await prepareLayoutData(page, textLength);
+        const instrument = await prepareLayoutData(page, textLength);
 
-        await checkPage(page, '/admin');
-        await checkPage(page, '/admin/pedidos');
-        await checkPage(page, `/admin/pedidos/${LAYOUT_ORDER_ID}`);
-        await checkPage(page, '/admin/usuarios');
-        await checkPage(page, '/admin/instrumentos/1');
-        await checkPage(page, '/admin/instrumentos');
+        await checkPage(page, '/admin', 'Visão geral');
+        await checkPage(page, '/admin/pedidos', 'Pedidos');
+        await checkPage(page, `/admin/pedidos/${LAYOUT_ORDER_ID}`, /^Pedido #/);
+        await checkPage(page, '/admin/usuarios', 'Usuários');
+        await checkPage(page, `/admin/instrumentos/${instrument.id}`, instrument.name);
+        await checkPage(page, '/admin/instrumentos', 'Instrumentos');
         await page.getByRole('button', { name: 'Arquivar' }).first().click();
         await expect(page.getByRole('dialog')).toBeVisible();
         await expectNoSidewaysScroll(page, 'archive dialog');

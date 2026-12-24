@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures/admin.fixture';
 import { expectNoA11yViolations } from './fixtures/axe';
-import { APPROVED_TEST_CARD, E2E_API_URL } from './fixtures/e2e.constants';
+import { addSeedGuitarToCart } from './fixtures/cart';
+import { APPROVED_TEST_CARD, E2E_API_URL, SEED_GUITAR } from './fixtures/e2e.constants';
 
 /** Opens a page and waits until its main heading is on screen before checking it. */
 const checkPage = async (page: Page, path: string, heading: string | RegExp) => {
@@ -17,13 +18,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     await checkPage(page, '/login', /Entrar|Bem-vindo|login/i);
     await checkPage(page, '/cadastro', 'Cadastro');
 
-    await page.goto('/instrumentos');
-    await page
-      .getByRole('link', { name: /^Guitarra / })
-      .first()
-      .click();
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expectNoA11yViolations(page);
+    await checkPage(page, `/instrumentos/${SEED_GUITAR.slug}`, SEED_GUITAR.name);
 
     await page.getByRole('button', { name: 'Abrir a jukebox', exact: true }).click();
     await expect(page.getByRole('region', { name: /Jukebox/ })).toBeVisible();
@@ -31,16 +26,11 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   });
 
   test('customer pages', async ({ page, customer }) => {
-    await page.request.post(`${E2E_API_URL}/auth/login`, {
+    const login = await page.request.post(`${E2E_API_URL}/auth/login`, {
       data: { email: customer.email, password: customer.password },
     });
-    const catalog = await page.request.get(`${E2E_API_URL}/instruments`, {
-      params: { limit: 1 },
-    });
-    const [instrument] = ((await catalog.json()) as { items: { id: number }[] }).items;
-    await page.request.post(`${E2E_API_URL}/cart/items`, {
-      data: { instrumentId: instrument?.id, quantity: 1 },
-    });
+    await expect(login).toBeOK();
+    await addSeedGuitarToCart(page.request);
 
     await page.goto('/');
     await page.getByRole('button', { name: /^Abrir carrinho/ }).click();
@@ -53,6 +43,7 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     const order = await page.request.post(`${E2E_API_URL}/orders`, {
       data: { paymentMethod: 'CARD', card: APPROVED_TEST_CARD },
     });
+    await expect(order).toBeOK();
     const { id: orderId } = (await order.json()) as { id: string };
     await checkPage(page, `/pedidos/${orderId}`, /Pedido/);
   });
