@@ -17,6 +17,7 @@ import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { RatingStars } from '@/shared/components/ui/RatingStars';
 import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
 import { ROUTES, instrumentRoute } from '@/shared/constants/routes.constants';
+import { isApiError } from '@/shared/lib/api-error';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { InstrumentFacts } from './components/InstrumentFacts';
 import { PurchaseConditions } from './components/PurchaseConditions';
@@ -24,13 +25,17 @@ import { PurchasePanel } from './components/PurchasePanel';
 import { instrumentFacts } from './utils/instrument-facts.utils';
 import { productJsonLd } from './utils/product-json-ld.utils';
 
-/** Product page. The route loader has already cached the instrument. */
+/**
+ * Product page. The route loader has already cached the instrument, maybe from a list: if it
+ * left the store since then, the refresh opens the "not found" page.
+ */
 export const InstrumentDetailsPage = () => {
   const { slug = '' } = useParams();
-  const { data: instrument } = useInstrument(slug);
+  const { data: instrument, error } = useInstrument(slug);
   const soldOutLine = useJohnnyLine('outOfStock');
   const { userAuth } = useAuth();
 
+  if (isApiError(error) && error.isNotFound) throw error;
   if (!instrument) return null;
 
   const category = CATALOG_CATEGORY_BY_CODE[instrument.category];

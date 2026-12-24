@@ -9,6 +9,7 @@ import { CONTENT_ID } from '../constants/layout.constants';
 import { DemoBanner } from './DemoBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { NavigationProgress } from './NavigationProgress';
 import { SkipLink } from './SkipLink';
 
 interface StoreShellProps {
@@ -23,6 +24,7 @@ export const StoreShell = ({ contentClassName, children }: StoreShellProps) => {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
+      <NavigationProgress />
       <SkipLink />
       <Header />
       <Cart isSignedIn={isSignedIn} isGuest={isError && !isSignedIn} />

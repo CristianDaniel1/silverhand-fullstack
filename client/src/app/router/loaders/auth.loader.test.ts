@@ -1,5 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test } from 'vitest';
+import { authKeys } from '@/features/auth';
+import { queryClient } from '@/shared/lib/query-client';
 import { buildUser } from '@/shared/testing/fixtures';
 import { API_URL, server } from '@/shared/testing/msw/server';
 import { createAuthLoader, guestLoader } from './auth.loader';
@@ -46,6 +48,21 @@ describe('route loaders', () => {
     await createAuthLoader()(loaderArgs('/checkout?passo=pagamento'));
 
     expect(sessionRequests).toBe(1);
+  });
+
+  test('remember a visitor until someone signs in', async () => {
+    let sessionRequests = 0;
+    answerSessionWith(() => {
+      sessionRequests += 1;
+      return visitorSession();
+    });
+
+    await guestLoader();
+    expect(await guestLoader()).toBeNull();
+    expect(sessionRequests).toBe(1);
+
+    queryClient.setQueryData(authKeys.session(), buildUser());
+    expect(redirectTarget(await guestLoader())).toBe('/perfil');
   });
 
   test('keep signed-in users out of the login and sign-up pages', async () => {

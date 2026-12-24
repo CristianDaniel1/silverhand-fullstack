@@ -5,6 +5,7 @@ import {
   INSTRUMENT_STALE_TIME_MS,
   instrumentIdFromLegacyParam,
   instrumentPath,
+  reuseListedInstrument,
 } from '@/features/catalog';
 import { ApiError, isApiError } from '@/shared/lib/api-error';
 import { queryClient } from '@/shared/lib/query-client';
@@ -25,10 +26,14 @@ const loadInstrument = async (slugOrId: string) => {
   }
 };
 
-/** Loads the instrument of the page before rendering it (and caches it for useInstrument). */
+/**
+ * Leaves the instrument of the page in the cache for useInstrument. One the store already
+ * listed opens at once (the page refreshes it if needed); any other is loaded first.
+ */
 export const instrumentLoader = async ({ params }: LoaderFunctionArgs) => {
   if (!params.slug) throw instrumentNotFound();
-  return loadInstrument(params.slug);
+  if (!reuseListedInstrument(queryClient, params.slug)) await loadInstrument(params.slug);
+  return null;
 };
 
 /** Old product links ("/instrumentos-de-cordas/nome-42") move to the slug URL. */

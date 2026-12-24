@@ -59,6 +59,7 @@
   /* Motion */
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-caret: caret 1s steps(1) infinite;
+  --animate-progress: progress 8s cubic-bezier(0.1, 0.7, 0.1, 1) both;
   --animate-rise: rise 0.4s var(--ease-snappy) backwards;
 
   --breakpoint-xs: 30rem;
@@ -67,6 +68,16 @@
 @keyframes caret {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0.1);
+  }
+
+  to {
+    transform: scaleX(0.95);
   }
 }
 
