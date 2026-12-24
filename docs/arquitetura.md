@@ -41,7 +41,7 @@ Clean Architecture, com DDD onde há regra de negócio de verdade (carrinho, ped
 
 ## Modo demo (`client/src/demo`)
 
-O build `pnpm build:demo` (`VITE_APP_MODE=demo`) inicia o MSW antes do React. O service worker intercepta as chamadas a `/api/v1` e responde como a API real, a partir de um banco em memória salvo no `localStorage`.
+O build `pnpm build:demo` (`VITE_APP_MODE=demo`) inicia o MSW antes do React. O service worker intercepta as chamadas a `/api/v1` e responde como a API real, a partir de um banco em memória salvo no `localStorage`. Onde não há service worker (alguns robôs de busca e janelas privadas), a própria página responde às chamadas.
 
 - Os componentes não sabem da demo: usam o mesmo cliente HTTP, as mesmas queries e os mesmos loaders.
 - O catálogo vem do seed do servidor (`pnpm demo:seed`).

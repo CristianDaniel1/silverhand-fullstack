@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { instrumentsData } from '../../server/src/data/seed/data.ts';
@@ -31,6 +31,14 @@ const robotsLines = [
 writeFileSync(resolve(DIST, 'robots.txt'), `${robotsLines.join('\n')}\n`);
 
 if (siteUrl) {
+  // Link previews only accept a full image address.
+  const indexPath = resolve(DIST, 'index.html');
+  const html = readFileSync(indexPath, 'utf8');
+  writeFileSync(
+    indexPath,
+    html.replace('content="/og-image.jpg"', `content="${siteUrl}/og-image.jpg"`),
+  );
+
   const instrumentPaths = instrumentsData.map(({ name }) => `/instrumentos/${createSlug(name)}`);
   const urls = [...PUBLIC_PATHS, ...instrumentPaths]
     .map((path) => `  <url><loc>${escapeXml(`${siteUrl}${path}`)}</loc></url>`)

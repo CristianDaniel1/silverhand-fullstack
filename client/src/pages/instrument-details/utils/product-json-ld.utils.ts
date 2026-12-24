@@ -1,9 +1,11 @@
+import { instrumentRoute } from '@/shared/constants/routes.constants';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
+import { absoluteUrl } from '@/shared/utils/absolute-url.utils';
+import { serializeJsonLd } from './serialize-json-ld.utils';
 
 /**
  * schema.org Product of an instrument, for search engines (price, stock, brand and,
  * when there are reviews, the average rating).
- * Serialized with "<" escaped, so a product text can never close the script tag.
  */
 export const productJsonLd = (instrument: Instrument): string => {
   const { average, count } = instrument.rating;
@@ -19,6 +21,7 @@ export const productJsonLd = (instrument: Instrument): string => {
     sku: String(instrument.id),
     offers: {
       '@type': 'Offer',
+      url: absoluteUrl(instrumentRoute(instrument.slug)),
       priceCurrency: 'BRL',
       price: instrument.price.toFixed(2),
       availability:
@@ -29,5 +32,5 @@ export const productJsonLd = (instrument: Instrument): string => {
       : undefined,
   };
 
-  return JSON.stringify(product).replace(/</g, '\\u003c');
+  return serializeJsonLd(product);
 };

@@ -4,6 +4,7 @@ import { ResetPasswordForm } from '@/features/auth/forms';
 import { AuthBackdropLayout } from '@/shared/components/layout/AuthBackdropLayout';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { EmptyState } from '@/shared/components/ui/EmptyState';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
@@ -15,7 +16,7 @@ export const ResetPasswordPage = () => {
 
   return (
     <AuthBackdropLayout johnnyLine={johnnyLine} imageSrc={johnnyImage}>
-      <title>Nova senha · SilverHand</title>
+      <PrivatePageMeta title="Nova senha" />
       {token ? (
         <ResetPasswordForm token={token} />
       ) : (

@@ -1,8 +1,10 @@
-import { SITE_URL } from '../../config/env';
-import { SITE_NAME } from '../../constants/site.constants';
+import { DEFAULT_SHARE_IMAGE, SITE_NAME } from '../../constants/site.constants';
+import { useRemoveStaticMeta } from '../../hooks/useRemoveStaticMeta';
+import { absoluteUrl } from '../../utils/absolute-url.utils';
+import { pageTitle } from '../../utils/page-title.utils';
 
 interface PublicPageMetaProps {
-  /** Page title without the store name, which is appended. */
+  /** Page title without the store name, which comes first. */
   title: string;
   description: string;
   /** Path of the canonical version of the page, such as "/instrumentos". */
@@ -11,16 +13,19 @@ interface PublicPageMetaProps {
   image?: string;
 }
 
-const absoluteUrl = (pathOrUrl: string) =>
-  pathOrUrl.startsWith('http') ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
-
 /**
  * Title, description, canonical link and Open Graph tags of a public page. React 19 moves
  * them into <head>. Filter and tracking params stay out of the canonical link, so search
  * engines index one version of each page.
  */
-export const PublicPageMeta = ({ title, description, path, image }: PublicPageMetaProps) => {
-  const fullTitle = `${title} · ${SITE_NAME}`;
+export const PublicPageMeta = ({
+  title,
+  description,
+  path,
+  image = DEFAULT_SHARE_IMAGE,
+}: PublicPageMetaProps) => {
+  useRemoveStaticMeta();
+  const fullTitle = pageTitle(title);
   const url = absoluteUrl(path);
 
   return (
@@ -30,11 +35,12 @@ export const PublicPageMeta = ({ title, description, path, image }: PublicPageMe
       <link rel="canonical" href={url} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content="website" />
+      <meta property="og:locale" content="pt_BR" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      {image && <meta property="og:image" content={absoluteUrl(image)} />}
-      <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+      <meta property="og:image" content={absoluteUrl(image)} />
+      <meta name="twitter:card" content="summary_large_image" />
     </>
   );
 };

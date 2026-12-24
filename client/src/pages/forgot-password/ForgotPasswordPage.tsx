@@ -1,6 +1,7 @@
 import johnnyImage from '@/assets/johnny.webp';
 import { ForgotPasswordForm } from '@/features/auth/forms';
 import { AuthBackdropLayout } from '@/shared/components/layout/AuthBackdropLayout';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
 export const ForgotPasswordPage = () => {
@@ -8,7 +9,7 @@ export const ForgotPasswordPage = () => {
 
   return (
     <AuthBackdropLayout johnnyLine={johnnyLine} imageSrc={johnnyImage}>
-      <title>Esqueci minha senha · SilverHand</title>
+      <PrivatePageMeta title="Esqueci minha senha" />
       <ForgotPasswordForm />
     </AuthBackdropLayout>
   );

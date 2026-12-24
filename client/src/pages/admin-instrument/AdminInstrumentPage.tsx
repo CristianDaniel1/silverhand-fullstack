@@ -8,6 +8,7 @@ import { Badge } from '@/shared/components/ui/Badge';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ADMIN_ROUTES, instrumentRoute } from '@/shared/constants/routes.constants';
 
 interface EditInstrumentProps {
@@ -31,7 +32,7 @@ const EditInstrument = ({ id }: EditInstrumentProps) => {
 
   return (
     <>
-      <title>{`${instrument.name} · Painel SilverHand`}</title>
+      <PrivatePageMeta title={instrument.name} section="Painel" />
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
           <h1 className="font-display text-3xl text-ink">{instrument.name}</h1>
@@ -68,7 +69,7 @@ export const AdminInstrumentPage = () => {
       </ButtonLink>
       {isNew && (
         <>
-          <title>Novo instrumento · Painel SilverHand</title>
+          <PrivatePageMeta title="Novo instrumento" section="Painel" />
           <h1 className="font-display text-3xl text-ink">Novo instrumento</h1>
           <p className="-mt-4 text-smoke">As fotos são adicionadas depois de cadastrar.</p>
           <InstrumentForm />

@@ -3,6 +3,7 @@ import { AdminOrderDetails, useOrder } from '@/features/orders/admin';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ADMIN_ROUTES } from '@/shared/constants/routes.constants';
 
 export const AdminOrderPage = () => {
@@ -11,7 +12,7 @@ export const AdminOrderPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <title>Pedido · Painel SilverHand</title>
+      <PrivatePageMeta title="Pedido" section="Painel" />
       <ButtonLink to={ADMIN_ROUTES.orders} variant="ghost" size="sm" className="self-start">
         ← Pedidos
       </ButtonLink>

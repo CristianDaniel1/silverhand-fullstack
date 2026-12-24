@@ -2,6 +2,7 @@ import { AdminSummaryCards, LowStockList } from '@/features/admin';
 import { RecentOrders } from '@/features/orders/admin';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ADMIN_ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
@@ -10,7 +11,7 @@ export const AdminDashboardPage = () => {
 
   return (
     <div className="flex flex-col gap-10">
-      <title>Visão geral · Painel SilverHand</title>
+      <PrivatePageMeta title="Visão geral" section="Painel" />
       <header className="flex flex-col gap-4">
         <h1 className="font-display text-3xl text-ink">Visão geral</h1>
         <JohnnyQuote line={welcomeLine} className="max-w-xl" />

@@ -2,6 +2,7 @@ import { isRouteErrorResponse, useRouteError } from 'react-router';
 import johnnyPlayingImage from '@/assets/Johnny-Silverhand-playing-guitar.webp';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { isApiError } from '@/shared/lib/api-error';
@@ -29,7 +30,7 @@ export const RouteErrorPage = () => {
 
   return (
     <StoreShell contentClassName="flex flex-col">
-      <title>{`${title} · SilverHand`}</title>
+      <PrivatePageMeta title={title} />
       <main className="relative isolate flex flex-1 items-end overflow-hidden bg-ink">
         <img
           src={johnnyPlayingImage}

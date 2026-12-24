@@ -6,6 +6,7 @@ import { EmptyState } from '@/shared/components/ui/EmptyState';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 
@@ -70,7 +71,7 @@ export const CheckoutPage = () => {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <title>Finalizar compra · SilverHand</title>
+      <PrivatePageMeta title="Finalizar compra" />
       <h1 className="mb-8 font-display text-display text-ink">Finalizar compra</h1>
       {renderContent()}
     </main>

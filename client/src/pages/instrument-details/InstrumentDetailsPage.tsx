@@ -23,6 +23,7 @@ import { InstrumentFacts } from './components/InstrumentFacts';
 import { PurchaseConditions } from './components/PurchaseConditions';
 import { PurchasePanel } from './components/PurchasePanel';
 import { instrumentFacts } from './utils/instrument-facts.utils';
+import { breadcrumbJsonLd } from './utils/breadcrumb-json-ld.utils';
 import { productJsonLd } from './utils/product-json-ld.utils';
 
 /**
@@ -53,6 +54,13 @@ export const InstrumentDetailsPage = () => {
         image={instrument.image ?? undefined}
       />
       <script type="application/ld+json">{productJsonLd(instrument)}</script>
+      <script type="application/ld+json">
+        {breadcrumbJsonLd([
+          { name: 'Início', path: ROUTES.home },
+          { name: CATEGORY_TITLES[category], path: catalogPath({ category }) },
+          { name: instrument.name, path: instrumentRoute(instrument.slug) },
+        ])}
+      </script>
 
       <div className="flex flex-col gap-6">
         <nav aria-label="Trilha de navegação">

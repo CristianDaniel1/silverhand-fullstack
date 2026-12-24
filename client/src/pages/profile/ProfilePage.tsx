@@ -11,6 +11,7 @@ import {
 import { AuthoredReviews } from '@/features/reviews';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Tabs } from '@/shared/components/ui/Tabs';
+import { PrivatePageMeta } from '@/shared/components/seo/PrivatePageMeta';
 import { PROFILE_TAB_PARAM } from '@/shared/constants/routes.constants';
 import { formatDateLong } from '@/shared/utils/format.utils';
 import { firstName } from '@/shared/utils/string.utils';
@@ -49,7 +50,7 @@ export const ProfilePage = () => {
       style={{ backgroundImage: `url(${profileBackgroundImage})` }}
       className="bg-ink bg-cover bg-fixed bg-center px-4 py-10 sm:px-6 lg:py-16"
     >
-      <title>Minha conta · SilverHand</title>
+      <PrivatePageMeta title="Minha conta" />
       <div className="mx-auto flex max-w-4xl animate-rise flex-col gap-10 rounded-control bg-paper p-6 shadow-2xl sm:p-10">
         <header className="flex flex-wrap items-center gap-6">
           <ProfilePicture user={userAuth} />

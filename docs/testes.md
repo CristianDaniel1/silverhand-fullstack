@@ -35,6 +35,7 @@ pnpm --filter @silverhand/web test:coverage
   - o painel admin;
   - sair, entrar pelo atalho e resetar;
   - cartão recusado;
-  - um recarregamento forçado, que pula o service worker.
+  - um recarregamento forçado, que pula o service worker;
+  - a loja funcionando sem service worker.
 
 O relatório HTML fica em `client/playwright-report` (e `playwright-report-demo`). No CI, ele é anexado quando um teste falha.
