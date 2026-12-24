@@ -10,7 +10,8 @@ export abstract class InstrumentRepository {
   abstract findById(id: number): Promise<InstrumentEntity | null>;
   abstract findBySlug(slug: string): Promise<InstrumentEntity | null>;
   abstract findFacets(): Promise<CatalogFacets>;
-  abstract existsWithName(name: string, exceptId?: number): Promise<boolean>;
+  /** Whether another instrument uses the name (ignoring case) or the slug made from it. */
+  abstract isNameTaken(name: string, slug: string, exceptId?: number): Promise<boolean>;
   abstract create(data: InstrumentData, images: NewInstrumentImage[]): Promise<InstrumentEntity>;
   abstract update(id: number, data: Partial<InstrumentData>): Promise<InstrumentEntity>;
   abstract addImage(id: number, image: NewInstrumentImage): Promise<InstrumentEntity>;

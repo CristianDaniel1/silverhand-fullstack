@@ -97,11 +97,12 @@ export class UserRepositoryImpl implements UserRepository {
     return row && UserMapper.toEntity(row);
   }
 
-  async clearResetToken(id: string): Promise<void> {
-    await this.db.user.update({
-      where: { id },
-      data: { resetTokenHash: null, resetTokenExpiresAt: null },
+  async resetPassword(tokenHash: string, passwordHash: string, now: Date): Promise<boolean> {
+    const { count } = await this.db.user.updateMany({
+      where: { resetTokenHash: tokenHash, resetTokenExpiresAt: { gt: now } },
+      data: { password: passwordHash, resetTokenHash: null, resetTokenExpiresAt: null },
     });
+    return count === 1;
   }
 
   async hasOrders(id: string): Promise<boolean> {

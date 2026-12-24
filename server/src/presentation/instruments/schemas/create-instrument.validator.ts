@@ -1,5 +1,11 @@
 import { z } from 'zod';
 import { fieldError } from '../../shared/schemas/field-error.ts';
+import {
+  MAX_PRICE,
+  MAX_STOCK,
+  MAX_STRINGS,
+  MIN_PRICE,
+} from '../constants/instrument-limits.constants.ts';
 import { CategorySchema } from './category.validator.ts';
 
 export const CreateInstrumentSchema = z
@@ -13,15 +19,20 @@ export const CreateInstrumentSchema = z
     description: z.string().nullable().optional(),
     legend: z.string().nullable().optional(),
     specs: z.record(z.string(), z.string()).nullable().optional(),
-    price: z.number(fieldError('Price is required', 'Price must be a number')).positive(),
+    price: z
+      .number(fieldError('Price is required', 'Price must be a number'))
+      .min(MIN_PRICE)
+      .max(MAX_PRICE),
     stringNum: z
       .number(fieldError('stringNum is required', 'stringNum must be a integer number'))
       .int()
-      .positive(),
+      .positive()
+      .max(MAX_STRINGS),
     stock: z
       .number(fieldError('Stock is required', 'Stock must be a integer number'))
       .int()
-      .nonnegative(),
+      .nonnegative()
+      .max(MAX_STOCK),
     category: CategorySchema,
     isFeatured: z.boolean().optional(),
     images: z.array(z.object({ url: z.url(), alt: z.string().optional() })).optional(),

@@ -23,14 +23,15 @@ export class UpdateInstrument implements UpdateInstrumentUseCase {
     if (price !== undefined) data.price = Money.fromDecimal(price);
 
     if (dto.name) {
-      const nameExists = await this.instrumentRepository.existsWithName(dto.name, id);
-      if (nameExists) {
+      const slug = InstrumentEntity.createSlug(dto.name);
+      const isNameTaken = await this.instrumentRepository.isNameTaken(dto.name, slug, id);
+      if (isNameTaken) {
         throw CustomError.conflict(
           'INSTRUMENT_EXISTS',
-          `Já existe um instrumento chamado ${dto.name}`,
+          `Já existe um instrumento com o nome ${dto.name} ou equivalente`,
         );
       }
-      data.slug = InstrumentEntity.createSlug(dto.name);
+      data.slug = slug;
     }
 
     return this.instrumentRepository.update(id, data);

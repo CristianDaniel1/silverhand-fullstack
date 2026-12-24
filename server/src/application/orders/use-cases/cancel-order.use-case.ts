@@ -20,6 +20,6 @@ export class CancelOrder implements CancelOrderUseCase {
     if (!order) throw CustomError.notFound('ORDER_NOT_FOUND', 'Pedido não encontrado');
     order.assertAccessibleBy(actor);
 
-    return this.statusService.changeStatus(order, 'CANCELED');
+    return this.statusService.changeStatus(order.id, 'CANCELED');
   }
 }

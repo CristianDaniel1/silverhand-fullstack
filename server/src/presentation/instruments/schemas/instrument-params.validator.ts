@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { idParamSchema } from '../../shared/schemas/id.schema.ts';
 import { IdNumberParamsSchema } from '../../shared/schemas/id-number.validator.ts';
 
 export const IdOrSlugParamsSchema = z.object({
@@ -9,5 +10,5 @@ export const IdOrSlugParamsSchema = z.object({
 });
 
 export const InstrumentImageParamsSchema = IdNumberParamsSchema.extend({
-  imageId: z.coerce.number().int().positive(),
+  imageId: idParamSchema('Image id'),
 });

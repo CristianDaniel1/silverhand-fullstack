@@ -1,6 +1,7 @@
 export * from './cancel-order.use-case.ts';
 export * from './confirm-pix-payment.use-case.ts';
 export * from './create-order.use-case.ts';
+export * from './expire-pending-orders.use-case.ts';
 export * from './get-order.use-case.ts';
 export * from './get-orders-of-user.use-case.ts';
 export * from './get-orders.use-case.ts';

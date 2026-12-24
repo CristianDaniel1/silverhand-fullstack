@@ -151,4 +151,62 @@ describe('Authentication', () => {
     expect(body.message).toMatch(/Se o e-mail estiver cadastrado/);
     expect(mailer.sent).toHaveLength(0);
   });
+
+  test('uses a refresh token once, even in simultaneous requests', async () => {
+    const user = await createUser();
+    const login = await request(app)
+      .post(`${API}/auth/login`)
+      .send({ email: user.email, password: DEFAULT_PASSWORD })
+      .expect(200);
+
+    const responses = await Promise.all(
+      Array.from({ length: 3 }, () =>
+        request(app).post(`${API}/auth/refresh`).set('Cookie', refreshCookie(login)),
+      ),
+    );
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([204, 401, 401]);
+    expect(await prisma.session.count({ where: { revokedAt: null } })).toBe(0);
+  });
+
+  test('uses a reset link once, even in simultaneous requests', async () => {
+    const user = await createUser();
+    await request(app)
+      .post(`${API}/auth/request-password-reset`)
+      .send({ email: user.email })
+      .expect(200);
+    const token = mailer.lastResetToken();
+
+    const responses = await Promise.all(
+      ['nova-senha-1', 'nova-senha-2'].map((newPassword) =>
+        request(app).post(`${API}/auth/reset-password`).send({ token, newPassword }),
+      ),
+    );
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([200, 400]);
+  });
+
+  test('answers the same when the reset e-mail cannot be sent', async () => {
+    const user = await createUser();
+    mailer.isDown = true;
+
+    await request(app)
+      .post(`${API}/auth/request-password-reset`)
+      .send({ email: user.email })
+      .expect(200);
+  });
+
+  test('refuses duplicated accounts registered at the same time', async () => {
+    const responses = await Promise.all(
+      Array.from({ length: 3 }, () => request(app).post(`${API}/auth/register`).send(registration)),
+    );
+    expect(responses.map(({ status }) => status).sort()).toEqual([201, 409, 409]);
+  });
+
+  test('refuses passwords longer than bcrypt can tell apart', async () => {
+    await request(app)
+      .post(`${API}/auth/register`)
+      .send({ ...registration, password: 'ã'.repeat(37) })
+      .expect(422);
+  });
 });

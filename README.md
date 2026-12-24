@@ -100,10 +100,10 @@ A demo é gerada com `pnpm build:demo`. O código dela fica em `client/src/demo`
 
 ## Regras de negócio
 
-- **Estoque:** o carrinho respeita o estoque (até 10 unidades por instrumento). O pedido reserva as unidades numa transação, então duas compras simultâneas nunca vendem a mesma última unidade.
+- **Estoque:** o carrinho respeita o estoque (até 10 unidades por instrumento). O pedido reserva as unidades numa transação, então duas compras simultâneas nunca vendem a mesma última unidade. Enviar o checkout duas vezes cria um pedido só.
 - **Preço:** 10% de desconto no Pix; frete grátis a partir de R$ 3.000 (abaixo disso, valor por região do CEP); cartão em até 10x sem juros, com parcela mínima de R$ 100. Os valores são calculados em centavos no domínio.
 - **Avaliação:** só avalia quem tem um pedido pago, enviado ou entregue com o instrumento; cada cliente tem uma avaliação por instrumento (enviar de novo edita). A média e a contagem ficam guardadas no instrumento e são recalculadas na mesma transação que grava a avaliação.
-- **Pedido:** `PENDING_PAYMENT` → `PAID` → `SHIPPED` → `DELIVERED`. Pedidos aguardando pagamento podem ser cancelados e os pagos podem ser reembolsados; nos dois casos o estoque volta.
+- **Pedido:** `PENDING_PAYMENT` → `PAID` → `SHIPPED` → `DELIVERED`. Pedidos aguardando pagamento podem ser cancelados e os pagos podem ser reembolsados; nos dois casos o estoque volta. Um pedido sem pagamento é cancelado sozinho depois de 24 horas.
 - **Pagamento simulado:** o Pix gera um código fictício confirmado por uma rota de simulação. No cartão, `4242 4242 4242 4242` é aprovado e `4000 0000 0000 0002` é recusado.
 - **Sessão:** token de acesso de 15 minutos e refresh token rotativo de 30 dias em cookies `httpOnly`. Reutilizar um refresh token antigo encerra todas as sessões da conta.
 

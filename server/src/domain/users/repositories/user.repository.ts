@@ -25,7 +25,12 @@ export abstract class UserRepository {
   abstract setResetToken(id: string, tokenHash: string, expiresAt: Date): Promise<void>;
   /** Finds the user owning a valid (unexpired) reset token. */
   abstract findByResetToken(tokenHash: string, now: Date): Promise<UserEntity | null>;
-  abstract clearResetToken(id: string): Promise<void>;
+  /**
+   * Sets the password and uses up the reset token in one step, so a token works only once.
+   *
+   * @returns Whether the token was still valid.
+   */
+  abstract resetPassword(tokenHash: string, passwordHash: string, now: Date): Promise<boolean>;
   abstract hasOrders(id: string): Promise<boolean>;
   abstract delete(id: string): Promise<void>;
 }

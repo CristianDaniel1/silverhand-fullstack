@@ -55,6 +55,21 @@ export class OrderRepositoryImpl implements OrderRepository {
     return row && OrderMapper.toEntity(row);
   }
 
+  async findByIdForUpdate(id: string): Promise<OrderEntity | null> {
+    await this.db.$queryRaw`SELECT id FROM orders WHERE id = ${id}::uuid FOR UPDATE`;
+    return this.findById(id);
+  }
+
+  async findIdsAwaitingPaymentSince(placedBefore: Date, limit: number): Promise<string[]> {
+    const rows = await this.db.order.findMany({
+      where: { status: 'PENDING_PAYMENT', orderedAt: { lt: placedBefore } },
+      select: { id: true },
+      orderBy: { orderedAt: 'asc' },
+      take: limit,
+    });
+    return rows.map((row) => row.id);
+  }
+
   async findMany(filters: OrderFilters): Promise<Page<OrderEntity>> {
     const where = {
       ...(filters.status && { status: filters.status }),

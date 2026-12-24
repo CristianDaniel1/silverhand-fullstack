@@ -22,7 +22,9 @@ import { FakePaymentGatewayAdapter } from '../infrastructure/adapters/fake-payme
 import { JwtAdapter } from '../infrastructure/adapters/jwt.adapter.ts';
 import { LocalStorageAdapter } from '../infrastructure/adapters/local-storage.adapter.ts';
 import { NodemailerAdapter } from '../infrastructure/adapters/nodemailer.adapter.ts';
+import { PinoErrorReporterAdapter } from '../infrastructure/adapters/pino-error-reporter.adapter.ts';
 import { SystemClockAdapter } from '../infrastructure/adapters/system-clock.adapter.ts';
+import { ExpirePendingOrdersJob } from '../infrastructure/jobs/expire-pending-orders.job.ts';
 import { CartRepositoryImpl } from '../infrastructure/repositories/cart.repository.impl.ts';
 import { InstrumentRepositoryImpl } from '../infrastructure/repositories/instrument.repository.impl.ts';
 import { OrderRepositoryImpl } from '../infrastructure/repositories/order.repository.impl.ts';
@@ -61,6 +63,8 @@ export class AppContainer {
   readonly logger: Logger;
   readonly prisma: PrismaClient;
   readonly server: Server;
+  readonly expirePendingOrders: orderUseCases.ExpirePendingOrdersUseCase;
+  readonly expirePendingOrdersJob: ExpirePendingOrdersJob;
 
   constructor(
     private readonly envs: Envs,
@@ -73,6 +77,7 @@ export class AppContainer {
     this.prisma = PostgresDatabase.createClient(envs.POSTGRES_URL);
 
     const clock = overrides.clock ?? new SystemClockAdapter();
+    const errorReporter = new PinoErrorReporterAdapter(this.logger);
     const tokenService = new JwtAdapter(envs.JWT_SEED);
     const passwordHasher = new BcryptAdapter();
     const emailService =
@@ -97,13 +102,19 @@ export class AppContainer {
 
     const sessionIssuer = new SessionIssuerService(sessionRepository, tokenService, clock);
     const pricingService = new OrderPricingService();
-    const paymentService = new OrderPaymentService(
-      paymentGateway,
+    const paymentService = new OrderPaymentService(paymentGateway, unitOfWork, clock);
+    const statusService = new OrderStatusService(paymentGateway, unitOfWork, clock);
+
+    this.expirePendingOrders = new orderUseCases.ExpirePendingOrders(
       orderRepository,
-      unitOfWork,
+      statusService,
+      errorReporter,
       clock,
     );
-    const statusService = new OrderStatusService(paymentGateway, unitOfWork, clock);
+    this.expirePendingOrdersJob = new ExpirePendingOrdersJob(
+      this.expirePendingOrders,
+      errorReporter,
+    );
 
     const authController = new AuthController(
       {
@@ -113,6 +124,7 @@ export class AppContainer {
           sessionRepository,
           tokenService,
           sessionIssuer,
+          unitOfWork,
           clock,
         ),
         logoutUser: new authUseCases.LogoutUser(sessionRepository, tokenService, clock),
@@ -121,12 +133,13 @@ export class AppContainer {
           tokenService,
           emailService,
           new ResetPasswordEmailHtmlTemplate(),
+          errorReporter,
           clock,
           `${envs.APP_URL}/reset-senha`,
         ),
         resetPassword: new authUseCases.ResetPassword(
           userRepository,
-          sessionRepository,
+          unitOfWork,
           tokenService,
           passwordHasher,
           clock,
@@ -171,26 +184,31 @@ export class AppContainer {
 
     const cartsController = new CartsController({
       getCart: new cartUseCases.GetCart(cartRepository),
-      addToCart: new cartUseCases.AddToCart(cartRepository, instrumentRepository),
-      updateCartItem: new cartUseCases.UpdateCartItem(cartRepository),
+      addToCart: new cartUseCases.AddToCart(unitOfWork),
+      updateCartItem: new cartUseCases.UpdateCartItem(unitOfWork),
       deleteCartItem: new cartUseCases.DeleteCartItem(cartRepository),
       clearCart: new cartUseCases.ClearCart(cartRepository),
     });
 
     const ordersController = new OrdersController({
       quoteOrder: new orderUseCases.QuoteOrder(cartRepository, pricingService),
-      createOrder: new orderUseCases.CreateOrder(unitOfWork, pricingService, paymentService),
+      createOrder: new orderUseCases.CreateOrder(
+        unitOfWork,
+        pricingService,
+        paymentService,
+        errorReporter,
+      ),
       getOrdersOfUser: new orderUseCases.GetOrdersOfUser(orderRepository),
       getOrders: new orderUseCases.GetOrders(orderRepository),
       getOrder: new orderUseCases.GetOrder(orderRepository),
-      confirmPixPayment: new orderUseCases.ConfirmPixPayment(orderRepository, unitOfWork, clock),
+      confirmPixPayment: new orderUseCases.ConfirmPixPayment(unitOfWork, clock),
       payOrderWithCard: new orderUseCases.PayOrderWithCard(
         orderRepository,
         pricingService,
         paymentService,
       ),
       cancelOrder: new orderUseCases.CancelOrder(orderRepository, statusService),
-      updateOrderStatus: new orderUseCases.UpdateOrderStatus(orderRepository, statusService),
+      updateOrderStatus: new orderUseCases.UpdateOrderStatus(statusService),
     });
 
     const reviewsController = new ReviewsController({

@@ -12,11 +12,16 @@ export class SessionIssuerService {
     private readonly clock: Clock,
   ) {}
 
-  async issue(userId: string, userAgent?: string): Promise<IssuedTokensDto> {
+  /** @param sessionRepository - Bound to a transaction, when the session is part of one. */
+  async issue(
+    userId: string,
+    userAgent?: string,
+    sessionRepository: SessionRepository = this.sessionRepository,
+  ): Promise<IssuedTokensDto> {
     const refreshToken = this.tokenService.generateOpaqueToken();
     const refreshTokenExpiresAt = new Date(this.clock.now().getTime() + REFRESH_TOKEN_TTL_MS);
 
-    await this.sessionRepository.create({
+    await sessionRepository.create({
       userId,
       tokenHash: this.tokenService.hashToken(refreshToken),
       expiresAt: refreshTokenExpiresAt,

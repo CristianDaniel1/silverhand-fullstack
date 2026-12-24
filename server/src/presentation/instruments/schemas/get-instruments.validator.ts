@@ -6,9 +6,11 @@ import {
 import { PaginationQuerySchema } from '../../shared/schemas/pagination.validator.ts';
 import { CategorySchema } from './category.validator.ts';
 
+import { MAX_STRINGS } from '../constants/instrument-limits.constants.ts';
+
 export const GetInstrumentsQuerySchema = PaginationQuerySchema.extend({
   category: CategorySchema.optional(),
-  stringNum: z.coerce.number().int().positive().optional(),
+  stringNum: z.coerce.number().int().positive().max(MAX_STRINGS).optional(),
   brand: z.string().trim().min(1).optional(),
   search: z.string().trim().min(1).optional(),
   minPrice: z.coerce

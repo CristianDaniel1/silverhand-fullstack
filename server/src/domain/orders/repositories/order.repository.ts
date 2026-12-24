@@ -9,6 +9,10 @@ import type { OrderFilters } from '../interfaces/order-filters.interface.ts';
 export abstract class OrderRepository {
   abstract create(order: NewOrder): Promise<OrderEntity>;
   abstract findById(id: string): Promise<OrderEntity | null>;
+  /** Like findById, but locks the order until the transaction ends. Only for units of work. */
+  abstract findByIdForUpdate(id: string): Promise<OrderEntity | null>;
+  /** Ids of the orders still awaiting payment that were placed before a date, oldest first. */
+  abstract findIdsAwaitingPaymentSince(placedBefore: Date, limit: number): Promise<string[]>;
   abstract findMany(filters: OrderFilters): Promise<Page<OrderEntity>>;
   /** How many orders are in each status (statuses without orders count 0). */
   abstract countByStatus(): Promise<Record<OrderStatus, number>>;

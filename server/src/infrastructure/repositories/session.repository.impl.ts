@@ -17,8 +17,12 @@ export class SessionRepositoryImpl implements SessionRepository {
     return row && SessionMapper.toEntity(row);
   }
 
-  async revoke(id: string, at: Date): Promise<void> {
-    await this.db.session.update({ where: { id }, data: { revokedAt: at } });
+  async revoke(id: string, at: Date): Promise<boolean> {
+    const { count } = await this.db.session.updateMany({
+      where: { id, revokedAt: null },
+      data: { revokedAt: at },
+    });
+    return count === 1;
   }
 
   async revokeAllForUser(userId: string, at: Date): Promise<void> {

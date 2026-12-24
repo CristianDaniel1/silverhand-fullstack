@@ -9,13 +9,18 @@ export class CartRepositoryImpl implements CartRepository {
   constructor(private readonly db: PrismaDb) {}
 
   async getOrCreate(userId: string): Promise<CartEntity> {
-    const row = await this.db.cart.upsert({
-      where: { userId },
-      create: { userId },
-      update: {},
-      include: CART_INCLUDE,
-    });
+    const cart = await this.findByUserId(userId);
+    if (cart) return cart;
+
+    await this.createIfMissing(userId);
+    const row = await this.db.cart.findUniqueOrThrow({ where: { userId }, include: CART_INCLUDE });
     return CartMapper.toEntity(row);
+  }
+
+  async getOrCreateForUpdate(userId: string): Promise<CartEntity> {
+    await this.createIfMissing(userId);
+    await this.db.$queryRaw`SELECT id FROM carts WHERE user_id = ${userId}::uuid FOR UPDATE`;
+    return this.getOrCreate(userId);
   }
 
   async findByUserId(userId: string): Promise<CartEntity | null> {
@@ -39,5 +44,10 @@ export class CartRepositoryImpl implements CartRepository {
 
   async clear(cartId: number): Promise<void> {
     await this.db.cartItem.deleteMany({ where: { cartId } });
+  }
+
+  /** Concurrent first accesses may both try to create the cart; the second one is a no-op. */
+  private async createIfMissing(userId: string): Promise<void> {
+    await this.db.cart.createMany({ data: { userId }, skipDuplicates: true });
   }
 }

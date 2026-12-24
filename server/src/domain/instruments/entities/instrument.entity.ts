@@ -48,16 +48,20 @@ export class InstrumentEntity {
 
   /**
    * Builds a URL slug from a name: lowercase, without accents, words joined by hyphens.
+   * It needs a letter: an empty slug has no page and a numeric one would be read as an id.
    *
    * @param name - Instrument name.
    */
   static createSlug(name: string): string {
-    return name
+    const slug = name
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
+
+    if (/[a-z]/.test(slug)) return slug;
+    throw CustomError.badRequest('INVALID_NAME', 'O nome precisa ter pelo menos uma letra');
   }
 
   get isArchived(): boolean {

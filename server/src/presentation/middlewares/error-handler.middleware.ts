@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { MulterError } from 'multer';
 import { ZodError } from 'zod';
 import { CustomError, type ErrorKind } from '../../domain/shared/errors/custom.error.ts';
+import { Prisma } from '../../generated/prisma/client.ts';
 import type { HttpError } from '../shared/interfaces/http-error.interface.ts';
 
 /** Single place where failures become HTTP responses: `{ error, code, details? }`. */
@@ -26,6 +27,24 @@ export class ErrorHandlerMiddleware {
       code: 'INVALID_JSON',
       message: 'JSON inválido no corpo da requisição',
     },
+  };
+
+  /** Database constraints that a simultaneous request can break after the use case checked them. */
+  private static readonly DATABASE_ERRORS: Record<string, HttpError> = {
+    // Unique constraint
+    P2002: {
+      status: 409,
+      code: 'ALREADY_EXISTS',
+      message: 'Já existe um registro com esses dados',
+    },
+    // Foreign key
+    P2003: {
+      status: 409,
+      code: 'RELATED_RECORD',
+      message: 'A operação entra em conflito com outro registro',
+    },
+    // Row to update or delete is gone
+    P2025: { status: 404, code: 'NOT_FOUND', message: 'Registro não encontrado' },
   };
 
   static notFound(req: Request, res: Response) {
@@ -60,11 +79,11 @@ export class ErrorHandlerMiddleware {
       return;
     }
 
-    const bodyParserError = ErrorHandlerMiddleware.findBodyParserError(error);
-    if (bodyParserError) {
-      res
-        .status(bodyParserError.status)
-        .json({ error: bodyParserError.message, code: bodyParserError.code });
+    const knownError =
+      ErrorHandlerMiddleware.findBodyParserError(error) ??
+      ErrorHandlerMiddleware.findDatabaseError(error);
+    if (knownError) {
+      res.status(knownError.status).json({ error: knownError.message, code: knownError.code });
       return;
     }
 
@@ -72,6 +91,11 @@ export class ErrorHandlerMiddleware {
     res
       .status(500)
       .json({ error: 'Erro interno, tente novamente mais tarde', code: 'INTERNAL_ERROR' });
+  }
+
+  private static findDatabaseError(error: unknown): HttpError | undefined {
+    if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return undefined;
+    return ErrorHandlerMiddleware.DATABASE_ERRORS[error.code];
   }
 
   private static findBodyParserError(error: unknown): HttpError | undefined {

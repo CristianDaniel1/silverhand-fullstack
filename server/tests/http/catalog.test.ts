@@ -189,4 +189,48 @@ describe('Catalog', () => {
     expect(body.images).toEqual([expect.objectContaining({ id: added.id })]);
     expect(body.image).toBe(added.url);
   });
+
+  test('refuses names that cannot have their own page', async () => {
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const payload = { brand: 'Fender', price: 900, stringNum: 6, stock: 1, category: 'guitarra' };
+    await admin
+      .post(`${API}/instruments`)
+      .send({ ...payload, name: 'Strat!' })
+      .expect(201);
+
+    await admin
+      .post(`${API}/instruments`)
+      .send({ ...payload, name: 'Strat?' })
+      .expect(409);
+    for (const name of ['!!!', '335']) {
+      const { body } = await admin
+        .post(`${API}/instruments`)
+        .send({ ...payload, name })
+        .expect(400);
+      expect(body.code).toBe('INVALID_NAME');
+    }
+  });
+
+  test('answers numbers too large for the database without failing', async () => {
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+    const instrument = await createInstrument();
+
+    await request(app).get(`${API}/instruments/99999999999`).expect(404);
+    await request(app).get(`${API}/instruments/99999999999/reviews`).expect(422);
+    await request(app).get(`${API}/instruments?page=99999999999999`).expect(422);
+    for (const data of [{ price: 1e9 }, { stock: 1e10 }, { stringNum: 1e10 }]) {
+      await admin.put(`${API}/instruments/${instrument.id}`).send(data).expect(422);
+    }
+  });
+
+  test('refuses a file that only claims to be an image', async () => {
+    const instrument = await createInstrument();
+    const { session: admin } = await signIn({ role: 'ADMIN_ROLE' });
+
+    const { body } = await admin
+      .post(`${API}/instruments/${instrument.id}/images`)
+      .attach('image', Buffer.from('<script>'), { filename: 'foto.png', contentType: 'image/png' })
+      .expect(400);
+    expect(body.code).toBe('INVALID_IMAGE');
+  });
 });

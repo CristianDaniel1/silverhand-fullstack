@@ -3,23 +3,27 @@ import type { ShippingDetails } from '../../../domain/orders/interfaces/shipping
 import type { OrderPricingService } from '../../../domain/orders/services/order-pricing.service.ts';
 import { CustomError } from '../../../domain/shared/errors/custom.error.ts';
 import type { UserEntity } from '../../../domain/users/entities/user.entity.ts';
+import type { ErrorReporter } from '../../ports/error-reporter.port.ts';
+import type { CardDetails } from '../../ports/interfaces/card-details.interface.ts';
 import type { UnitOfWork } from '../../ports/unit-of-work.port.ts';
 import type { CreateOrderDto } from '../dtos/create-order.dto.ts';
 import type { OrderPaymentService } from '../services/order-payment.service.ts';
+import { sortByInstrument } from '../utils/sort-by-instrument.util.ts';
 
 export interface CreateOrderUseCase {
   execute(actor: UserEntity, dto: CreateOrderDto): Promise<OrderEntity>;
 }
 
 /**
- * Turns the cart into an order. Stock is reserved atomically with the order creation;
- * the payment is started right after (Pix code or card charge).
+ * Turns the cart into an order, once: the cart stays locked meanwhile, so a repeated request
+ * finds it empty. Stock and Pix code are part of the same transaction; a card is charged right after.
  */
 export class CreateOrder implements CreateOrderUseCase {
   constructor(
     private readonly unitOfWork: UnitOfWork,
     private readonly pricingService: OrderPricingService,
     private readonly paymentService: OrderPaymentService,
+    private readonly errorReporter: ErrorReporter,
   ) {}
 
   private static cardRequired() {
@@ -42,7 +46,7 @@ export class CreateOrder implements CreateOrderUseCase {
 
     const order = await this.unitOfWork.run(
       async ({ cartRepository, instrumentRepository, orderRepository }) => {
-        const cart = await cartRepository.getOrCreate(actor.id);
+        const cart = await cartRepository.getOrCreateForUpdate(actor.id);
         cart.assertReadyForCheckout();
 
         const pricing = this.pricingService.price(
@@ -52,35 +56,52 @@ export class CreateOrder implements CreateOrderUseCase {
         );
         if (isCardPayment) this.pricingService.assertValidInstallments(pricing.total, installments);
 
-        for (const cartItem of cart.items) {
-          const { instrument, quantity } = cartItem;
-          const isReserved = await instrumentRepository.decrementStock(instrument.id, quantity);
+        const orderItems = cart.items.map((cartItem) => ({
+          instrumentId: cartItem.instrument.id,
+          instrumentName: cartItem.instrument.name,
+          instrumentImage: cartItem.instrument.coverImage,
+          unitPrice: cartItem.instrument.price,
+          quantity: cartItem.quantity,
+        }));
+
+        for (const { instrumentId, instrumentName, quantity } of sortByInstrument(orderItems)) {
+          const isReserved = await instrumentRepository.decrementStock(instrumentId, quantity);
           if (!isReserved) {
-            throw CustomError.businessRule('OUT_OF_STOCK', `${instrument.name} acabou de esgotar`);
+            throw CustomError.businessRule('OUT_OF_STOCK', `${instrumentName} acabou de esgotar`);
           }
         }
 
         const createdOrder = await orderRepository.create({
           userId: actor.id,
-          items: cart.items.map((cartItem) => ({
-            instrumentId: cartItem.instrument.id,
-            instrumentName: cartItem.instrument.name,
-            instrumentImage: cartItem.instrument.coverImage,
-            unitPrice: cartItem.instrument.price,
-            quantity: cartItem.quantity,
-          })),
+          items: orderItems,
           ...pricing,
           shipping,
           payment: { method: dto.paymentMethod, amount: pricing.total, installments },
         });
 
         await cartRepository.clear(cart.id);
-        return createdOrder;
+        if (isCardPayment) return createdOrder;
+        return this.paymentService.startPixCharge(createdOrder, orderRepository);
       },
     );
 
-    if (!isCardPayment) return this.paymentService.startPixCharge(order);
-    if (!dto.card) throw CreateOrder.cardRequired();
-    return this.paymentService.chargeCard(order, dto.card, installments);
+    if (!isCardPayment || !dto.card) return order;
+    return this.chargeCard(order, dto.card, installments);
+  }
+
+  /** The order already exists, so a gateway failure counts as a declined card, open to a retry. */
+  private async chargeCard(
+    order: OrderEntity,
+    card: CardDetails,
+    installments: number,
+  ): Promise<OrderEntity> {
+    try {
+      return await this.paymentService.chargeCard(order, card, installments);
+    } catch (error) {
+      if (error instanceof CustomError) throw error;
+
+      this.errorReporter.report('orders: charge card', error);
+      return this.paymentService.recordDecline(order.id);
+    }
   }
 }

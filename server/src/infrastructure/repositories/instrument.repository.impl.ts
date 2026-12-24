@@ -128,10 +128,10 @@ export class InstrumentRepositoryImpl implements InstrumentRepository {
     };
   }
 
-  async existsWithName(name: string, exceptId?: number): Promise<boolean> {
+  async isNameTaken(name: string, slug: string, exceptId?: number): Promise<boolean> {
     const count = await this.db.instrument.count({
       where: {
-        name: { equals: name, mode: 'insensitive' },
+        OR: [{ name: { equals: name, mode: 'insensitive' } }, { slug }],
         ...(exceptId && { id: { not: exceptId } }),
       },
     });
@@ -163,7 +163,11 @@ export class InstrumentRepositoryImpl implements InstrumentRepository {
   }
 
   async addImage(id: number, image: NewInstrumentImage): Promise<InstrumentEntity> {
-    const position = await this.db.instrumentImage.count({ where: { instrumentId: id } });
+    const { _max: last } = await this.db.instrumentImage.aggregate({
+      where: { instrumentId: id },
+      _max: { position: true },
+    });
+    const position = (last.position ?? -1) + 1;
     await this.db.instrumentImage.create({
       data: { instrumentId: id, url: image.url, alt: image.alt, position },
     });

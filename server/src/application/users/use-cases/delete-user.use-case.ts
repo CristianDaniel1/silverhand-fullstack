@@ -6,12 +6,21 @@ export interface DeleteUserUseCase {
   execute(actor: UserEntity, id: string): Promise<void>;
 }
 
-/** Deletes an account. Accounts with orders are kept, since orders must stay traceable. */
+/**
+ * Deletes an account. Accounts with orders are kept, since orders must stay traceable.
+ * Admins cannot delete themselves, so the store always keeps one.
+ */
 export class DeleteUser implements DeleteUserUseCase {
   constructor(private readonly userRepository: UserRepository) {}
 
   async execute(actor: UserEntity, id: string): Promise<void> {
     actor.assertCanManage(id);
+    if (actor.id === id && actor.isAdmin) {
+      throw CustomError.businessRule(
+        'OWN_ADMIN_ACCOUNT',
+        'Administradores não podem excluir a própria conta',
+      );
+    }
 
     const user = await this.userRepository.findById(id);
     if (!user) throw CustomError.notFound('USER_NOT_FOUND', 'Usuário não encontrado');

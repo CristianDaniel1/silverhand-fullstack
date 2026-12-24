@@ -12,16 +12,17 @@ export class CreateInstrument implements CreateInstrumentUseCase {
   constructor(private readonly instrumentRepository: InstrumentRepository) {}
 
   async execute({ images = [], price, ...dto }: CreateInstrumentDto): Promise<InstrumentEntity> {
-    const nameExists = await this.instrumentRepository.existsWithName(dto.name);
-    if (nameExists) {
+    const slug = InstrumentEntity.createSlug(dto.name);
+    const isNameTaken = await this.instrumentRepository.isNameTaken(dto.name, slug);
+    if (isNameTaken) {
       throw CustomError.conflict(
         'INSTRUMENT_EXISTS',
-        `Já existe um instrumento chamado ${dto.name}`,
+        `Já existe um instrumento com o nome ${dto.name} ou equivalente`,
       );
     }
 
     return this.instrumentRepository.create(
-      { ...dto, price: Money.fromDecimal(price), slug: InstrumentEntity.createSlug(dto.name) },
+      { ...dto, price: Money.fromDecimal(price), slug },
       images,
     );
   }

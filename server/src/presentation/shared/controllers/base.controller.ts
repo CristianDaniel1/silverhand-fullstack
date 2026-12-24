@@ -3,6 +3,7 @@ import type { ImageFile } from '../../../application/ports/interfaces/image-file
 import { CustomError } from '../../../domain/shared/errors/custom.error.ts';
 import type { UserEntity } from '../../../domain/users/entities/user.entity.ts';
 import { IMAGE_FIELD } from '../constants/upload.constants.ts';
+import { matchesImageType } from '../utils/image-signature.util.ts';
 
 /** Helpers shared by the controllers. Failures are handled by the error handler middleware. */
 export abstract class BaseController {
@@ -16,6 +17,9 @@ export abstract class BaseController {
   protected getUploadedImage(req: Request): ImageFile {
     if (!req.file) {
       throw CustomError.badRequest('IMAGE_REQUIRED', `Envie uma imagem no campo "${IMAGE_FIELD}"`);
+    }
+    if (!matchesImageType(req.file.buffer, req.file.mimetype)) {
+      throw CustomError.badRequest('INVALID_IMAGE', 'O arquivo enviado não é uma imagem válida');
     }
     return { buffer: req.file.buffer, mimeType: req.file.mimetype };
   }

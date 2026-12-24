@@ -24,7 +24,13 @@ export const UserFieldsSchema = {
   address: z.string().trim().min(5, 'Informe o endereço com número').max(255),
 };
 
+/** The API refuses longer passwords (limit of bcrypt). Accented letters take 2 bytes. */
+const MAX_PASSWORD_BYTES = 72;
+
 export const PasswordFieldSchema = z
   .string()
   .min(6, 'Senha precisa ter pelo menos 6 caracteres')
-  .max(100, 'Senha muito longa');
+  .refine(
+    (password) => new TextEncoder().encode(password).length <= MAX_PASSWORD_BYTES,
+    'Senha muito longa',
+  );

@@ -2,6 +2,7 @@ import type { SessionRepository } from '../../../domain/auth/repositories/sessio
 import { CustomError } from '../../../domain/shared/errors/custom.error.ts';
 import type { Clock } from '../../ports/clock.port.ts';
 import type { TokenService } from '../../ports/token.port.ts';
+import type { UnitOfWork } from '../../ports/unit-of-work.port.ts';
 import type { IssuedTokensDto } from '../dtos/issued-tokens.dto.ts';
 import type { RefreshSessionDto } from '../dtos/refresh-session.dto.ts';
 import type { SessionIssuerService } from '../services/session-issuer.service.ts';
@@ -19,6 +20,7 @@ export class RefreshSession implements RefreshSessionUseCase {
     private readonly sessionRepository: SessionRepository,
     private readonly tokenService: TokenService,
     private readonly sessionIssuer: SessionIssuerService,
+    private readonly unitOfWork: UnitOfWork,
     private readonly clock: Clock,
   ) {}
 
@@ -34,14 +36,16 @@ export class RefreshSession implements RefreshSessionUseCase {
     const session = await this.sessionRepository.findByTokenHash(tokenHash);
     if (!session) throw RefreshSession.invalidSession();
 
-    if (session.isRevoked) {
-      await this.sessionRepository.revokeAllForUser(session.userId, now);
-      throw RefreshSession.invalidSession();
-    }
+    if (!session.isRevoked && session.isExpired(now)) throw RefreshSession.invalidSession();
 
-    if (session.isExpired(now)) throw RefreshSession.invalidSession();
+    const tokens = await this.unitOfWork.run(async ({ sessionRepository }) => {
+      const isFirstUse = await sessionRepository.revoke(session.id, now);
+      if (!isFirstUse) return null;
+      return this.sessionIssuer.issue(session.userId, userAgent, sessionRepository);
+    });
+    if (tokens) return tokens;
 
-    await this.sessionRepository.revoke(session.id, now);
-    return this.sessionIssuer.issue(session.userId, userAgent);
+    await this.sessionRepository.revokeAllForUser(session.userId, now);
+    throw RefreshSession.invalidSession();
   }
 }

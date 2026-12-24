@@ -10,12 +10,25 @@ export const http = axios.create({
   withCredentials: true,
 });
 
+/** Name of the browser lock held while a tab renews the session. */
+const REFRESH_LOCK = 'silverhand:refresh-session';
+
+/**
+ * Renews the session, one tab at a time. Two tabs sending the same refresh token would look
+ * like a stolen token to the API, which ends every session of the account.
+ */
+const requestRefresh = async () => {
+  const sendRefresh = () => http.post('auth/refresh');
+  // Browsers only offer locks in secure contexts (HTTPS or localhost).
+  if (!('locks' in navigator)) return sendRefresh();
+  return navigator.locks.request(REFRESH_LOCK, sendRefresh);
+};
+
 /** Shared by concurrent 401 responses, so the session is refreshed only once. */
 let pendingRefresh: Promise<void> | null = null;
 
 const refreshSession = () => {
-  pendingRefresh ??= http
-    .post('auth/refresh')
+  pendingRefresh ??= requestRefresh()
     .then(() => undefined)
     .finally(() => {
       pendingRefresh = null;

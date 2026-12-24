@@ -22,10 +22,8 @@ export class LoginUser implements LoginUserUseCase {
 
   async execute({ email, password, userAgent }: LoginUserDto): Promise<AuthenticatedUserDto> {
     const user = await this.userRepository.findByEmail(email);
-    if (!user) throw LoginUser.invalidCredentials();
-
-    const isPasswordValid = await this.passwordHasher.compare(password, user.password);
-    if (!isPasswordValid) throw LoginUser.invalidCredentials();
+    const isPasswordValid = await this.passwordHasher.compare(password, user?.password);
+    if (!user || !isPasswordValid) throw LoginUser.invalidCredentials();
 
     const tokens = await this.sessionIssuer.issue(user.id, userAgent);
     return { user, tokens };

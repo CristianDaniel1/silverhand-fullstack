@@ -2,6 +2,9 @@ import type { InstrumentEntity } from '../../../domain/instruments/entities/inst
 import type { InstrumentRepository } from '../../../domain/instruments/repositories/instrument.repository.ts';
 import { CustomError } from '../../../domain/shared/errors/custom.error.ts';
 
+/** Longer numbers do not fit the id column, so they match no instrument. */
+const NUMERIC_ID_PATTERN = /^\d{1,9}$/;
+
 export interface GetInstrumentOptions {
   /** Admins also find archived instruments (to edit or restore them). */
   includeArchived?: boolean;
@@ -20,7 +23,7 @@ export class GetInstrument implements GetInstrumentUseCase {
     idOrSlug: string,
     { includeArchived = false }: GetInstrumentOptions = {},
   ): Promise<InstrumentEntity> {
-    const isNumericId = /^\d+$/.test(idOrSlug);
+    const isNumericId = NUMERIC_ID_PATTERN.test(idOrSlug);
     const instrument = isNumericId
       ? await this.instrumentRepository.findById(Number(idOrSlug))
       : await this.instrumentRepository.findBySlug(idOrSlug);

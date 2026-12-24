@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { fieldError } from '../../shared/schemas/field-error.ts';
 
+/** bcrypt ignores everything after this many bytes, so longer passwords are refused. */
+const MAX_PASSWORD_BYTES = 72;
+
 const toDigits = (value: string) => value.replace(/\D/g, '');
 
 /** Field validation shared by registration, admin creation, profile update and checkout. */
@@ -33,5 +36,8 @@ export const UserFieldsSchema = {
   password: z
     .string(fieldError('Password is required', 'Password must be a string'))
     .min(6, 'Password must have at least 6 characters')
-    .max(100, 'Password too long'),
+    .refine(
+      (password) => Buffer.byteLength(password) <= MAX_PASSWORD_BYTES,
+      `Password must have at most ${MAX_PASSWORD_BYTES} bytes`,
+    ),
 };

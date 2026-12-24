@@ -135,4 +135,10 @@ describe('Users', () => {
     const { body } = await buyerSession.delete(`${API}/users/${buyer.id}`).expect(409);
     expect(body.code).toBe('USER_HAS_ORDERS');
   });
+
+  test('keeps admins from deleting their own account', async () => {
+    const { user, session } = await signIn({ role: 'ADMIN_ROLE' });
+    const { body } = await session.delete(`${API}/users/${user.id}`).expect(422);
+    expect(body.code).toBe('OWN_ADMIN_ACCOUNT');
+  });
 });

@@ -1,11 +1,8 @@
 import { z } from 'zod';
-import { fieldError } from '../../shared/schemas/field-error.ts';
+import { idSchema } from '../../shared/schemas/id.schema.ts';
 import { CartQuantitySchema } from './cart-quantity.validator.ts';
 
 export const AddToCartSchema = z.object({
-  instrumentId: z
-    .number(fieldError('instrument Id is required', 'instrument Id must be a number'))
-    .int()
-    .positive(),
+  instrumentId: idSchema('instrument Id'),
   quantity: CartQuantitySchema.optional(),
 });
