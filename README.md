@@ -175,4 +175,6 @@ Mais detalhes em [docs/arquitetura.md](docs/arquitetura.md) e [docs/testes.md](d
 - Músicas da jukebox: vídeos oficiais dos artistas no YouTube, incorporados com `youtube-nocookie.com`. Nenhum áudio é hospedado no projeto.
 - Fotos dos instrumentos: usadas apenas para ilustrar o catálogo fictício; as marcas pertencem aos seus donos.
 
+O código está sob a licença [MIT](LICENSE). Ela não cobre as imagens, as marcas e as músicas acima, que pertencem aos seus donos.
+
 Feito por [Cristian Daniel](https://github.com/CristianDaniel1).

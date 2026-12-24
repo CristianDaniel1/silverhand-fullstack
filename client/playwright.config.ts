@@ -43,6 +43,7 @@ export default defineConfig({
         ACCEPTED_ORIGINS: WEB_URL,
         LOG_LEVEL: 'warn',
         RATE_LIMIT_ENABLED: 'false',
+        CLOUDINARY_CLOUD_NAME: '',
       },
     },
     {
