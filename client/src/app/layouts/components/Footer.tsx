@@ -11,7 +11,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t-4 border-oxblood bg-ink text-chrome">
+    <footer className="bg-ink text-chrome">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div className="flex flex-col gap-6">
           <Link to="/" aria-label="SilverHand, página inicial" className="w-fit">
@@ -21,7 +21,7 @@ export const Footer = () => {
             Guitarras, contrabaixos e violões escolhidos a dedo. Rock clássico, cromo e nenhuma
             corporação no caminho.
           </p>
-          <JohnnyQuote line={johnnyLine} className="max-w-xs text-sm" />
+          <JohnnyQuote line={johnnyLine} surface="dark" className="max-w-xs" />
         </div>
 
         {FOOTER_COLUMNS.map((column) => (
@@ -67,11 +67,7 @@ export const Footer = () => {
       </div>
 
       <div className="border-t border-stage-raised">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs sm:px-6 lg:flex-row lg:justify-between lg:px-8">
-          <p>
-            Projeto acadêmico de fã, sem fins comerciais: nenhuma compra é real. Cyberpunk 2077 e
-            Johnny Silverhand são marcas da CD PROJEKT RED.
-          </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs sm:px-6 lg:flex-row lg:justify-end lg:px-8">
           <p>
             © 2024–{currentYear} SilverHand · Desenvolvido por{' '}
             <span className="text-bone">Cristian Daniel</span>

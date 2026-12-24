@@ -87,9 +87,9 @@ export const InstrumentGallery = ({ name, images, coverImage }: InstrumentGaller
                 onClick={() => setSelectedIndex(index)}
                 onKeyDown={handleThumbnailKeyDown}
                 className={cn(
-                  'size-14 overflow-hidden border-2 bg-paper shadow-md transition-colors sm:size-18',
+                  'size-14 overflow-hidden rounded-sm border bg-paper shadow-sm transition-colors sm:size-18',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember',
-                  isSelected ? 'border-ink' : 'border-line hover:border-smoke',
+                  isSelected ? 'border-ember' : 'border-line hover:border-smoke',
                 )}
               >
                 <img

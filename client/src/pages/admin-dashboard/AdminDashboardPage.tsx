@@ -12,7 +12,7 @@ export const AdminDashboardPage = () => {
     <div className="flex flex-col gap-10">
       <title>Visão geral · Painel SilverHand</title>
       <header className="flex flex-col gap-4">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Visão geral</h1>
+        <h1 className="font-display text-3xl text-ink">Visão geral</h1>
         <JohnnyQuote line={welcomeLine} className="max-w-xl" />
       </header>
 
@@ -20,7 +20,7 @@ export const AdminDashboardPage = () => {
 
       <section aria-labelledby="recent-orders-title" className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="recent-orders-title" className="font-display text-xl font-bold text-ink">
+          <h2 id="recent-orders-title" className="font-display text-xl text-ink">
             Pedidos recentes
           </h2>
           <ButtonLink to={ADMIN_ROUTES.orders} variant="ghost" size="sm">
@@ -35,7 +35,7 @@ export const AdminDashboardPage = () => {
         aria-labelledby="low-stock-title"
         className="flex scroll-mt-6 flex-col gap-4"
       >
-        <h2 id="low-stock-title" className="font-display text-xl font-bold text-ink">
+        <h2 id="low-stock-title" className="font-display text-xl text-ink">
           Estoque baixo
         </h2>
         <LowStockList />

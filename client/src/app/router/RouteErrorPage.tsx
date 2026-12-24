@@ -43,12 +43,10 @@ export const RouteErrorPage = () => {
           className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 to-transparent"
         />
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8">
-          {status !== undefined && (
-            <p className="font-display text-6xl font-bold text-ember">{status}</p>
-          )}
+          {status !== undefined && <p className="font-display text-6xl text-ember">{status}</p>}
           <h1 className="font-display text-display text-bone">{title}</h1>
           <p className="max-w-prose text-lg text-chrome">{description}</p>
-          <JohnnyQuote line={isNotFound ? notFoundLine : serverErrorLine} size="lg" />
+          <JohnnyQuote line={isNotFound ? notFoundLine : serverErrorLine} surface="dark" />
           <div className="flex flex-wrap gap-3">
             <ButtonLink to={ROUTES.home} surface="dark">
               Página inicial

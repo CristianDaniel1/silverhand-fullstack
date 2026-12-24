@@ -6,8 +6,9 @@ interface InstrumentGridProps {
   children: ReactNode;
 }
 
+/** Card grid: up to 3 columns, so the photos stay big; pass a class for denser rows. */
 export const InstrumentGrid = ({ className, children }: InstrumentGridProps) => (
-  <ul className={cn('grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4', className)}>
+  <ul className={cn('grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-6', className)}>
     {children}
   </ul>
 );

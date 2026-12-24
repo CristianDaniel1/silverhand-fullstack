@@ -31,11 +31,8 @@ export const LoginForm = () => {
       noValidate
       className="flex flex-col gap-5"
     >
-      <AuthFormHeader title="Entrar">
-        Ainda não tem conta?{' '}
-        <Link to={ROUTES.signUp} className={TEXT_LINK_CLASSES}>
-          Cadastre-se
-        </Link>
+      <AuthFormHeader title="Bem-vindo(a) de volta!" align="center">
+        Entre na sua conta e aproveite todos os instrumentos no puro estilo rock!
       </AuthFormHeader>
       <FormAlert message={error?.message} />
       {IS_DEMO && (
@@ -65,6 +62,12 @@ export const LoginForm = () => {
       <Button type="submit" size="lg" isLoading={isPending}>
         Entrar
       </Button>
+      <p className="text-center">
+        Ainda não tem uma conta?{' '}
+        <Link to={ROUTES.signUp} className={TEXT_LINK_CLASSES}>
+          Cadastre-se
+        </Link>
+      </p>
     </form>
   );
 };

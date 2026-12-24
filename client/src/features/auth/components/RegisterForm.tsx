@@ -35,11 +35,9 @@ export const RegisterForm = () => {
 
   return (
     <form onSubmit={handleSubmit(submitAccount)} noValidate className="flex flex-col gap-5">
-      <AuthFormHeader title="Criar conta">
-        Já tem conta?{' '}
-        <Link to={ROUTES.login} className={TEXT_LINK_CLASSES}>
-          Entrar
-        </Link>
+      <AuthFormHeader title="Cadastro" align="center">
+        Preencha os campos abaixo e aproveite variedade e estilo de{' '}
+        <span className="font-semibold text-ember-deep">SilverHand</span>
       </AuthFormHeader>
       <FormAlert message={error?.message} />
       <Input
@@ -116,6 +114,12 @@ export const RegisterForm = () => {
       <Button type="submit" size="lg" isLoading={isPending}>
         Criar conta
       </Button>
+      <p className="text-center">
+        Já tem uma conta em SilverHand?{' '}
+        <Link to={ROUTES.login} className={TEXT_LINK_CLASSES}>
+          Faça seu login
+        </Link>
+      </p>
     </form>
   );
 };

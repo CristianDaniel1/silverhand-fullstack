@@ -75,7 +75,7 @@ describe('CatalogView', () => {
 
   test('shows Johnny and a way out when nothing matches', async () => {
     answerCatalog(0);
-    renderCatalog('/instrumentos?q=theremin');
+    renderCatalog('/instrumentos?categoria=violao&marca=Fender&q=theremin');
 
     expect(
       await screen.findByRole('heading', { name: 'Nenhum instrumento encontrado' }),

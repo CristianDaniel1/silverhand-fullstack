@@ -47,7 +47,7 @@ export const ShippingStep = ({
 
   return (
     <form onSubmit={handleSubmit(submitShipping)} noValidate className="flex flex-col gap-5">
-      <h2 className="font-display text-2xl font-bold text-ink">Para onde vai?</h2>
+      <h2 className="font-display text-2xl text-ink">Para onde vai?</h2>
       <Input
         id="recipientName"
         label="Nome de quem recebe"

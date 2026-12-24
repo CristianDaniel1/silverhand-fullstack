@@ -10,7 +10,6 @@ import { ROUTES } from '@/shared/constants/routes.constants';
 import { NAV_LINK_CLASSES } from '../styles/layout.styles';
 import { MainNavigation } from './MainNavigation';
 import { MobileMenu } from './MobileMenu';
-import { PromoStrip } from './PromoStrip';
 
 /** Store header: stays on top while scrolling; the menu becomes a side panel on small screens. */
 export const Header = () => {
@@ -28,8 +27,7 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-ink">
-      <PromoStrip />
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-24 lg:px-8">
         <button
           type="button"
           onClick={() => setIsMenuOpen(true)}
@@ -39,7 +37,7 @@ export const Header = () => {
           <HamburgerIcon />
         </button>
         <Link to={ROUTES.home} aria-label="SilverHand, página inicial" className="shrink-0">
-          <Logo className="h-10 lg:h-12" />
+          <Logo className="h-13 lg:h-18" />
         </Link>
         <div className="hidden flex-1 justify-center lg:flex">
           <MainNavigation
@@ -49,6 +47,7 @@ export const Header = () => {
         </div>
         <SearchForm
           id="header-search"
+          key={currentSearch}
           defaultValue={currentSearch}
           onSearch={searchCatalog}
           className="ml-auto hidden w-56 md:block lg:ml-0 xl:w-64"

@@ -1,35 +1,46 @@
+import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
 
 interface JohnnyQuoteProps {
   line: string;
-  size?: 'md' | 'lg';
+  /**
+   * "dark" (photos and dark sections): blue text on a dark translucent panel, like the
+   * game's subtitles. "light" (white pages): dark text with an ember rule, no panel.
+   */
+  surface?: Surface;
   className?: string;
 }
 
 /**
- * A line from Johnny, styled like the game's subtitles: blue monospace text on a dark,
- * translucent panel (readable on any background or photo), signed "— J." and with a
- * blinking cursor (static with reduced motion). The cursor is decorative.
+ * A line from Johnny in monospace, led by "Johnny:" and ending in a blinking cursor
+ * (static with reduced motion). The cursor is decorative.
  */
-export const JohnnyQuote = ({ line, size = 'md', className }: JohnnyQuoteProps) => (
-  <figure
-    className={cn(
-      'w-fit rounded-control bg-ink/85 font-mono backdrop-blur-sm',
-      size === 'lg' ? 'px-5 py-4' : 'px-4 py-3',
-      className,
-    )}
-  >
-    <blockquote
-      className={cn('text-balance text-relic', size === 'lg' ? 'text-xl md:text-2xl' : 'text-base')}
+export const JohnnyQuote = ({ line, surface = 'light', className }: JohnnyQuoteProps) => {
+  const isDark = surface === 'dark';
+
+  return (
+    <figure
+      className={cn(
+        'w-fit font-mono',
+        isDark
+          ? 'rounded-control bg-ink/85 px-4 py-3 backdrop-blur-sm'
+          : 'border-l-2 border-ember py-1 pl-4',
+        className,
+      )}
     >
-      <p>
-        {line}
-        <span
-          aria-hidden="true"
-          className="ml-1 inline-block h-[1em] w-[0.5em] translate-y-[0.15em] animate-caret bg-relic"
-        />
-      </p>
-    </blockquote>
-    <figcaption className="mt-2 text-sm text-chrome">— J.</figcaption>
-  </figure>
-);
+      <blockquote className={cn('text-base text-balance', isDark ? 'text-relic' : 'text-ink')}>
+        <p>
+          <span className={isDark ? 'text-chrome' : 'font-semibold text-ember-deep'}>Johnny: </span>
+          {line}
+          <span
+            aria-hidden="true"
+            className={cn(
+              'ml-1 inline-block h-[1em] w-[0.5em] translate-y-[0.15em] animate-caret',
+              isDark ? 'bg-relic' : 'bg-ink',
+            )}
+          />
+        </p>
+      </blockquote>
+    </figure>
+  );
+};

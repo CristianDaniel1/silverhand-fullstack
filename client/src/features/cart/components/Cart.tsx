@@ -1,4 +1,5 @@
-import { Button } from '@/shared/components/ui/Button';
+import { TrashIcon } from '@/shared/components/icons/TrashIcon';
+import { Spinner } from '@/shared/components/ui/Spinner';
 import { Sheet } from '@/shared/components/ui/Sheet';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { ROUTES } from '@/shared/constants/routes.constants';
@@ -37,6 +38,24 @@ export const Cart = ({ isGuest }: CartProps) => {
       {!isLoading && !cartItems.length && <EmptyCart isGuest={isGuest} onNavigate={close} />}
       {cart && cartItems.length > 0 && (
         <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between border-b border-line pb-3 text-sm">
+            <span className="text-smoke">
+              {cart.totalItems === 1 ? '1 item' : `${cart.totalItems} itens`}
+            </span>
+            <button
+              type="button"
+              disabled={isClearing}
+              onClick={() => clearCart()}
+              className="inline-flex items-center gap-1.5 rounded-control px-2 py-1 font-semibold text-smoke transition-colors hover:text-danger focus-visible:outline-2 focus-visible:outline-ember disabled:opacity-50"
+            >
+              {isClearing ? (
+                <Spinner label="Esvaziando" className="size-4" />
+              ) : (
+                <TrashIcon className="size-4" />
+              )}
+              Esvaziar carrinho
+            </button>
+          </div>
           <ul className="flex-1">
             {cartItems.map((cartItem) => (
               <CartLine key={cartItem.id} cartItem={cartItem} onNavigate={close} />
@@ -44,24 +63,17 @@ export const Cart = ({ isGuest }: CartProps) => {
           </ul>
           <footer className="sticky bottom-0 flex flex-col gap-4 border-t border-line bg-paper pt-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-smoke">Subtotal</span>
-              <span className="font-display text-2xl font-bold text-ink tabular-nums">
+              <span className="text-lg font-semibold text-ink">Subtotal</span>
+              <span className="text-2xl font-semibold text-gold tabular-nums">
                 {formatCurrency(cart.subtotal)}
               </span>
             </div>
-            <p className="text-sm text-smoke">Frete e desconto do Pix calculados no checkout.</p>
-            <ButtonLink to={ROUTES.checkout} onClick={close}>
+            <p className="-mt-2 text-sm text-smoke">
+              Frete e desconto do Pix calculados no checkout.
+            </p>
+            <ButtonLink to={ROUTES.checkout} onClick={close} size="lg">
               Finalizar compra
             </ButtonLink>
-            <Button
-              variant="ghost"
-              size="sm"
-              isLoading={isClearing}
-              onClick={() => clearCart()}
-              className="self-center"
-            >
-              Esvaziar carrinho
-            </Button>
           </footer>
         </div>
       )}

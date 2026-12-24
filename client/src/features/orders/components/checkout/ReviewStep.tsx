@@ -32,7 +32,7 @@ export const ReviewStep = ({
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="font-display text-2xl font-bold text-ink">Confere tudo?</h2>
+      <h2 className="font-display text-2xl text-ink">Confere tudo?</h2>
       <section
         aria-labelledby="review-shipping"
         className="flex justify-between gap-4 border border-line p-4"

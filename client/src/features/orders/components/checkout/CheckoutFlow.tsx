@@ -99,7 +99,7 @@ export const CheckoutFlow = ({ user, cartSignature, items, onOrderPlaced }: Chec
         aria-labelledby="summary-title"
         className="h-fit border border-line bg-paper-muted p-6 lg:sticky lg:top-28"
       >
-        <h2 id="summary-title" className="mb-4 font-display text-xl font-bold text-ink">
+        <h2 id="summary-title" className="mb-4 font-display text-xl text-ink">
           Resumo
         </h2>
         <OrderSummary quote={quote} isLoading={isQuoting} />

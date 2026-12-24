@@ -14,6 +14,9 @@ import { priceOrder } from '../rules/pricing.rules';
 /** Bump when the shape of DemoDb changes: old saved demos are replaced by a fresh one. */
 export const DEMO_DB_VERSION = 1;
 
+/** First block of each sample order id: it becomes the order number, so each must differ. */
+const SAMPLE_ORDER_PREFIXES = ['7f3a91c2', 'b24e0d58', 'e91c4a07', '4c8d2f16', 'a05b7e39'];
+
 const SEED_DATE = Date.parse('2026-01-01T12:00:00.000Z');
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -66,7 +69,7 @@ const toSampleOrder = (
   instrument.stock -= 1;
 
   return {
-    id: `00000000-0000-4000-9000-00000000000${index + 1}`,
+    id: `${SAMPLE_ORDER_PREFIXES[index] ?? '00000000'}-0000-4000-9000-00000000000${index + 1}`,
     userId: user.id,
     status: sample.status,
     orderedAt,

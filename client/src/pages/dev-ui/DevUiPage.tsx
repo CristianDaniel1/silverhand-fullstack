@@ -27,7 +27,7 @@ interface ShowcaseSectionProps {
 
 const ShowcaseSection = ({ title, children }: ShowcaseSectionProps) => (
   <section className="border-t border-line py-10">
-    <h2 className="pb-6 font-display text-3xl font-bold tracking-tight">{title}</h2>
+    <h2 className="pb-6 font-display text-3xl">{title}</h2>
     {children}
   </section>
 );
@@ -157,7 +157,7 @@ const DevUiPage = () => {
       <ShowcaseSection title="Tipografia">
         <div className="flex flex-col gap-6">
           <div>
-            <p className="text-sm text-smoke">Títulos · Space Grotesk</p>
+            <p className="text-sm text-smoke">Títulos · Merriweather</p>
             <p className="font-display text-display">Guitarras que contam história</p>
           </div>
           <div>
@@ -169,7 +169,8 @@ const DevUiPage = () => {
           </div>
           <div>
             <p className="text-sm text-smoke">
-              Voz do Johnny · JetBrains Mono em azul relic, sempre no painel escuro
+              Voz do Johnny · JetBrains Mono em azul relic no painel escuro, ou com filete ember no
+              claro
             </p>
             <JohnnyQuote line="Carrinho vazio. Nem uma palhetinha? Decepcionante." />
           </div>

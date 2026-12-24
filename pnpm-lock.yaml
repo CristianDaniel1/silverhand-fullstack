@@ -217,7 +217,7 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/space-grotesk':
+      '@fontsource-variable/merriweather':
         specifier: ^5.3.1
         version: 5.3.1
       '@hookform/resolvers':
@@ -888,8 +888,8 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@fontsource-variable/space-grotesk@5.3.1':
-    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+  '@fontsource-variable/merriweather@5.3.1':
+    resolution: {integrity: sha512-XC98fyLAd0UrK31H0DTDO4pjp6uW0kjcDF45kNsZZeOWXiBB/gZvPmomtdzzEPcUZM++x2tRUWfc/GcWBNC87Q==}
 
   '@hookform/resolvers@7.0.18':
     resolution: {integrity: sha512-MdPh/jq3m6FYPIrjm74HVgx05/y92Tm7tLvlNRs69v0Kpv8ZuWs4ACOcC02fUA7BjnPuMhuaAx9Pg4vDu/lK7g==}
@@ -4353,7 +4353,7 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@fontsource-variable/space-grotesk@5.3.1': {}
+  '@fontsource-variable/merriweather@5.3.1': {}
 
   '@hookform/resolvers@7.0.18(@standard-schema/spec@1.1.0)(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
     dependencies:

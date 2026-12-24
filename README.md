@@ -28,7 +28,7 @@ SilverHand é um e-commerce full-stack de instrumentos de corda (guitarras, cont
 - **Pedidos:** timeline de status em linguagem de turnê ("passagem de som", "na estrada", "no palco"), cancelamento e nova tentativa de pagamento.
 - **Conta:** cadastro, login com refresh token, recuperação de senha por e-mail, perfil, endereço e foto.
 - **Admin:** resumo da loja, pedidos com mudança de status, cadastro de instrumentos com fotos e arquivamento, e gestão de papéis dos usuários.
-- **Extras:** jukebox de rock clássico (vídeos oficiais do YouTube, carregados só no clique) e o quiz "Qual é o seu som?", que leva ao catálogo filtrado.
+- **Extras:** jukebox de rock clássico (vídeos oficiais do YouTube, carregados só no clique).
 
 ## Stack
 

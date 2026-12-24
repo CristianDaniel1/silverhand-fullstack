@@ -65,7 +65,7 @@ export const JukeboxDock = () => {
             id="jukebox-title"
             ref={headingRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold tracking-tight focus-visible:outline-none"
+            className="font-display text-xl focus-visible:outline-none"
           >
             Jukebox <span className="text-ember">SilverHand</span>
           </h2>

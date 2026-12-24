@@ -28,7 +28,7 @@ interface CatalogViewProps {
 /** Catalog with filters, sorting and chips (all kept in the URL) and "load more". */
 export const CatalogView = ({ renderAction }: CatalogViewProps) => {
   const catalogParams = useCatalogParams();
-  const { filters, setSort, removeFilter, clearFilters } = catalogParams;
+  const { filters, setSort, removeFilter, clearFilters, clearFiltersAndSearch } = catalogParams;
   const {
     instruments,
     total,
@@ -54,11 +54,6 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
     onBrandChange: catalogParams.setBrand,
     onPriceRangeChange: catalogParams.setPriceRange,
     onClear: clearFilters,
-  };
-
-  const clearEverything = () => {
-    clearFilters();
-    removeFilter('search');
   };
 
   return (
@@ -103,7 +98,7 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
         <ActiveFilterChips
           activeFilters={activeFilters}
           onRemove={removeFilter}
-          onClearAll={clearEverything}
+          onClearAll={clearFiltersAndSearch}
         />
 
         {isError && (
@@ -120,7 +115,7 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
             johnnyLine={noResultsLine}
             action={
               activeFilters.length > 0 && (
-                <Button variant="secondary" onClick={clearEverything}>
+                <Button variant="secondary" onClick={clearFiltersAndSearch}>
                   Limpar filtros e busca
                 </Button>
               )
@@ -129,7 +124,7 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
         )}
 
         {(instruments.length > 0 || isPending) && (
-          <InstrumentGrid className="lg:grid-cols-3">
+          <InstrumentGrid>
             {instruments.map((instrument) => (
               <InstrumentCard
                 key={instrument.id}

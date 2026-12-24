@@ -28,10 +28,7 @@ export const PixPaymentPanel = ({ order }: PixPaymentPanelProps) => {
 
   return (
     <section aria-labelledby="pix-title" className="flex flex-col gap-4 border-2 border-ink p-6">
-      <h2
-        id="pix-title"
-        className="flex items-center gap-2 font-display text-xl font-bold text-ink"
-      >
+      <h2 id="pix-title" className="flex items-center gap-2 font-display text-xl text-ink">
         <PixIcon /> Pague {formatCurrency(order.total)} com Pix
       </h2>
       <label htmlFor="pix-code" className="text-sm font-semibold text-ink">

@@ -105,6 +105,7 @@ const PAIRS: ContrastPair[] = [
     usage: 'Links e destaques no claro',
     minimum: BODY_TEXT,
   },
+  { foreground: 'gold', background: 'paper', usage: 'Preço nos cards', minimum: BODY_TEXT },
   { foreground: 'bone', background: 'oxblood', usage: 'Texto em blocos vinho', minimum: BODY_TEXT },
   {
     foreground: 'paper',

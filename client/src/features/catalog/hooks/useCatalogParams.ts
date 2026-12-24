@@ -81,5 +81,15 @@ export const useCatalogParams = () => {
         minPrice: undefined,
         maxPrice: undefined,
       }),
+    /** Removes every filter and the search in one URL update, keeping only the sort. */
+    clearFiltersAndSearch: () =>
+      updateParams({
+        category: undefined,
+        stringNum: undefined,
+        brand: undefined,
+        minPrice: undefined,
+        maxPrice: undefined,
+        search: undefined,
+      }),
   };
 };

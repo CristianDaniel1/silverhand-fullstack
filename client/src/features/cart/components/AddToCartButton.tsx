@@ -1,5 +1,5 @@
 import { CartIcon } from '@/shared/components/icons/CartIcon';
-import type { ButtonSize } from '@/shared/components/ui/interfaces/button.interface';
+import type { ButtonSize, ButtonVariant } from '@/shared/components/ui/interfaces/button.interface';
 import { Button } from '@/shared/components/ui/Button';
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
 import { cn } from '@/shared/lib/cn';
@@ -9,6 +9,7 @@ interface AddToCartButtonProps {
   instrument: Pick<Instrument, 'id' | 'name' | 'stock'>;
   quantity?: number;
   size?: ButtonSize;
+  variant?: ButtonVariant;
   className?: string;
 }
 
@@ -16,7 +17,8 @@ interface AddToCartButtonProps {
 export const AddToCartButton = ({
   instrument,
   quantity,
-  size = 'sm',
+  size = 'md',
+  variant = 'outline',
   className,
 }: AddToCartButtonProps) => {
   const { mutate, isPending } = useAddToCart();
@@ -25,6 +27,7 @@ export const AddToCartButton = ({
   return (
     <Button
       size={size}
+      variant={variant}
       isLoading={isPending}
       disabled={isSoldOut}
       onClick={() => mutate({ instrumentId: instrument.id, quantity })}

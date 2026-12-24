@@ -1,4 +1,4 @@
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/merriweather';
 @import '@fontsource-variable/figtree';
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
@@ -38,5 +38,61 @@
 @keyframes brightness {
   from {
     filter: brightness(0.3);
+  }
+}
+
+/*
+  Dialogs animate in and out: side panels (cart, menus, filters) slide from their edge,
+  centered dialogs rise and fade. `allow-discrete` keeps them visible while closing.
+*/
+dialog {
+  transition:
+    translate 0.4s var(--ease-snappy),
+    opacity 0.3s ease,
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+dialog[data-placement='right']:not([open]) {
+  translate: 100% 0;
+}
+
+dialog[data-placement='left']:not([open]) {
+  translate: -100% 0;
+}
+
+dialog[data-placement='center']:not([open]) {
+  opacity: 0;
+  translate: 0 1rem;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  dialog[data-placement='right'][open] {
+    translate: 100% 0;
+  }
+
+  dialog[data-placement='left'][open] {
+    translate: -100% 0;
+  }
+
+  dialog[data-placement='center'][open] {
+    opacity: 0;
+    translate: 0 1rem;
   }
 }

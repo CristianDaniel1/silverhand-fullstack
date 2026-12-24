@@ -7,7 +7,7 @@ export const AdminInstrumentsPage = () => (
   <div className="flex flex-col gap-6">
     <title>Instrumentos · Painel SilverHand</title>
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Instrumentos</h1>
+      <h1 className="font-display text-3xl text-ink">Instrumentos</h1>
       <ButtonLink to={ADMIN_ROUTES.newInstrument}>
         <PlusIcon className="size-5" /> Novo instrumento
       </ButtonLink>

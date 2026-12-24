@@ -31,7 +31,7 @@ export const InstrumentImages = ({ instrument }: InstrumentImagesProps) => {
   return (
     <section aria-labelledby="instrument-images-title" className="flex flex-col gap-4">
       <div>
-        <h2 id="instrument-images-title" className="font-display text-xl font-bold text-ink">
+        <h2 id="instrument-images-title" className="font-display text-xl text-ink">
           Fotos
         </h2>
         <p className="text-sm text-smoke">

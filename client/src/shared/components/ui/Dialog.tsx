@@ -50,6 +50,7 @@ export const Dialog = ({
   return (
     <dialog
       ref={dialogRef}
+      data-placement={placement}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onClose={onClose}
@@ -64,7 +65,7 @@ export const Dialog = ({
       <div className="flex h-full flex-col gap-4 p-6">
         <header className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="font-display text-2xl font-bold tracking-tight">
+            <h2 id={titleId} className="font-display text-2xl">
               {title}
             </h2>
             {description && (

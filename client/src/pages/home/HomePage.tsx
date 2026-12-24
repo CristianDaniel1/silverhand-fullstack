@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { AddToCartButton } from '@/features/cart';
 import { catalogPath, FeaturedInstruments } from '@/features/catalog';
 import shareImage from '@/assets/guitar-img-1.webp';
+import { CaretRightIcon } from '@/shared/components/icons/CaretRightIcon';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { PublicPageMeta } from '@/shared/components/seo/PublicPageMeta';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
@@ -12,7 +13,7 @@ import { STYLE_TILES } from './data/style-tiles.data';
 import { HeroSlider } from './HeroSlider';
 import { TILE_LABEL_CLASSES } from './styles/home-page.styles';
 
-/** Home page: hero, categories, Johnny's picks, the tone finder and the "SilverHand Style" mood board. */
+/** Home page: hero, categories, Johnny's picks and the "SilverHand Style" mood board. */
 export const HomePage = () => {
   const picksLine = useJohnnyLine('featuredPicks');
 
@@ -34,8 +35,9 @@ export const HomePage = () => {
                 to={catalogPath({ category: tile.category })}
                 className="group flex h-full flex-col gap-1 px-6 py-8 transition-colors hover:bg-stage focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ember"
               >
-                <span className="font-display text-3xl font-bold text-bone transition-colors group-hover:text-ember">
-                  {tile.title} <span aria-hidden="true">→</span>
+                <span className="flex items-center gap-2 font-display text-3xl text-bone transition-colors group-hover:text-ember">
+                  {tile.title}
+                  <CaretRightIcon className="size-[0.7em] translate-y-[0.12em] transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
                 <span className="text-chrome">{tile.tagline}</span>
               </Link>
@@ -63,22 +65,6 @@ export const HomePage = () => {
         <FeaturedInstruments
           renderAction={(instrument) => <AddToCartButton instrument={instrument} />}
         />
-      </section>
-
-      <section aria-labelledby="tone-finder-title" className="bg-ink">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-12 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2">
-            <h2 id="tone-finder-title" className="font-display text-display text-bone">
-              Não sabe por onde começar?
-            </h2>
-            <p className="max-w-prose text-chrome">
-              Quatro perguntas sobre o seu som e a gente separa os instrumentos certos.
-            </p>
-          </div>
-          <ButtonLink to={ROUTES.toneFinder} surface="dark" size="lg">
-            Qual é o seu som?
-          </ButtonLink>
-        </div>
       </section>
 
       <section

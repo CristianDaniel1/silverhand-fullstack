@@ -19,8 +19,8 @@ export const AuthSplitLayout = ({
   imageAlt,
   children,
 }: AuthSplitLayoutProps) => (
-  <main className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
-    <figure className="relative isolate hidden h-[44rem] overflow-hidden rounded-control bg-ink lg:block">
+  <main className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-0 lg:px-8 lg:py-16 xl:px-0">
+    <figure className="relative isolate hidden h-[46rem] overflow-hidden rounded-lg bg-ink lg:block">
       <img
         src={imageSrc}
         alt={imageAlt}
@@ -31,9 +31,9 @@ export const AuthSplitLayout = ({
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-transparent to-transparent"
       />
       <figcaption className="absolute inset-x-0 bottom-0 p-8">
-        <JohnnyQuote line={johnnyLine} size="lg" />
+        <JohnnyQuote line={johnnyLine} surface="dark" />
       </figcaption>
     </figure>
-    <div className="mx-auto w-full max-w-md animate-rise">{children}</div>
+    <div className="mx-auto w-full max-w-md animate-rise lg:max-w-lg lg:px-8">{children}</div>
   </main>
 );

@@ -38,8 +38,8 @@ export const DemoBanner = () => {
   const isStorageFull = useIsDemoStorageFull();
 
   return (
-    <div className="border-b border-line bg-bone text-ink">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 text-sm sm:px-6 lg:px-8">
+    <div className="border-t border-line bg-paper-muted text-ink">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-6 lg:px-8">
         <p>
           <strong>Modo demo:</strong> nada é real e seus dados ficam só neste navegador.{' '}
           <a href={REPOSITORY_URL} target="_blank" rel="noreferrer" className={LINK_CLASS_NAME}>

@@ -7,7 +7,6 @@ import { AdminSidebar } from './components/AdminSidebar';
 /** Admin layout: light and utilitarian, with the brand kept discreet. */
 export const AdminLayout = () => (
   <div className="flex min-h-dvh flex-col bg-paper-muted">
-    {IS_DEMO && <DemoBanner />}
     <AdminHeader />
     <div className="mx-auto grid w-full max-w-7xl flex-1 grid-rows-[auto_1fr] gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[14rem_1fr] lg:grid-rows-1 lg:px-8">
       <AdminSidebar />
@@ -15,6 +14,7 @@ export const AdminLayout = () => (
         <Outlet />
       </main>
     </div>
+    {IS_DEMO && <DemoBanner />}
     <ScrollRestoration />
   </div>
 );

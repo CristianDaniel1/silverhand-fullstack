@@ -28,16 +28,11 @@ export const ErrorState = ({
       role="alert"
       className={cn('flex flex-col items-center gap-4 px-6 py-12 text-center', className)}
     >
-      <h2
-        className={cn(
-          'font-display text-3xl font-bold tracking-tight',
-          isDark ? 'text-bone' : 'text-ink',
-        )}
-      >
-        {title}
-      </h2>
+      <h2 className={cn('font-display text-3xl', isDark ? 'text-bone' : 'text-ink')}>{title}</h2>
       <p className={cn('max-w-prose', isDark ? 'text-chrome' : 'text-smoke')}>{description}</p>
-      {johnnyLine && <JohnnyQuote line={johnnyLine} className="max-w-md" />}
+      {johnnyLine && (
+        <JohnnyQuote line={johnnyLine} surface={surface} className="max-w-md text-left" />
+      )}
       {onRetry && (
         <Button variant="secondary" surface={surface} onClick={onRetry}>
           Tentar de novo

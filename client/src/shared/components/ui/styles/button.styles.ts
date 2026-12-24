@@ -6,6 +6,11 @@ export const VARIANT_CLASSES: Record<ButtonVariant, Record<Surface, string>> = {
     light: 'bg-ember text-ink hover:bg-ember-deep hover:text-paper',
     dark: 'bg-ember text-ink hover:bg-bone',
   },
+  /** Ember outline that fills on hover, like the store's original buttons. */
+  outline: {
+    light: 'border-ember text-ember-deep hover:bg-ember hover:text-ink',
+    dark: 'border-ember text-ember hover:bg-ember hover:text-ink',
+  },
   secondary: {
     light: 'border-ink text-ink hover:bg-ink hover:text-paper',
     dark: 'border-bone text-bone hover:bg-bone hover:text-ink',

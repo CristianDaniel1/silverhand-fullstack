@@ -19,12 +19,13 @@ export const RootLayout = () => {
       >
         Pular para o conteúdo
       </a>
-      {IS_DEMO && <DemoBanner />}
       <Header />
       <Cart isGuest={isGuest} />
       <div id="conteudo" className="flex-1">
         <Outlet />
       </div>
+      {/* At the bottom, not over the header, so the page opens as the real store would. */}
+      {IS_DEMO && <DemoBanner />}
       <Footer />
       <JukeboxDock />
       <ScrollRestoration />

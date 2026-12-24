@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router';
+import profileBackgroundImage from '@/assets/guitar-img-2.webp';
 import { useAuth } from '@/features/auth';
 import { MyOrders } from '@/features/orders';
 import {
@@ -12,7 +13,10 @@ import { PROFILE_TAB_PARAM } from '@/shared/constants/routes.constants';
 import { formatDateLong } from '@/shared/utils/format.utils';
 import { firstName } from '@/shared/utils/string.utils';
 
-/** Account page with tabs; `?aba=pedidos` opens the orders. The loader guarantees a user. */
+/**
+ * Account page with tabs, in a card over a guitar photo pinned to the viewport (as in the
+ * original store); `?aba=pedidos` opens the orders. The loader guarantees a user.
+ */
 export const ProfilePage = () => {
   const { userAuth } = useAuth();
   const [searchParams] = useSearchParams();
@@ -28,24 +32,29 @@ export const ProfilePage = () => {
   ];
 
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8">
+    <main
+      style={{ backgroundImage: `url(${profileBackgroundImage})` }}
+      className="bg-ink bg-cover bg-fixed bg-center px-4 py-10 sm:px-6 lg:py-16"
+    >
       <title>Minha conta · SilverHand</title>
-      <header className="flex flex-wrap items-center gap-6">
-        <ProfilePicture user={userAuth} />
-        <div>
-          <h1 className="font-display text-display text-ink">Olá, {firstName(userAuth.name)}</h1>
-          <p className="text-smoke">
-            {userAuth.email} · na banda desde {formatDateLong(userAuth.createdAt)}
-          </p>
-        </div>
-      </header>
-      <Tabs
-        // Remounts on a new ?aba= (such as the header's "Meus pedidos" link).
-        key={requestedTab}
-        label="Seções da conta"
-        tabs={tabs}
-        defaultTabId={tabs.some((tab) => tab.id === requestedTab) ? requestedTab : 'pedidos'}
-      />
+      <div className="mx-auto flex max-w-4xl animate-rise flex-col gap-10 rounded-control bg-paper p-6 shadow-2xl sm:p-10">
+        <header className="flex flex-wrap items-center gap-6">
+          <ProfilePicture user={userAuth} />
+          <div>
+            <h1 className="font-display text-display text-ink">Olá, {firstName(userAuth.name)}</h1>
+            <p className="text-smoke">
+              {userAuth.email} · na banda desde {formatDateLong(userAuth.createdAt)}
+            </p>
+          </div>
+        </header>
+        <Tabs
+          // Remounts on a new ?aba= (such as the header's "Meus pedidos" link).
+          key={requestedTab}
+          label="Seções da conta"
+          tabs={tabs}
+          defaultTabId={tabs.some((tab) => tab.id === requestedTab) ? requestedTab : 'pedidos'}
+        />
+      </div>
     </main>
   );
 };

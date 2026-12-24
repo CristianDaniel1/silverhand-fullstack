@@ -17,7 +17,6 @@ const PUBLIC_PATHS = [
   '/instrumentos?categoria=guitarra',
   '/instrumentos?categoria=contrabaixo',
   '/instrumentos?categoria=violao',
-  '/qual-e-o-seu-som',
 ];
 
 /** Same rule as InstrumentEntity.createSlug on the server; keep both in step. */

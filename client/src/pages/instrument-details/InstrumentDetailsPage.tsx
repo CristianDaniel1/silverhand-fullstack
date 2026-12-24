@@ -80,7 +80,7 @@ export const InstrumentDetailsPage = () => {
               <p className="text-sm font-semibold tracking-widest text-smoke uppercase">
                 {instrument.brand} · {instrument.stringNum} cordas
               </p>
-              <h1 className="font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">
+              <h1 className="text-2xl leading-snug text-balance text-ink sm:text-3xl">
                 {instrument.name}
               </h1>
               <StockBadge stock={instrument.stock} className="w-fit" />
@@ -102,7 +102,12 @@ export const InstrumentDetailsPage = () => {
                 </p>
               </div>
             )}
-            <AddToCartButton instrument={instrument} quantity={quantity} size="lg" />
+            <AddToCartButton
+              instrument={instrument}
+              quantity={quantity}
+              size="lg"
+              variant="primary"
+            />
             {isSoldOut && <JohnnyQuote line={soldOutLine} />}
             <PurchaseConditions instrument={instrument} />
             <InstrumentFacts facts={instrumentFacts(instrument)} />
@@ -111,7 +116,7 @@ export const InstrumentDetailsPage = () => {
             )}
             {instrument.legend && (
               <section aria-labelledby="legend-title" className="flex flex-col gap-3">
-                <h2 id="legend-title" className="font-display text-xl font-bold text-ink">
+                <h2 id="legend-title" className="font-display text-xl text-ink">
                   A lenda
                 </h2>
                 <JohnnyQuote line={instrument.legend} />
@@ -123,7 +128,7 @@ export const InstrumentDetailsPage = () => {
 
       {hasSpecs && instrument.specs && (
         <section aria-labelledby="specs-title" className="flex max-w-3xl flex-col gap-4">
-          <h2 id="specs-title" className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h2 id="specs-title" className="font-display text-3xl text-ink">
             Especificações
           </h2>
           <SpecsTable specs={instrument.specs} />

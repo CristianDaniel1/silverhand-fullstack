@@ -43,7 +43,7 @@ export const CardRetryForm = ({ order }: CardRetryFormProps) => {
       aria-labelledby="card-retry-title"
       className="flex flex-col gap-4 border-2 border-ink p-6"
     >
-      <h2 id="card-retry-title" className="font-display text-xl font-bold text-ink">
+      <h2 id="card-retry-title" className="font-display text-xl text-ink">
         Tentar com outro cartão
       </h2>
       <p className="text-smoke">

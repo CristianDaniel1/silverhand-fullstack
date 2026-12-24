@@ -21,7 +21,7 @@ export const ProfilePicture = ({ user }: ProfilePictureProps) => {
   return (
     <div className="relative size-24 shrink-0">
       <img
-        src={user.profilePic ?? defaultProfileImage}
+        src={user.profilePic || defaultProfileImage}
         alt="Sua foto de perfil"
         className={cn('size-full rounded-full object-cover', isPending && 'animate-pulse')}
       />

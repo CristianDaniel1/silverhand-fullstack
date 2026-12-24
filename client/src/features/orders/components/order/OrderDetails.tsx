@@ -59,7 +59,7 @@ export const OrderDetails = ({ order }: OrderDetailsProps) => {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
         <section aria-labelledby="order-items-title">
-          <h2 id="order-items-title" className="mb-2 font-display text-xl font-bold text-ink">
+          <h2 id="order-items-title" className="mb-2 font-display text-xl text-ink">
             Itens
           </h2>
           <ul>

@@ -14,9 +14,8 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
   test('public pages', async ({ page }) => {
     await checkPage(page, '/', /Silver/);
     await checkPage(page, '/instrumentos', 'Todos os instrumentos');
-    await checkPage(page, '/qual-e-o-seu-som', 'Qual é o seu som?');
     await checkPage(page, '/login', /Entrar|Bem-vindo|login/i);
-    await checkPage(page, '/cadastro', /conta/i);
+    await checkPage(page, '/cadastro', 'Cadastro');
 
     await page.goto('/instrumentos');
     await page

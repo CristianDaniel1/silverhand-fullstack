@@ -25,7 +25,7 @@ export const Logo = ({ surface = 'dark', className }: LogoProps) => {
       <g
         className="font-display"
         fontSize="34"
-        fontWeight="700"
+        fontWeight="400"
         letterSpacing="-0.5"
         style={{ fontFamily: 'var(--font-display)' }}
       >
@@ -48,12 +48,12 @@ export const Logo = ({ surface = 'dark', className }: LogoProps) => {
           Hand
         </text>
       </g>
-      <rect x="1" y="36" width="24" height="3.5" className={isDark ? 'fill-bone' : 'fill-ink'} />
+      <rect x="1" y="36" width="24" height="3" className={isDark ? 'fill-bone' : 'fill-ink'} />
       <rect
         x="98"
         y="74"
         width="34"
-        height="3.5"
+        height="3"
         className={isDark ? 'fill-ember' : 'fill-ember-deep'}
       />
     </svg>

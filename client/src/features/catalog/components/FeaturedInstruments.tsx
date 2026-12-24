@@ -17,7 +17,7 @@ export const FeaturedInstruments = ({ renderAction }: FeaturedInstrumentsProps) 
   if (!isPending && !instruments?.length) return null;
 
   return (
-    <InstrumentGrid className="lg:grid-cols-3 xl:grid-cols-3">
+    <InstrumentGrid>
       {isPending &&
         Array.from({ length: FEATURED_INSTRUMENTS_COUNT }, (_, index) => (
           <InstrumentCardSkeleton key={index} />

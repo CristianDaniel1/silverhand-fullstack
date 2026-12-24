@@ -16,14 +16,16 @@
   /* Ember for text and links on light surfaces (plain ember is below AA there). */
   --color-ember-deep: #c4352b;
   --color-chrome: #b9bec4;
-  --color-bone: #efe9e1;
+  /* Dark gold of the original store's prices. Light surfaces only. */
+  --color-gold: #b45309;
+  --color-bone: #f1f2f4;
   /* Johnny's lines, blue like the subtitles of the game. Always on a dark panel (see JohnnyQuote). */
   --color-relic: #2bbde7;
 
   /* Light surfaces */
   --color-paper: #ffffff;
-  --color-paper-muted: #f6f2ec;
-  --color-line: #e4ddd5;
+  --color-paper-muted: #f4f5f7;
+  --color-line: #e3e5e8;
   --color-smoke: #6b6468;
 
   /* Feedback: the plain tone is for light surfaces, -bright for dark ones. */
@@ -35,19 +37,19 @@
   --color-danger-bright: #ff6b5e;
 
   /* Typography */
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Merriweather Variable', Georgia, serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
   /* Only for Johnny's lines. */
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --text-display-xl: clamp(3rem, 8vw, 6.5rem);
   --text-display-xl--line-height: 1;
-  --text-display-xl--letter-spacing: -0.03em;
-  --text-display-xl--font-weight: 700;
+  --text-display-xl--letter-spacing: -0.01em;
+  --text-display-xl--font-weight: 400;
   --text-display: clamp(2.25rem, 5vw, 3.75rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 700;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 400;
 
   /* Shape */
   --radius-control: 0.1875rem;

@@ -19,10 +19,10 @@ export const RelatedInstruments = ({ instrument, renderAction }: RelatedInstrume
 
   return (
     <section aria-labelledby="related-title" className="flex flex-col gap-6">
-      <h2 id="related-title" className="font-display text-3xl font-bold tracking-tight text-ink">
+      <h2 id="related-title" className="font-display text-3xl text-ink">
         Da mesma família
       </h2>
-      <InstrumentGrid>
+      <InstrumentGrid className="lg:grid-cols-4 lg:gap-4">
         {isPending &&
           Array.from({ length: RELATED_INSTRUMENTS_COUNT }, (_, index) => (
             <InstrumentCardSkeleton key={index} />

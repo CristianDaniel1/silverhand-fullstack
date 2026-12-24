@@ -29,7 +29,6 @@ pnpm --filter @silverhand/web test:coverage
 - `pnpm e2e` (`client/e2e`): sobe a API e a loja contra um banco isolado (`silverhand_e2e`). Cobre:
   - a compra completa com Pix;
   - o admin criando um instrumento e mudando o status de um pedido;
-  - o quiz "Qual é o seu som?";
   - acessibilidade com axe nas páginas principais.
 - `pnpm e2e:demo` (`client/e2e-demo`): gera o build demo e o serve como arquivos estáticos, sem API. Cobre:
   - a compra com Pix, com o pedido continuando lá depois de recarregar a página;

@@ -11,15 +11,17 @@ interface AuthBackdropLayoutProps {
 
 /**
  * Sign-up and password pages: the form in a centered card over a full photo, inside the
- * store (header and footer stay).
+ * store (header and footer stay). The photo is pinned to the viewport at full brightness,
+ * as in the original sign-up page; as a fixed background it never covers the footer.
  */
 export const AuthBackdropLayout = ({ johnnyLine, imageSrc, children }: AuthBackdropLayoutProps) => (
-  <main className="relative isolate flex min-h-[calc(100dvh-6rem)] flex-col items-center justify-center gap-6 overflow-hidden bg-ink px-4 py-12 sm:px-6">
-    <img src={imageSrc} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
-    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/55" />
-    <div className="w-full max-w-xl animate-rise rounded-control bg-paper p-6 shadow-2xl sm:p-10">
+  <main
+    style={{ backgroundImage: `url(${imageSrc})` }}
+    className="flex min-h-[calc(100dvh-6rem)] flex-col items-center justify-center gap-6 bg-ink bg-cover bg-fixed bg-center px-4 py-12 sm:px-6"
+  >
+    <div className="w-full max-w-2xl animate-rise rounded-control bg-paper p-6 shadow-2xl sm:p-12">
       {children}
     </div>
-    <JohnnyQuote line={johnnyLine} className="max-w-xl" />
+    <JohnnyQuote line={johnnyLine} surface="dark" className="max-w-2xl" />
   </main>
 );

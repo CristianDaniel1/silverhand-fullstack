@@ -8,27 +8,26 @@ interface InstrumentPriceProps {
   className?: string;
 }
 
-/** Card price, Pix price and installments, all as the API will charge them. */
+/**
+ * Card price and Pix price, as the API will charge them. The large size (product page)
+ * also lists the installments; cards leave them out to stay clean.
+ */
 export const InstrumentPrice = ({ instrument, size = 'sm', className }: InstrumentPriceProps) => {
   const { price, pixPrice, maxInstallments } = instrument;
   const installmentValue = price / maxInstallments;
   const isLarge = size === 'lg';
+  const detailClassName = cn('text-smoke', isLarge ? 'text-base' : 'text-sm');
 
   return (
     <div className={cn('flex flex-col gap-0.5', className)}>
-      <p
-        className={cn(
-          'font-display font-bold tracking-tight text-ink',
-          isLarge ? 'text-4xl' : 'text-xl',
-        )}
-      >
+      <p className={cn('font-semibold text-gold tabular-nums', isLarge ? 'text-4xl' : 'text-xl')}>
         {formatCurrency(price)}
       </p>
-      <p className={cn('text-smoke', isLarge ? 'text-base' : 'text-sm')}>
+      <p className={detailClassName}>
         <span className="font-semibold text-success">{formatCurrency(pixPrice)}</span> no Pix
       </p>
-      {maxInstallments > 1 && (
-        <p className={cn('text-smoke', isLarge ? 'text-base' : 'text-sm')}>
+      {isLarge && maxInstallments > 1 && (
+        <p className={detailClassName}>
           ou {maxInstallments}x de {formatCurrency(installmentValue)} sem juros
         </p>
       )}

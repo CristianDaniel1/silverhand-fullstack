@@ -1,6 +1,8 @@
 import { useState, type ComponentPropsWithRef } from 'react';
 import type { Surface } from '../../interfaces/surface.interface';
 import { cn } from '../../lib/cn';
+import { EyeIcon } from '../icons/EyeIcon';
+import { EyeSlashIcon } from '../icons/EyeSlashIcon';
 import { FormField } from './FormField';
 import { controlClasses, describedByIds } from './form-control.utils';
 
@@ -32,7 +34,7 @@ export const PasswordInput = ({
           type={isVisible ? 'text' : 'password'}
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={describedByIds({ id, hint, error })}
-          className={cn(controlClasses(surface, Boolean(error)), 'pr-20', className)}
+          className={cn(controlClasses(surface, Boolean(error)), 'pr-12', className)}
           {...props}
         />
         <button
@@ -41,12 +43,12 @@ export const PasswordInput = ({
           aria-label={isVisible ? 'Ocultar senha' : 'Mostrar senha'}
           onClick={() => setIsVisible((wasVisible) => !wasVisible)}
           className={cn(
-            'absolute inset-y-1 right-1 rounded-control px-3 text-sm font-semibold',
+            'absolute inset-y-1 right-1 flex items-center rounded-control px-2.5',
             'focus-visible:outline-2 focus-visible:outline-ember',
             surface === 'dark' ? 'text-chrome hover:text-bone' : 'text-smoke hover:text-ink',
           )}
         >
-          {isVisible ? 'Ocultar' : 'Mostrar'}
+          {isVisible ? <EyeSlashIcon className="size-5" /> : <EyeIcon className="size-5" />}
         </button>
       </div>
     </FormField>

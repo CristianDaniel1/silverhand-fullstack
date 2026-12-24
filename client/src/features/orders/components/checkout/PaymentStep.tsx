@@ -67,7 +67,7 @@ export const PaymentStep = ({
 
   return (
     <form onSubmit={handleSubmit(submitPayment)} noValidate className="flex flex-col gap-5">
-      <h2 className="font-display text-2xl font-bold text-ink">Como você quer pagar?</h2>
+      <h2 className="font-display text-2xl text-ink">Como você quer pagar?</h2>
       <fieldset className="grid gap-3 sm:grid-cols-2">
         <legend className="sr-only">Forma de pagamento</legend>
         <PaymentMethodOption

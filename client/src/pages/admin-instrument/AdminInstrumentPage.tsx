@@ -30,9 +30,7 @@ const EditInstrument = ({ id }: EditInstrumentProps) => {
       <title>{`${instrument.name} · Painel SilverHand`}</title>
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            {instrument.name}
-          </h1>
+          <h1 className="font-display text-3xl text-ink">{instrument.name}</h1>
           {instrument.archived && <Badge className="self-start">Arquivado: fora da loja</Badge>}
         </div>
         {!instrument.archived && (
@@ -43,7 +41,7 @@ const EditInstrument = ({ id }: EditInstrumentProps) => {
       </header>
       <InstrumentImages instrument={instrument} />
       <section aria-labelledby="instrument-data-title" className="flex flex-col gap-4">
-        <h2 id="instrument-data-title" className="font-display text-xl font-bold text-ink">
+        <h2 id="instrument-data-title" className="font-display text-xl text-ink">
           Dados
         </h2>
         {/* A new key remounts the form with the saved values when another instrument opens. */}
@@ -68,9 +66,7 @@ export const AdminInstrumentPage = () => {
       {isNew && (
         <>
           <title>Novo instrumento · Painel SilverHand</title>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            Novo instrumento
-          </h1>
+          <h1 className="font-display text-3xl text-ink">Novo instrumento</h1>
           <p className="-mt-4 text-smoke">As fotos são adicionadas depois de cadastrar.</p>
           <InstrumentForm />
         </>

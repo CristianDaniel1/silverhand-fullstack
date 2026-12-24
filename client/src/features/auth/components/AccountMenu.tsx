@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router';
 import { LockOpenIcon } from '@/shared/components/icons/LockOpenIcon';
 import { PackageIcon } from '@/shared/components/icons/PackageIcon';
@@ -14,6 +14,9 @@ import {
   HEADER_ICON_BUTTON_CLASSES,
 } from '../styles/account-menu.styles';
 
+/** Gap between the account button and its menu, in pixels. */
+const MENU_OFFSET_PX = 8;
+
 /**
  * "Entrar" for visitors; for signed-in users, a menu built on the native popover
  * (closes on Esc and on a click outside, and returns focus by itself).
@@ -22,7 +25,25 @@ export const AccountMenu = () => {
   const { userAuth, isPending } = useAuth();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+
+  // The popover lives in the top layer, so it is placed right under its button on opening.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    const placeUnderButton = (event: Event) => {
+      const button = buttonRef.current;
+      if (!button || !(event instanceof ToggleEvent) || event.newState !== 'open') return;
+      const buttonRect = button.getBoundingClientRect();
+      menu.style.top = `${buttonRect.bottom + MENU_OFFSET_PX}px`;
+      menu.style.right = `${Math.max(document.documentElement.clientWidth - buttonRect.right, MENU_OFFSET_PX)}px`;
+    };
+
+    menu.addEventListener('beforetoggle', placeUnderButton);
+    return () => menu.removeEventListener('beforetoggle', placeUnderButton);
+  }, [userAuth]);
 
   const closeMenu = () => menuRef.current?.hidePopover();
 
@@ -37,7 +58,12 @@ export const AccountMenu = () => {
 
   return (
     <>
-      <button type="button" popoverTarget={menuId} className={HEADER_ICON_BUTTON_CLASSES}>
+      <button
+        ref={buttonRef}
+        type="button"
+        popoverTarget={menuId}
+        className={HEADER_ICON_BUTTON_CLASSES}
+      >
         {userAuth.profilePic ? (
           <img src={userAuth.profilePic} alt="" className="size-7 rounded-full object-cover" />
         ) : (
@@ -52,7 +78,7 @@ export const AccountMenu = () => {
         ref={menuRef}
         id={menuId}
         popover="auto"
-        className="fixed inset-auto top-24 right-4 m-0 w-60 border border-stage-raised bg-stage p-2 text-bone shadow-2xl"
+        className="fixed inset-auto m-0 w-60 border border-stage-raised bg-stage p-2 text-bone shadow-2xl"
       >
         <p className="truncate px-3 py-2 text-sm text-chrome">{userAuth.email}</p>
         <ul className="flex flex-col">
