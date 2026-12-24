@@ -13,12 +13,21 @@ interface TabsProps {
   className?: string;
 }
 
-/** WAI-ARIA tabs: arrows, Home and End move between tabs; only the active tab is tabbable. */
+/**
+ * WAI-ARIA tabs: arrows, Home and End move between tabs; only the active tab is tabbable. The
+ * content of a tab mounts when it is first opened and stays mounted, so forms keep their input.
+ */
 export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }: TabsProps) => {
   const [activeTabId, setActiveTabId] = useState(defaultTabId ?? tabs[0]?.id);
+  const [openedTabIds, setOpenedTabIds] = useState([activeTabId]);
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
   const baseId = useId();
   const isDark = surface === 'dark';
+
+  const openTab = (tabId: string) => {
+    setActiveTabId(tabId);
+    setOpenedTabIds((current) => (current.includes(tabId) ? current : [...current, tabId]));
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const move = KEY_MOVES[event.key];
@@ -28,7 +37,7 @@ export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }
     const nextTab = tabs[move(index, tabs.length)];
     if (!nextTab) return;
 
-    setActiveTabId(nextTab.id);
+    openTab(nextTab.id);
     tabRefs.current.get(nextTab.id)?.focus();
   };
 
@@ -59,7 +68,7 @@ export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }
               aria-selected={isActive}
               aria-controls={`${baseId}-panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => setActiveTabId(tab.id)}
+              onClick={() => openTab(tab.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={cn(
                 'shrink-0 border-b-2 px-4 py-3 font-semibold whitespace-nowrap transition-colors',
@@ -86,7 +95,7 @@ export const Tabs = ({ label, tabs, defaultTabId, surface = 'light', className }
           tabIndex={0}
           className="pt-6 focus-visible:outline-2 focus-visible:outline-ember"
         >
-          {tab.content}
+          {openedTabIds.includes(tab.id) && tab.content}
         </div>
       ))}
     </div>

@@ -1,4 +1,4 @@
-import { AdminOrderList } from '@/features/orders';
+import { AdminOrderList } from '@/features/orders/admin';
 
 export const AdminOrdersPage = () => (
   <div className="flex flex-col gap-6">

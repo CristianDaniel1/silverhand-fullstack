@@ -18,13 +18,14 @@ interface StoreShellProps {
 
 /** Everything around a store page: header, cart drawer, footer and the jukebox. */
 export const StoreShell = ({ contentClassName, children }: StoreShellProps) => {
-  const { isError: isGuest } = useAuth();
+  const { userAuth, isError } = useAuth();
+  const isSignedIn = Boolean(userAuth);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
       <SkipLink />
       <Header />
-      <Cart isGuest={isGuest} />
+      <Cart isSignedIn={isSignedIn} isGuest={isError && !isSignedIn} />
       <div id={CONTENT_ID} className={cn('flex-1', contentClassName)}>
         {children}
       </div>

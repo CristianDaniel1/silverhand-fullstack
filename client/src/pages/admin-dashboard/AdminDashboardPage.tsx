@@ -1,5 +1,5 @@
 import { AdminSummaryCards, LowStockList } from '@/features/admin';
-import { RecentOrders } from '@/features/orders';
+import { RecentOrders } from '@/features/orders/admin';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ADMIN_ROUTES } from '@/shared/constants/routes.constants';

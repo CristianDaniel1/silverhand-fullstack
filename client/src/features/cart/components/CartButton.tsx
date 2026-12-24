@@ -2,9 +2,13 @@ import { CartIcon } from '@/shared/components/icons/CartIcon';
 import { useCart } from '../hooks/queries/useCart';
 import { useCartDrawerStore } from '../store/cart-drawer.store';
 
+interface CartButtonProps {
+  isSignedIn: boolean;
+}
+
 /** Header button that opens the cart drawer, with the number of units. */
-export const CartButton = () => {
-  const { data: cart } = useCart();
+export const CartButton = ({ isSignedIn }: CartButtonProps) => {
+  const { data: cart } = useCart(isSignedIn);
   const open = useCartDrawerStore((state) => state.open);
   const totalItems = cart?.totalItems ?? 0;
   const label = totalItems ? `Abrir carrinho, ${totalItems} itens` : 'Abrir carrinho';

@@ -1,5 +1,9 @@
 import { useParams } from 'react-router';
-import { InstrumentForm, InstrumentImages, useAdminInstrument } from '@/features/admin';
+import {
+  InstrumentForm,
+  InstrumentImages,
+  useAdminInstrument,
+} from '@/features/admin/instrument-editor';
 import { Badge } from '@/shared/components/ui/Badge';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ErrorState } from '@/shared/components/ui/ErrorState';

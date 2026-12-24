@@ -26,7 +26,7 @@ const buildCart = (quantity: number, stock = 5): Cart => ({
 
 /** Renders the line from the cached cart, as the drawer does. */
 const CartFromCache = () => {
-  const { data: cart } = useCart();
+  const { data: cart } = useCart(true);
   const cartItem = cart?.items[0];
   return cartItem ? <CartLine cartItem={cartItem} /> : <p>vazio</p>;
 };

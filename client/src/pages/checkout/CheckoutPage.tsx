@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/features/auth';
 import { cartKeys, CartLine, useCart } from '@/features/cart';
-import { CheckoutFlow } from '@/features/orders';
+import { CheckoutFlow } from '@/features/orders/checkout';
 import { EmptyState } from '@/shared/components/ui/EmptyState';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
@@ -13,7 +13,7 @@ import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 export const CheckoutPage = () => {
   const queryClient = useQueryClient();
   const { userAuth, isError: hasSessionError, refetch: refetchSession } = useAuth();
-  const { data: cart, isPending, isError, refetch } = useCart();
+  const { data: cart, isPending, isError, refetch } = useCart(Boolean(userAuth));
   const emptyCartLine = useJohnnyLine('emptyCart');
 
   const cartItems = cart?.items ?? [];

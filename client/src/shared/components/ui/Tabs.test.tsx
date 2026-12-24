@@ -16,7 +16,22 @@ describe('Tabs', () => {
 
     expect(screen.getByRole('tab', { name: 'Pedidos' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: 'Pedidos' })).toHaveTextContent('Lista de pedidos');
-    expect(screen.queryByText('Seus dados')).not.toBeVisible();
+    expect(screen.queryByText('Seus dados')).not.toBeInTheDocument();
+  });
+
+  test('mounts a tab when it is first opened and keeps what was typed in it', async () => {
+    const tabs = [
+      { id: 'orders', label: 'Pedidos', content: <p>Lista de pedidos</p> },
+      { id: 'data', label: 'Dados', content: <input aria-label="Nome" /> },
+    ];
+    render(<Tabs label="Perfil" tabs={tabs} />);
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Dados' }));
+    await userEvent.type(screen.getByLabelText('Nome'), 'Johnny');
+    await userEvent.click(screen.getByRole('tab', { name: 'Pedidos' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Dados' }));
+
+    expect(screen.getByLabelText('Nome')).toHaveValue('Johnny');
   });
 
   test('moves between tabs with the arrow keys, Home and End', async () => {

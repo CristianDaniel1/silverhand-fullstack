@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { AdminOrderDetails, useOrder } from '@/features/orders';
+import { AdminOrderDetails, useOrder } from '@/features/orders/admin';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Skeleton } from '@/shared/components/ui/Skeleton';

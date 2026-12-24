@@ -12,15 +12,16 @@ import { CartLine } from './CartLine';
 import { EmptyCart } from './EmptyCart';
 
 interface CartProps {
-  /** Visitors see an invitation to sign in instead of items. */
+  isSignedIn: boolean;
+  /** Visitors see an invitation to sign in. False, like `isSignedIn`, until the session loads. */
   isGuest: boolean;
 }
 
 /** Cart drawer opened from the header (a modal side panel). */
-export const Cart = ({ isGuest }: CartProps) => {
+export const Cart = ({ isSignedIn, isGuest }: CartProps) => {
   const isOpen = useCartDrawerStore((state) => state.isOpen);
   const close = useCartDrawerStore((state) => state.close);
-  const { data: cart, isPending } = useCart();
+  const { data: cart, isPending } = useCart(isSignedIn);
   const { mutate: clearCart, isPending: isClearing } = useClearCart();
 
   const cartItems = cart?.items ?? [];

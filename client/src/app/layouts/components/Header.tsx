@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { AccountMenu } from '@/features/auth';
+import { AccountMenu, useAuth } from '@/features/auth';
 import { CartButton } from '@/features/cart';
 import { JukeboxButton } from '@/features/jukebox';
 import { catalogPath, readCatalogFilters, SearchForm } from '@/features/catalog';
@@ -14,6 +14,7 @@ import { MobileMenu } from './MobileMenu';
 /** Store header: stays on top while scrolling; the menu becomes a side panel on small screens. */
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { userAuth } = useAuth();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const currentSearch =
@@ -55,7 +56,7 @@ export const Header = () => {
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <JukeboxButton />
           <AccountMenu />
-          <CartButton />
+          <CartButton isSignedIn={Boolean(userAuth)} />
         </div>
       </div>
       <MobileMenu
