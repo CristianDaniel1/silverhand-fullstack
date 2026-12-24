@@ -1,6 +1,3 @@
-// Fails the build when the first load of the store grows past its budget: the entry script,
-// the modules it preloads and the CSS of dist/index.html, measured gzipped.
-// Run after `vite build` (the client's build script does it).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -15,8 +12,6 @@ interface Budget {
 
 const DIST = resolve(import.meta.dirname, '..', 'dist');
 
-// Measured in stage 10 (JS 202 kB, CSS 12.5 kB) plus a little room. Raise it on purpose,
-// never to silence a regression.
 const BUDGETS: Budget[] = [
   {
     label: 'JavaScript inicial',
@@ -35,6 +30,8 @@ let hasFailed = false;
 
 for (const budget of BUDGETS) {
   const files = [...html.matchAll(budget.pattern)].map((match) => match[1] ?? '');
+  if (!files.length) throw new Error(`${budget.label}: nenhum arquivo em dist/index.html`);
+
   const gzippedBytes = files.reduce(
     (total, file) => total + gzipSync(readFileSync(resolve(DIST, file))).length,
     0,

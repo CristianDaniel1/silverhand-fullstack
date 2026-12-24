@@ -19,8 +19,6 @@ const FRAMEWORK_IMPORTS = [
   'zod',
 ];
 
-// Rules from the typescript-code-style skill: errors in the refactored code (server in stage 4,
-// client in stage 6), warnings only for root scripts and configs.
 const codeStyleRules = {
   'func-style': ['warn', 'expression'],
   'prefer-arrow-callback': 'warn',
@@ -99,8 +97,6 @@ export default tseslint.config(
     ),
   },
   {
-    // Clean Architecture boundaries: the domain depends on nothing; the application only on
-    // the domain and its own ports. Frameworks and adapters stay in infrastructure/presentation.
     files: ['server/src/domain/**/*.ts', 'server/src/application/**/*.ts'],
     rules: {
       'no-restricted-imports': [
@@ -190,8 +186,6 @@ export default tseslint.config(
     rules: clientBoundary([FEATURE_INTERNALS]),
   },
   {
-    // The demo's mock API stands in for the server: it may use shared contracts only, and no
-    // other layer may import it (main.tsx loads it dynamically, in demo builds only).
     files: ['client/src/demo/**/*.{ts,tsx}'],
     rules: clientBoundary([
       {
@@ -208,13 +202,11 @@ export default tseslint.config(
     ]),
   },
   {
-    // The contract test checks the demo with the store's own API functions and schemas.
     files: ['client/src/demo/demo.contract.test.ts'],
     rules: clientBoundary([]),
   },
   prettier,
   {
-    // A forgotten `await` lets a Playwright test pass without checking anything.
     ...playwright.configs['flat/recommended'],
     files: ['client/e2e/**/*.ts', 'client/e2e-demo/**/*.ts'],
     languageOptions: {
@@ -223,12 +215,10 @@ export default tseslint.config(
     rules: {
       ...playwright.configs['flat/recommended'].rules,
       '@typescript-eslint/no-floating-promises': 'error',
-      // Some specs check through helpers.
       'playwright/expect-expect': ['error', { assertFunctionNames: ['checkPage'] }],
     },
   },
   {
-    // Playwright fixtures receive a `use` callback that is not React's hook.
     files: ['client/e2e/**/*.ts'],
     rules: { 'react-hooks/rules-of-hooks': 'off' },
   },

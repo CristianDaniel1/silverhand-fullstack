@@ -1,6 +1,3 @@
-// Checks WCAG contrast of every text/background pair of the design system and writes
-// docs/identidade/contraste.md. Fails when a pair is below its minimum.
-// Run with: pnpm --filter @silverhand/web contrast
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 

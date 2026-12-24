@@ -1,7 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Smoke test of the demo build (pnpm e2e:demo): the store served as static files, with no API
-// at all; the mock API of src/demo answers in the browser, as on the published demo.
 const DEMO_PORT = 5175;
 const DEMO_URL = `http://localhost:${DEMO_PORT}`;
 const isCi = Boolean(process.env.CI);

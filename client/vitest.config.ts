@@ -10,9 +10,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/shared/testing/setup.ts'],
     css: false,
-    // Playwright specs (e2e/) run with `pnpm e2e`, not with Vitest.
     include: ['src/**/*.test.{ts,tsx}'],
-    // A report only (pnpm test:coverage); the bar is set by review, not by a number.
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

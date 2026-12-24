@@ -1,25 +1,16 @@
-# API image (docker compose --profile full). Build context: the repo root (pnpm workspace).
-
 FROM node:26-alpine AS base
-# Node 25+ no longer ships corepack; pin the pnpm of package.json.
 RUN npm install --global pnpm@12.18.0
-# The root "prepare" script installs git hooks; there is no git in the image.
 ENV HUSKY=0
 WORKDIR /repo
 
-# Dependencies first, so code changes do not reinstall them.
 FROM base AS build
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY server/package.json server/
 RUN pnpm install --frozen-lockfile --filter @silverhand/api
 COPY server server
-# prisma.config.ts asks for the database URL even to generate the client; no connection is made.
 RUN POSTGRES_URL=postgresql://build@localhost/build pnpm --filter @silverhand/api build \
   && pnpm --filter @silverhand/api deploy --prod /prod/api
 
-# Only the compiled API and its production dependencies, run as the unprivileged node user.
-# Migrations and the seed run in the build stage (compose service api-migrate), which has the
-# Prisma CLI.
 FROM node:26-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app

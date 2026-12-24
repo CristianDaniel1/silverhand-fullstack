@@ -1,9 +1,8 @@
-// Writes dist/robots.txt and, when VITE_SITE_URL is set, dist/sitemap.xml with the public
-// pages and every instrument of the seed. Runs after `vite build` (see the build script).
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { instrumentsData } from '../../server/src/data/seed/data.ts';
+import { createSlug } from './create-slug.ts';
 
 const CLIENT_DIR = resolve(import.meta.dirname, '..');
 const DIST = resolve(CLIENT_DIR, 'dist');
@@ -18,15 +17,6 @@ const PUBLIC_PATHS = [
   '/instrumentos?categoria=contrabaixo',
   '/instrumentos?categoria=violao',
 ];
-
-/** Same rule as InstrumentEntity.createSlug on the server; keep both in step. */
-const createSlug = (name: string) =>
-  name
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 
 const escapeXml = (text: string) => text.replaceAll('&', '&amp;');
 

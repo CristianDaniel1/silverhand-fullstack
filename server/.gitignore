@@ -12,5 +12,4 @@ src/generated/
 build/
 coverage/
 
-# Images uploaded in development (local storage)
 /uploads

@@ -52,5 +52,5 @@ O build `pnpm build:demo` (`VITE_APP_MODE=demo`) inicia o MSW antes do React. O 
 ## Infraestrutura
 
 - **Docker Compose:** Postgres 17, Mailpit e Adminer para o desenvolvimento. O perfil `full` (`pnpm docker:up`) adiciona a API e a loja (nginx), com um banco próprio.
-- **CI (GitHub Actions):** um job roda `pnpm verify` (formatação, lint, tipos, testes e build) e outro roda os dois e2e do Playwright.
+- **CI (GitHub Actions):** um job roda `pnpm verify` (formatação, lint, tipos, testes e build), outro roda os dois e2e do Playwright e um terceiro constrói as imagens Docker.
 - **Qualidade:** Prettier, ESLint com as fronteiras de camadas, Husky com lint-staged e commitlint (Conventional Commits).

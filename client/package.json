@@ -9,7 +9,7 @@
     "seo-files": "node scripts/generate-seo-files.ts",
     "bundle-size": "node scripts/check-bundle-size.ts",
     "build:demo": "tsc -b && vite build --mode demo && pnpm seo-files",
-    "demo:seed": "node scripts/export-demo-seed.ts",
+    "demo:seed": "node scripts/export-demo-seed.ts && pnpm -w exec prettier --write client/src/demo/data",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "pnpm contrast && vitest run",
