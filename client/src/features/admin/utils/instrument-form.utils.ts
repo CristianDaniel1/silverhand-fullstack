@@ -1,9 +1,7 @@
 import type { Instrument } from '@/shared/interfaces/instrument.interface';
+import { EMPTY_SPEC } from '../data/empty-spec.data';
 import type { InstrumentBody } from '../interfaces/instrument-body.interface';
 import type { InstrumentFormInput, InstrumentFormValues } from '../schemas/instrument-form.schema';
-
-/** One empty row, so a new instrument starts with a place to type the first spec. */
-const EMPTY_SPEC = { label: '', value: '' };
 
 /** Starting values of the form: the instrument being edited, or blanks for a new one. */
 export const toInstrumentFormInput = (instrument?: Instrument): InstrumentFormInput => {

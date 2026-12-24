@@ -10,11 +10,12 @@ import { PAGE_PARAM, adminInstrumentRoute } from '@/shared/constants/routes.cons
 import { CATEGORY_LABELS } from '@/shared/data/instrument-categories.data';
 import { cn } from '@/shared/lib/cn';
 import { formatCurrency } from '@/shared/utils/format.utils';
+import { readPage } from '@/shared/utils/pagination.utils';
 import { ARCHIVED_PARAM, CATEGORY_PARAM, SEARCH_PARAM } from '../constants/admin.constants';
 import { ARCHIVED_OPTIONS, CATEGORY_OPTIONS } from '../data/instrument-options.data';
 import { useAdminInstruments } from '../hooks/queries/useAdminInstruments';
 import { useAdminTableParams } from '../hooks/useAdminTableParams';
-import { readArchived, readCategory, readPage } from '../utils/admin-params.utils';
+import { readArchived, readCategory } from '../utils/admin-params.utils';
 import { AdminSearchForm } from './AdminSearchForm';
 import { InstrumentArchiveButton } from './InstrumentArchiveButton';
 

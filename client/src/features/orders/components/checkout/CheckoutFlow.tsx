@@ -21,7 +21,10 @@ interface CheckoutFlowProps {
   onOrderPlaced: () => Promise<void> | void;
 }
 
-/** Delivery → payment → review, with the API's quote always beside it. */
+/**
+ * Delivery → payment → review, with the API's quote always beside it. The card is never stored:
+ * reloading the review step asks for the payment again.
+ */
 export const CheckoutFlow = ({ user, cartSignature, items, onOrderPlaced }: CheckoutFlowProps) => {
   const { currentStep, goToStep } = useCheckoutStep();
   const [shipping, setShipping] = useState<OrderShipping>({
@@ -39,7 +42,6 @@ export const CheckoutFlow = ({ user, cartSignature, items, onOrderPlaced }: Chec
   });
   const { mutate: createOrder, isPending: isPlacingOrder } = useCreateOrder({ onOrderPlaced });
 
-  // Reloading the review step loses the card (it is never stored): ask for the payment again.
   const step = currentStep === 'revisao' && !payment ? 'pagamento' : currentStep;
 
   const handleShipping = (newShipping: OrderShipping) => {

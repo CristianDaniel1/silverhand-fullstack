@@ -7,15 +7,13 @@ import { UserCircleIcon } from '@/shared/components/icons/UserCircleIcon';
 import { UserIcon } from '@/shared/components/icons/UserIcon';
 import { MY_ORDERS_ROUTE, ROUTES } from '@/shared/constants/routes.constants';
 import { firstName } from '@/shared/utils/string.utils';
+import { MENU_OFFSET_PX } from '../constants/auth.constants';
 import { useLogout } from '../hooks/mutations/useLogout';
 import { useAuth } from '../hooks/queries/useAuth';
 import {
   ACCOUNT_MENU_ITEM_CLASSES,
   HEADER_ICON_BUTTON_CLASSES,
 } from '../styles/account-menu.styles';
-
-/** Gap between the account button and its menu, in pixels. */
-const MENU_OFFSET_PX = 8;
 
 /**
  * "Entrar" for visitors; for signed-in users, a menu built on the native popover
@@ -28,11 +26,11 @@ export const AccountMenu = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
-  // The popover lives in the top layer, so it is placed right under its button on opening.
   useEffect(() => {
     const menu = menuRef.current;
     if (!menu) return;
 
+    /** The popover lives in the top layer, away from the button, so it is placed on opening. */
     const placeUnderButton = (event: Event) => {
       const button = buttonRef.current;
       if (!button || !(event instanceof ToggleEvent) || event.newState !== 'open') return;

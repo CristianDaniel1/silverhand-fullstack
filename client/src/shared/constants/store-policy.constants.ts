@@ -1,14 +1,11 @@
-// The API applies these rules; keep in sync with pricing.constants.ts and cart.constants.ts
-// in server/src/domain.
-
-/** Orders from this subtotal ship for free, in reais. */
+/** Orders from this subtotal ship for free, in reais (server's pricing.constants.ts). */
 export const FREE_SHIPPING_FROM = 3000;
 
-/** Discount on the products when paying with Pix. */
+/** Discount on the products when paying with Pix (server's pricing.constants.ts). */
 export const PIX_DISCOUNT_PERCENT = 10;
 
-/** Units of one instrument allowed in a cart (the API refuses more). */
+/** Units of one instrument allowed in a cart (server's cart.constants.ts). */
 export const MAX_QUANTITY_PER_ITEM = 10;
 
-/** Most interest-free card installments. */
+/** Most interest-free card installments (server's pricing.constants.ts). */
 export const MAX_INSTALLMENTS = 10;

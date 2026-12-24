@@ -1,8 +1,7 @@
 import type { OrderStatus } from '@/shared/interfaces/order-status.interface';
 import type { DemoDb, DemoRating, DemoReview } from '../interfaces/demo-db.interface';
 
-// Same rules as the API's reviews (server/src/domain/reviews).
-
+/** Limits of a review, the same as the API's (server/src/domain/reviews). */
 export const MIN_RATING = 1;
 export const MAX_RATING = 5;
 export const MAX_REVIEW_COMMENT_LENGTH = 1000;
@@ -57,7 +56,9 @@ export const ratingSummaryOf = (reviews: DemoReview[]) => ({
 
 /** Recalculates the rating kept on an instrument after its reviews change. */
 export const refreshInstrumentRating = (db: DemoDb, instrumentId: number) => {
-  const instrument = db.instruments.find((candidate) => candidate.id === instrumentId);
+  const instrument = db.instruments.find(
+    (storedInstrument) => storedInstrument.id === instrumentId,
+  );
   if (!instrument) return;
 
   const reviews = db.reviews.filter((review) => review.instrumentId === instrumentId);

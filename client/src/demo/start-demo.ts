@@ -1,4 +1,5 @@
 import { setupWorker } from 'msw/browser';
+import { BASE_PATH } from '@/shared/config/env';
 import { demoHandlers } from './handlers';
 
 /**
@@ -10,6 +11,6 @@ export const startDemo = async () => {
   await worker.start({
     onUnhandledFrame: 'bypass',
     quiet: true,
-    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+    serviceWorker: { url: `${BASE_PATH}mockServiceWorker.js` },
   });
 };

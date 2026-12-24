@@ -16,7 +16,6 @@ export const fetchInstruments = async ({
   limit = CATALOG_PAGE_SIZE,
   ...filters
 }: FetchInstrumentsParams): Promise<Page<Instrument>> => {
-  // axios encodes the params (a search like "Jazz & Blues" must not break the URL)
   const response = await http.get<unknown>('instruments', {
     params: { ...filters, limit },
     signal,

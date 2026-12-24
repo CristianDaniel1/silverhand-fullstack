@@ -14,7 +14,8 @@ interface InstrumentCardProps {
 
 /**
  * Catalog card in the original store's style: the photo fills the square and, on hover,
- * zooms in and rises behind the text.
+ * zooms in and rises behind the text. The name link covers the whole card; the action sits
+ * above it and keeps its own click.
  */
 export const InstrumentCard = ({ instrument, action }: InstrumentCardProps) => (
   <li className="group relative flex flex-col overflow-clip rounded-sm border border-ink/10 bg-paper">
@@ -35,7 +36,6 @@ export const InstrumentCard = ({ instrument, action }: InstrumentCardProps) => (
           {instrument.brand}
         </p>
         <h3 className="mt-1 line-clamp-2 text-ink lg:text-lg">
-          {/* The whole card is clickable through this link's overlay. */}
           <Link
             to={instrumentPath(instrument)}
             className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-3 after:focus-visible:outline-ember"
@@ -60,7 +60,6 @@ export const InstrumentCard = ({ instrument, action }: InstrumentCardProps) => (
         </span>
       </p>
       <InstrumentPrice instrument={instrument} className="mt-auto pt-2" />
-      {/* Above the link overlay, so the action keeps its own click. */}
       {action && <div className="relative z-10">{action}</div>}
     </div>
   </li>

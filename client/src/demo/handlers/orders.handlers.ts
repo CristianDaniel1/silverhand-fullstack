@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import type { OrderStatus } from '@/shared/interfaces/order-status.interface';
+import { onlyDigits } from '@/shared/utils/mask.utils';
 import { getDb, saveDb } from '../db/demo-db';
 import type {
   DemoOrder,
@@ -48,7 +49,7 @@ const byNewest = (first: DemoOrder, second: DemoOrder) =>
 
 /** An order its owner (or an admin) can see; others get a 404, as on the API. */
 const findOrderFor = (user: DemoUser, id: string) => {
-  const order = getDb().orders.find((candidate) => candidate.id === id);
+  const order = getDb().orders.find((storedOrder) => storedOrder.id === id);
   const canSee = order && (order.userId === user.id || user.role === 'ADMIN_ROLE');
   if (!order || !canSee) throw notFound('ORDER_NOT_FOUND', 'Pedido não encontrado');
   return order;
@@ -97,7 +98,7 @@ const changeStatus = (order: DemoOrder, status: OrderStatus) => {
   if (STOCK_RELEASING_STATUSES.includes(status)) {
     for (const orderItem of order.items) {
       const instrument = getDb().instruments.find(
-        (candidate) => candidate.id === orderItem.instrumentId,
+        (storedInstrument) => storedInstrument.id === orderItem.instrumentId,
       );
       if (instrument) instrument.stock += orderItem.quantity;
     }
@@ -120,7 +121,7 @@ const readShipping = (user: DemoUser, shipping: unknown): DemoShipping => {
   };
   return {
     recipientName: read('recipientName') ?? user.name,
-    zipCode: (read('zipCode') ?? user.zipCode).replace(/\D/g, ''),
+    zipCode: onlyDigits(read('zipCode') ?? user.zipCode),
     address: read('address') ?? user.address,
   };
 };
@@ -130,7 +131,7 @@ export const orderHandlers = [
     const user = requireUser();
     const url = new URL(request.url);
     const paymentMethod = url.searchParams.get('paymentMethod');
-    const zipCode = (url.searchParams.get('zipCode') ?? '').replace(/\D/g, '');
+    const zipCode = onlyDigits(url.searchParams.get('zipCode') ?? '');
     if (!isPaymentMethod(paymentMethod) || zipCode.length !== 8) {
       throw apiError(422, 'VALIDATION_ERROR', 'Erro ao validar os dados');
     }
@@ -162,7 +163,9 @@ export const orderHandlers = [
     if (isCardPayment) assertInstallments(pricing.total, installments);
 
     const reserved = cart.items.map((cartItem) => {
-      const instrument = db.instruments.find((candidate) => candidate.id === cartItem.instrumentId);
+      const instrument = db.instruments.find(
+        (storedInstrument) => storedInstrument.id === cartItem.instrumentId,
+      );
       if (!instrument || instrument.archivedAt !== null || instrument.stock < cartItem.quantity) {
         throw businessRule('OUT_OF_STOCK', `${instrument?.name ?? 'Um item'} acabou de esgotar`);
       }

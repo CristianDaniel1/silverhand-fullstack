@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { fetchAddressByZipCode } from '../api/via-cep.api';
 import { ZIP_CODE_LENGTH } from '../constants/via-cep.constants';
 import type { AddressLookupStatus } from '../interfaces/address-lookup-status.interface';
+import { reportError } from '../lib/report-error';
 import { onlyDigits } from '../utils/mask.utils';
 
 /**
@@ -40,8 +41,10 @@ export const useAddressLookup = (onAddressFound: (address: string) => void) => {
       }
       onAddressFound(address);
       setStatus('found');
-    } catch {
-      if (!lookup.signal.aborted) setStatus('failed');
+    } catch (error) {
+      if (lookup.signal.aborted) return;
+      reportError('address: look the CEP up', error);
+      setStatus('failed');
     }
   };
 

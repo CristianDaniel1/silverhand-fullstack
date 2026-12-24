@@ -11,8 +11,7 @@ import { ORDER_TRANSITIONS } from '../rules/order-status.rules';
 import { maxInstallmentsFor, pixPriceOf } from '../rules/pricing.rules';
 import { authorDisplayName } from '../rules/review.rules';
 
-// Records → the exact JSON the API sends (see server/src/application/*/dtos).
-
+/** An instrument exactly as the API sends it (see the dtos in server/src/application). */
 export const toInstrumentResponse = (instrument: DemoInstrument) => {
   const { archivedAt, ...fields } = instrument;
   return {
@@ -39,7 +38,9 @@ export const toReviewResponse = (review: DemoReview, db: DemoDb) => {
 
 /** A review of the user's own list: no author, but the instrument it is about. */
 export const toAuthoredReviewResponse = (review: DemoReview, db: DemoDb) => {
-  const instrument = db.instruments.find((candidate) => candidate.id === review.instrumentId);
+  const instrument = db.instruments.find(
+    (storedInstrument) => storedInstrument.id === review.instrumentId,
+  );
   return {
     id: review.id,
     rating: review.rating,
@@ -67,7 +68,9 @@ export const lineTotalOf = (price: number, quantity: number) => toReais(toCents(
 
 export const toCartResponse = (cart: DemoCart, db: DemoDb) => {
   const items = cart.items.flatMap((cartItem) => {
-    const instrument = db.instruments.find((candidate) => candidate.id === cartItem.instrumentId);
+    const instrument = db.instruments.find(
+      (storedInstrument) => storedInstrument.id === cartItem.instrumentId,
+    );
     if (!instrument) return [];
     return [
       {

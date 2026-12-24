@@ -19,7 +19,9 @@ const REVIEWS_PATH = '/instruments/:instrumentId/reviews';
 /** The instrument of the route, if it is in the store (archived ones are not). */
 const requireInstrumentId = (db: DemoDb, instrumentIdParam: unknown): number => {
   const instrumentId = Number(instrumentIdParam);
-  const instrument = db.instruments.find((candidate) => candidate.id === instrumentId);
+  const instrument = db.instruments.find(
+    (storedInstrument) => storedInstrument.id === instrumentId,
+  );
   if (!instrument || instrument.archivedAt !== null) {
     throw notFound('INSTRUMENT_NOT_FOUND', 'Instrumento não encontrado');
   }
@@ -120,7 +122,7 @@ export const reviewHandlers = [
     const review = findOwnReview(db, user.id, instrumentId);
     if (!review) throw notFound('REVIEW_NOT_FOUND', 'Avaliação não encontrada');
 
-    db.reviews = db.reviews.filter((candidate) => candidate.id !== review.id);
+    db.reviews = db.reviews.filter((storedReview) => storedReview.id !== review.id);
     refreshInstrumentRating(db, instrumentId);
     saveDb();
     return new HttpResponse(null, { status: 204 });

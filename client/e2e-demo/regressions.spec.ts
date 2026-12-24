@@ -46,4 +46,17 @@ test.describe('store behavior', () => {
 
     await expect(page).toHaveURL('/');
   });
+
+  test('lets keyboard users skip to the content of the admin panel', async ({ page }) => {
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'Visão geral' })).toBeVisible();
+
+    await page.keyboard.press('Tab');
+    const skipLink = page.getByRole('link', { name: 'Pular para o conteúdo' });
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toHaveAttribute(
+      'href',
+      `#${await page.getByRole('main').getAttribute('id')}`,
+    );
+  });
 });

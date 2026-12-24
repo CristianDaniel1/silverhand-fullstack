@@ -1,10 +1,10 @@
 import { StarIcon } from '../icons/StarIcon';
 import { cn } from '../../lib/cn';
 import { formatRating } from '../../utils/format.utils';
+import { MAX_STARS } from './constants/rating-stars.constants';
 import type { RatingStarsSize } from './interfaces/rating-stars.interface';
 import { STAR_SIZE_CLASSES } from './styles/rating-stars.styles';
 
-const MAX_STARS = 5;
 const STAR_KEYS = Array.from({ length: MAX_STARS }, (_, index) => `star-${index + 1}`);
 
 interface RatingStarsProps {

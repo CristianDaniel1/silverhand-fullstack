@@ -2,6 +2,7 @@ import type { Page } from '@/shared/interfaces/page.interface';
 import { http } from '@/shared/lib/http';
 import { parseResponse } from '@/shared/lib/parse-response';
 import { REVIEWS_PAGE_SIZE } from '../constants/reviews.constants';
+import type { FetchInstrumentReviewsParams } from '../interfaces/fetch-instrument-reviews-params.interface';
 import type {
   AuthoredReview,
   InstrumentReviewsPage,
@@ -15,12 +16,6 @@ import {
   MyReviewSchema,
   ReviewSchema,
 } from '../schemas/review.response.schema';
-
-interface FetchInstrumentReviewsParams {
-  instrumentId: number;
-  page: number;
-  signal?: AbortSignal;
-}
 
 const reviewsPath = (instrumentId: number) => `instruments/${instrumentId}/reviews`;
 

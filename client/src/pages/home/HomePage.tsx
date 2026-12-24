@@ -10,7 +10,7 @@ import { FEATURED_SECTION_ID, ROUTES } from '@/shared/constants/routes.constants
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { CATEGORY_TILES } from './data/category-tiles.data';
 import { STYLE_TILES } from './data/style-tiles.data';
-import { HeroSlider } from './HeroSlider';
+import { HeroSlider } from './components/HeroSlider';
 import { TILE_LABEL_CLASSES } from './styles/home-page.styles';
 
 /** Home page: hero, categories, Johnny's picks and the "SilverHand Style" mood board. */

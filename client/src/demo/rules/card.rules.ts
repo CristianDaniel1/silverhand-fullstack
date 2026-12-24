@@ -1,3 +1,4 @@
+import { onlyDigits } from '@/shared/utils/mask.utils';
 import { TEST_CARD_NUMBERS } from '../data/test-cards.data';
 
 export interface DemoCardInput {
@@ -32,7 +33,7 @@ const isExpired = (expiry: string) => {
 
 /** Fake charge, as the API's FakePaymentGateway: valid cards pass, the test decline card fails. */
 export const chargeCard = (card: DemoCardInput): DemoCardCharge => {
-  const digits = card.number.replace(/\D/g, '');
+  const digits = onlyDigits(card.number);
   const last4 = digits.slice(-4);
 
   if (!isValidCardNumber(digits)) {

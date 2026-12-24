@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
-
-/** Time each slide stays on screen while the carousel plays. */
-const AUTOPLAY_INTERVAL_MS = 6000;
-
-/** Share of the carousel width a drag must cover to change the slide. */
-const SWIPE_THRESHOLD = 0.15;
+import { AUTOPLAY_INTERVAL_MS, SWIPE_THRESHOLD } from '../constants/carousel.constants';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * Slide state for a looping carousel: arrows, autoplay (paused by the user or while keyboard
- * focus is inside, and off with reduced motion) and pointer dragging (mouse and touch).
+ * focus is inside, and off with reduced motion) and pointer dragging (mouse and touch). Every
+ * change restarts the interval, so a slide picked by hand stays for the full time.
  *
  * @param slideCount - Number of slides.
  */
@@ -29,7 +25,6 @@ export const useCarousel = (slideCount: number) => {
 
   const showNextSlide = () => setSlideIndex((index) => (index >= slideCount - 1 ? 0 : index + 1));
 
-  // Restarts after every slide change, so a manual change gets a full interval too.
   useEffect(() => {
     if (!isPlaying) return;
     const timeoutId = window.setTimeout(
@@ -40,8 +35,8 @@ export const useCarousel = (slideCount: number) => {
   }, [isPlaying, slideIndex, slideCount]);
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
-    // Buttons and links inside the carousel keep their own clicks.
-    if (event.button !== 0 || (event.target as HTMLElement).closest('a, button')) return;
+    const isOnControl = event.target instanceof Element && event.target.closest('a, button');
+    if (event.button !== 0 || isOnControl) return;
     dragStartX.current = event.clientX;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -60,6 +55,10 @@ export const useCarousel = (slideCount: number) => {
     setDragOffset(0);
   };
 
+  /** A mouse click also leaves the focus on a button or link, but it does not pause. */
+  const pauseOnKeyboardFocus = (event: FocusEvent<HTMLElement>) =>
+    setIsInteracting(event.target.matches(':focus-visible'));
+
   return {
     slideIndex,
     dragOffset,
@@ -74,9 +73,7 @@ export const useCarousel = (slideCount: number) => {
       onPointerMove: handlePointerMove,
       onPointerUp: finishDrag,
       onPointerCancel: finishDrag,
-      // Only keyboard focus pauses: a mouse click leaves focus behind on a button or link.
-      onFocus: (event: FocusEvent<HTMLElement>) =>
-        setIsInteracting(event.target.matches(':focus-visible')),
+      onFocus: pauseOnKeyboardFocus,
       onBlur: () => setIsInteracting(false),
     },
   };

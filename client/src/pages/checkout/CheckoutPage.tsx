@@ -21,6 +21,8 @@ export const CheckoutPage = () => {
     .map((cartItem) => `${cartItem.id}:${cartItem.quantity}`)
     .join(',');
 
+  const refreshEmptiedCart = () => queryClient.invalidateQueries({ queryKey: cartKeys.all });
+
   const renderContent = () => {
     if (hasSessionError && !userAuth) {
       return (
@@ -61,8 +63,7 @@ export const CheckoutPage = () => {
             ))}
           </ul>
         }
-        // The API empties the cart with the order: refresh it.
-        onOrderPlaced={() => queryClient.invalidateQueries({ queryKey: cartKeys.all })}
+        onOrderPlaced={refreshEmptiedCart}
       />
     );
   };

@@ -5,9 +5,9 @@ const EmailFieldSchema = z.email({
   error: (issue) => (issue.input ? 'E-mail inválido' : 'Informe o seu e-mail'),
 });
 
+/** The password only has to be present: the rules of a new one do not apply to signing in. */
 export const LoginSchema = z.object({
   email: EmailFieldSchema,
-  // Only presence: the rules of a new password do not apply to signing in.
   password: z.string().min(1, 'Informe a sua senha'),
 });
 

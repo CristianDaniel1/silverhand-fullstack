@@ -12,7 +12,7 @@ export { SpecsTable } from './components/SpecsTable';
 export { StockBadge } from './components/StockBadge';
 export { CATALOG_CATEGORY_BY_CODE, CATEGORY_TITLES } from './data/catalog-filters.data';
 export type { CatalogCategory } from './interfaces/catalog-filters.interface';
-export { readCatalogFilters } from './hooks/useCatalogParams';
+export { readCatalogFilters } from './utils/catalog-params.utils';
 export {
   catalogPath,
   instrumentIdFromLegacyParam,

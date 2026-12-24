@@ -42,7 +42,7 @@ export const Dialog = ({
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
-  // The dialog has no padding, so a click whose target is the dialog itself hit the backdrop.
+  /** The dialog has no padding, so a click whose target is the dialog itself hit the backdrop. */
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) onClose();
   };

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { ZIP_CODE_LENGTH } from '@/shared/constants/via-cep.constants';
 import { onlyDigits } from '@/shared/utils/mask.utils';
 import type { PaymentMethod } from '../../interfaces/order.interface';
 import { fetchOrderQuote } from '../../api/orders.api';
@@ -18,7 +19,7 @@ export const useOrderQuote = ({ zipCode, paymentMethod, cartSignature }: UseOrde
   return useQuery({
     queryKey: orderKeys.quote({ zipCode: zipCodeDigits, paymentMethod }, cartSignature),
     queryFn: ({ signal }) => fetchOrderQuote({ zipCode: zipCodeDigits, paymentMethod }, signal),
-    enabled: zipCodeDigits.length === 8 && Boolean(cartSignature),
+    enabled: zipCodeDigits.length === ZIP_CODE_LENGTH && Boolean(cartSignature),
     placeholderData: (previousQuote) => previousQuote,
   });
 };

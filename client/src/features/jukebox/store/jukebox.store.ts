@@ -5,7 +5,7 @@ import { PLAYLIST } from '../data/playlist.data';
 import type { JukeboxState } from '../interfaces/jukebox-state.interface';
 import { safeLocalStorage } from '../utils/safe-storage.utils';
 
-/** The stored track, or the first one if storage holds something unexpected. */
+/** The stored track, or the first one when it is not in the playlist (anymore). */
 const readStoredIndex = (persisted: unknown): number => {
   const trackIndex =
     typeof persisted === 'object' && persisted && 'trackIndex' in persisted
@@ -41,7 +41,6 @@ export const useJukeboxStore = create<JukeboxState>()(
       name: JUKEBOX_STORAGE_KEY,
       storage: createJSONStorage(() => safeLocalStorage),
       partialize: (state) => ({ trackIndex: state.trackIndex }),
-      // An index from an older, longer playlist falls back to the first track.
       merge: (persisted, current) => ({ ...current, trackIndex: readStoredIndex(persisted) }),
     },
   ),

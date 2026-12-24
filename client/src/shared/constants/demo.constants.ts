@@ -1,9 +1,3 @@
-/**
- * Demo mode (VITE_APP_MODE=demo): the store runs alone in the browser and a mock API answers
- * every request. Statically false in the regular build, so demo-only code is dropped.
- */
-export const IS_DEMO = import.meta.env.VITE_APP_MODE === 'demo';
-
 /** localStorage key of the demo's data (cart, orders, account changes). */
 export const DEMO_STORAGE_KEY = 'silverhand:demo-db';
 

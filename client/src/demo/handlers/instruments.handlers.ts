@@ -37,12 +37,12 @@ const createSlug = (name: string) =>
 const isAdminSession = () => findSessionUser()?.role === 'ADMIN_ROLE';
 
 const findInstrument = (id: number) => {
-  const instrument = getDb().instruments.find((candidate) => candidate.id === id);
+  const instrument = getDb().instruments.find((storedInstrument) => storedInstrument.id === id);
   if (!instrument) throw instrumentNotFound();
   return instrument;
 };
 
-/** Filters of the catalog, as GET /instruments reads them. */
+/** Filters of the catalog, as GET /instruments reads them. Only admins see archived ones. */
 const matchesFilters = (url: URL) => {
   const params = url.searchParams;
   const category = params.get('category')?.toUpperCase();
@@ -52,7 +52,6 @@ const matchesFilters = (url: URL) => {
   const minPrice = params.has('minPrice') ? Number(params.get('minPrice')) : undefined;
   const maxPrice = params.has('maxPrice') ? Number(params.get('maxPrice')) : undefined;
   const featured = params.get('featured');
-  // Archived instruments are an admin concern; the store never sees them.
   const archived = isAdminSession() ? (params.get('archived') ?? 'exclude') : 'exclude';
 
   return (instrument: DemoInstrument) => {
@@ -136,8 +135,8 @@ export const instrumentHandlers = [
   http.get(apiPath('/instruments/:idOrSlug'), ({ params }) => {
     const idOrSlug = String(params.idOrSlug);
     const isNumericId = /^\d+$/.test(idOrSlug);
-    const instrument = getDb().instruments.find((candidate) =>
-      isNumericId ? candidate.id === Number(idOrSlug) : candidate.slug === idOrSlug,
+    const instrument = getDb().instruments.find((storedInstrument) =>
+      isNumericId ? storedInstrument.id === Number(idOrSlug) : storedInstrument.slug === idOrSlug,
     );
     const isHidden = instrument?.archivedAt !== null && !isAdminSession();
     if (!instrument || isHidden) throw instrumentNotFound();
@@ -178,7 +177,8 @@ export const instrumentHandlers = [
   http.put(apiPath('/instruments/:id'), async ({ request, params }) => {
     requireAdmin();
     const instrument = findInstrument(Number(params.id));
-    const fields = readInstrumentFields(await readJson(request));
+    const body = await readJson(request);
+    const fields = readInstrumentFields(body);
     assertUniqueName(fields.name, instrument.id);
 
     Object.assign(instrument, fields, fields.name && { slug: createSlug(fields.name) });
@@ -191,7 +191,8 @@ export const instrumentHandlers = [
     const image = await readUploadedImage(request);
     if (!image) throw badRequest('IMAGE_REQUIRED', 'Envie uma imagem no campo "image"');
 
-    instrument.images.push({ id: nextId(), url: await toStoredImage(image), alt: null });
+    const url = await toStoredImage(image);
+    instrument.images.push({ id: nextId(), url, alt: null });
     return respond(instrument, 201);
   }),
 

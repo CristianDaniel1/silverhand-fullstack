@@ -6,6 +6,8 @@ export const CATEGORY_OPTIONS: SelectOption[] = Object.entries(CATEGORY_LABELS).
   ([value, label]) => ({ value, label }),
 );
 
+export const ARCHIVED_FILTERS: readonly ArchivedFilter[] = ['exclude', 'only', 'include'];
+
 export const ARCHIVED_OPTIONS: SelectOption[] = [
   { value: 'exclude', label: 'À venda' },
   { value: 'only', label: 'Arquivados' },

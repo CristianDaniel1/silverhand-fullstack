@@ -1,25 +1,23 @@
 import axios, { type AxiosError } from 'axios';
-import { DEFAULT_API_URL, NO_REFRESH_PATHS } from '../constants/http.constants';
+import { API_URL } from '../config/env';
+import { NO_REFRESH_PATHS, REFRESH_LOCK } from '../constants/http.constants';
 import type { ApiErrorBody } from '../interfaces/api-error.interface';
 import type { RetriableRequest } from '../interfaces/retriable-request.interface';
 import { ApiError } from './api-error';
 
 /** HTTP client of the API. Every failed request rejects with an ApiError. */
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? DEFAULT_API_URL,
+  baseURL: API_URL,
   withCredentials: true,
 });
 
-/** Name of the browser lock held while a tab renews the session. */
-const REFRESH_LOCK = 'silverhand:refresh-session';
-
 /**
  * Renews the session, one tab at a time. Two tabs sending the same refresh token would look
- * like a stolen token to the API, which ends every session of the account.
+ * like a stolen token to the API, which ends every session of the account. Browsers only offer
+ * locks in secure contexts (HTTPS or localhost); elsewhere the refresh goes without one.
  */
 const requestRefresh = async () => {
   const sendRefresh = () => http.post('auth/refresh');
-  // Browsers only offer locks in secure contexts (HTTPS or localhost).
   if (!('locks' in navigator)) return sendRefresh();
   return navigator.locks.request(REFRESH_LOCK, sendRefresh);
 };
@@ -46,9 +44,11 @@ const shouldRefreshSession = (error: AxiosError, request?: RetriableRequest) => 
   return !NO_REFRESH_PATHS.some((path) => request.url?.includes(path));
 };
 
-// Access tokens last 15 minutes: on a 401, renew the session once and replay the request.
-http.interceptors.response.use(undefined, async (error: unknown) => {
-  // Aborted requests (such as a query that was cancelled) keep their own error type.
+/**
+ * Access tokens last 15 minutes: on a 401, renews the session once and replays the request.
+ * Aborted requests (such as a query that was cancelled) keep their own error type.
+ */
+const handleFailedRequest = async (error: unknown) => {
   if (axios.isCancel(error) || !axios.isAxiosError<ApiErrorBody>(error)) throw error;
 
   const request: RetriableRequest | undefined = error.config;
@@ -61,4 +61,6 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
     throw toApiError(error);
   }
   return http(request);
-});
+};
+
+http.interceptors.response.use(undefined, handleFailedRequest);

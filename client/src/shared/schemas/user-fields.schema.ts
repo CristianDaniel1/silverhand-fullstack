@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { MAX_PASSWORD_BYTES } from '../constants/password.constants';
+import { ZIP_CODE_LENGTH } from '../constants/via-cep.constants';
 import { onlyDigits } from '../utils/mask.utils';
 
 /** Text field that must have `length` digits once the mask is removed. */
@@ -20,12 +22,9 @@ export const UserFieldsSchema = {
       return digitCount === 0 || (digitCount >= 10 && digitCount <= 11);
     }, 'Telefone com DDD, 10 ou 11 dígitos')
     .optional(),
-  zipCode: digitsField(8, 'CEP precisa ter 8 dígitos'),
+  zipCode: digitsField(ZIP_CODE_LENGTH, 'CEP precisa ter 8 dígitos'),
   address: z.string().trim().min(5, 'Informe o endereço com número').max(255),
 };
-
-/** The API refuses longer passwords (limit of bcrypt). Accented letters take 2 bytes. */
-const MAX_PASSWORD_BYTES = 72;
 
 export const PasswordFieldSchema = z
   .string()

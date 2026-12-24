@@ -6,9 +6,6 @@ import {
 import type { DemoPaymentMethod } from '../interfaces/demo-db.interface';
 import { percentOf, toCents, toReais } from './money.rules';
 
-// Simplified copy of the API's OrderPricingService (server/src/domain/orders). The API is
-// the source of truth; keep these numbers in step with server pricing.constants.ts.
-
 const MIN_INSTALLMENT_CENTS = 100_00;
 const DEFAULT_SHIPPING_CENTS = 99_90;
 const SHIPPING_BY_REGION: { regionDigits: string; cents: number }[] = [
@@ -29,7 +26,11 @@ const shippingCents = (subtotalCents: number, zipCode: string) => {
   return region?.cents ?? DEFAULT_SHIPPING_CENTS;
 };
 
-/** Shipping, Pix discount (on the items only) and total of an order, in reais. */
+/**
+ * Shipping, Pix discount (on the items only) and total of an order, in reais. Simplified copy
+ * of the API's OrderPricingService, the source of truth: keep the numbers in step with the
+ * server's pricing.constants.ts.
+ */
 export const priceOrder = (
   subtotal: number,
   zipCode: string,

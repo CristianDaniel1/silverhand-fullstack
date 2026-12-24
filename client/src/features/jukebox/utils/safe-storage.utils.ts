@@ -1,4 +1,5 @@
 import type { StateStorage } from 'zustand/middleware';
+import { reportError } from '@/shared/lib/report-error';
 
 /**
  * localStorage that never throws: with storage blocked (private mode, full quota) the jukebox
@@ -15,15 +16,15 @@ export const safeLocalStorage: StateStorage = {
   setItem: (name, value) => {
     try {
       localStorage.setItem(name, value);
-    } catch {
-      // Not remembering the track is fine.
+    } catch (error) {
+      reportError('jukebox: remember the track', error);
     }
   },
   removeItem: (name) => {
     try {
       localStorage.removeItem(name);
-    } catch {
-      // Nothing to clean up.
+    } catch (error) {
+      reportError('jukebox: forget the track', error);
     }
   },
 };

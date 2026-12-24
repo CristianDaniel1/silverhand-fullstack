@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
 import { JohnnyQuote } from '@/shared/components/johnny/JohnnyQuote';
 import { ErrorState } from '@/shared/components/ui/ErrorState';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { useJohnnyLine } from '@/shared/hooks/useJohnnyLine';
 import { REVIEWS_SECTION_ID } from '../constants/reviews.constants';
 import { useInstrumentReviews } from '../hooks/queries/useInstrumentReviews';
+import { useScrollToHash } from '../hooks/useScrollToHash';
 import { MyReviewPanel } from './MyReviewPanel';
 import { ReviewList } from './ReviewList';
 import { ReviewSummary } from './ReviewSummary';
@@ -21,14 +20,7 @@ export const InstrumentReviews = ({ instrumentId, isSignedIn }: InstrumentReview
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useInstrumentReviews(instrumentId);
   const noReviewsLine = useJohnnyLine('noReviews');
-  const { hash } = useLocation();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  // The router does not scroll to anchors (such as the return from "Entrar para avaliar"),
-  // and the section only has its final height once the reviews are in.
-  useEffect(() => {
-    if (!isPending && hash === `#${REVIEWS_SECTION_ID}`) sectionRef.current?.scrollIntoView();
-  }, [isPending, hash]);
+  const sectionRef = useScrollToHash(REVIEWS_SECTION_ID, !isPending);
 
   const renderContent = () => {
     if (isPending) {

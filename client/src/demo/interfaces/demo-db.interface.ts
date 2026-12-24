@@ -2,9 +2,6 @@ import type { InstrumentCategoryCode } from '@/shared/interfaces/instrument.inte
 import type { OrderStatus } from '@/shared/interfaces/order-status.interface';
 import type { Role } from '@/shared/interfaces/user.interface';
 
-// The demo's "database": the same records the API keeps, in plain JSON for localStorage.
-// Money is stored in reais, as the API sends it; calculations go through cents (see rules/).
-
 export interface DemoUser {
   id: string;
   name: string;
@@ -118,6 +115,10 @@ export interface DemoOrder {
   items: DemoOrderItem[];
 }
 
+/**
+ * The demo's "database": the same records the API keeps, in plain JSON for localStorage.
+ * Money is stored in reais, as the API sends it; calculations go through cents (see rules/).
+ */
 export interface DemoDb {
   /** Schema version; stored data of another version is replaced by a fresh demo. */
   version: number;

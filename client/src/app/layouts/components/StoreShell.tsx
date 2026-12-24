@@ -3,11 +3,13 @@ import { ScrollRestoration } from 'react-router';
 import { useAuth } from '@/features/auth';
 import { Cart } from '@/features/cart';
 import { JukeboxDock } from '@/features/jukebox';
-import { IS_DEMO } from '@/shared/constants/demo.constants';
+import { IS_DEMO } from '@/shared/config/env';
 import { cn } from '@/shared/lib/cn';
+import { CONTENT_ID } from '../constants/layout.constants';
 import { DemoBanner } from './DemoBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { SkipLink } from './SkipLink';
 
 interface StoreShellProps {
   contentClassName?: string;
@@ -20,15 +22,10 @@ export const StoreShell = ({ contentClassName, children }: StoreShellProps) => {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
-      <a
-        href="#conteudo"
-        className="sr-only z-50 bg-ember px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-      >
-        Pular para o conteúdo
-      </a>
+      <SkipLink />
       <Header />
       <Cart isGuest={isGuest} />
-      <div id="conteudo" className={cn('flex-1', contentClassName)}>
+      <div id={CONTENT_ID} className={cn('flex-1', contentClassName)}>
         {children}
       </div>
       {IS_DEMO && <DemoBanner />}

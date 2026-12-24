@@ -1,6 +1,9 @@
 /** Orders shown at once in the profile. */
 export const ORDERS_PAGE_SIZE = 50;
 
+/** Thumbnails shown per order before the "+N" counter. */
+export const MAX_ORDER_THUMBNAILS = 3;
+
 /** Rows of the admin orders table. */
 export const ADMIN_ORDERS_PAGE_SIZE = 20;
 

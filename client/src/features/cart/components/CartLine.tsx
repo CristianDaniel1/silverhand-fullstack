@@ -31,8 +31,8 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
   const isAtLimit = quantity >= maxQuantity;
   const productPath = instrumentRoute(instrument.slug);
 
+  /** The API keeps quantities at 1 or more, so going below removes the item. */
   const handleDecrease = () => {
-    // The API keeps quantities at 1 or more: going below removes the item.
     if (quantity <= 1) {
       deleteItem(id);
       return;
@@ -49,7 +49,6 @@ export const CartLine = ({ cartItem, isReadOnly = false, onNavigate }: CartLineP
           : 'grid-cols-[7rem_minmax(0,1fr)] xs:grid-cols-[7rem_minmax(0,1fr)_auto]',
       )}
     >
-      {/* Decorative duplicate of the name link below, so it stays out of the tab order. */}
       <Link
         to={productPath}
         onClick={onNavigate}

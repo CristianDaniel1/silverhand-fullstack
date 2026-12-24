@@ -2,8 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { chargeCard } from './card.rules';
 import { maxInstallmentsFor, pixPriceOf, priceOrder } from './pricing.rules';
 
-// Same numbers as the API's tests (server/tests/http/orders.test.ts), so both stay in step.
-describe('demo pricing', () => {
+describe('demo pricing (same numbers as the API tests)', () => {
   test('charges regional shipping and takes 10% off the items with Pix', () => {
     expect(priceOrder(2000, '01311000', 'PIX')).toEqual({
       subtotal: 2000,

@@ -1,4 +1,5 @@
-import { SITE_NAME, SITE_URL } from '../../constants/site.constants';
+import { SITE_URL } from '../../config/env';
+import { SITE_NAME } from '../../constants/site.constants';
 
 interface PublicPageMetaProps {
   /** Page title without the store name, which is appended. */

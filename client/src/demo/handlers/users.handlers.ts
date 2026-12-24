@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import type { Role } from '@/shared/interfaces/user.interface';
+import { onlyDigits } from '@/shared/utils/mask.utils';
 import { getDb, saveDb } from '../db/demo-db';
 import type { DemoUser } from '../interfaces/demo-db.interface';
 import { apiPath } from '../utils/api-url.utils';
@@ -14,7 +15,7 @@ const userNotFound = () => notFound('USER_NOT_FOUND', 'Usuário não encontrado'
 /** A user the signed-in person may act on: themselves, or anyone for admins. */
 const findAccessibleUser = (id: string) => {
   const actor = requireUser();
-  const user = getDb().users.find((candidate) => candidate.id === id);
+  const user = getDb().users.find((storedUser) => storedUser.id === id);
   if (!user) throw userNotFound();
   if (actor.id !== user.id && actor.role !== 'ADMIN_ROLE') throw forbidden();
   return user;
@@ -67,7 +68,7 @@ export const userHandlers = [
     for (const field of PROFILE_FIELDS) {
       const value = body[field];
       if (typeof value !== 'string') continue;
-      const cleanValue = DIGIT_FIELDS.has(field) ? value.replace(/\D/g, '') : value;
+      const cleanValue = DIGIT_FIELDS.has(field) ? onlyDigits(value) : value;
       if (field === 'phoneNumber') user.phoneNumber = cleanValue || null;
       else user[field] = field === 'email' ? cleanValue.toLowerCase() : cleanValue;
     }
@@ -107,7 +108,7 @@ export const userHandlers = [
     if (admin.id === params.id) {
       throw businessRule('OWN_ROLE', 'Não é possível alterar o próprio papel');
     }
-    const user = getDb().users.find((candidate) => candidate.id === params.id);
+    const user = getDb().users.find((storedUser) => storedUser.id === params.id);
     if (!user) throw userNotFound();
     const { role } = await readJson(request);
     if (!isRole(role)) throw apiError(422, 'VALIDATION_ERROR', 'Erro ao validar os dados');

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ChangeEvent, type ReactNode } from 'react';
 import coolGuitarImage from '@/assets/cool-guitar.webp';
 import { FadersIcon } from '@/shared/components/icons/FadersIcon';
 import { Button } from '@/shared/components/ui/Button';
@@ -11,9 +11,9 @@ import type { Instrument } from '@/shared/interfaces/instrument.interface';
 import { useInstruments } from '../hooks/queries/useInstruments';
 import { useCatalogParams } from '../hooks/useCatalogParams';
 import { CATALOG_PAGE_SIZE, DEFAULT_CATALOG_SORT } from '../constants/catalog.constants';
-import type { CatalogSort } from '../interfaces/catalog-filters.interface';
 import { CATEGORY_TITLES, SORT_OPTIONS } from '../data/catalog-filters.data';
 import { activeFiltersOf } from '../utils/active-filters.utils';
+import { isCatalogSort } from '../utils/catalog-params.utils';
 import { ActiveFilterChips } from './ActiveFilterChips';
 import { FilterPanel } from './FilterPanel';
 import { InstrumentCard } from './InstrumentCard';
@@ -46,6 +46,11 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
   const title = filters.category ? CATEGORY_TITLES[filters.category] : 'Todos os instrumentos';
   const hasNoResults = !isPending && !isError && !instruments.length;
   const resultCountLabel = total === 1 ? '1 instrumento' : `${total ?? 0} instrumentos`;
+
+  const handleSortChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const { value } = event.target;
+    if (isCatalogSort(value)) setSort(value);
+  };
 
   const filterPanelProps = {
     filters,
@@ -90,7 +95,7 @@ export const CatalogView = ({ renderAction }: CatalogViewProps) => {
             label="Ordenar por"
             options={SORT_OPTIONS}
             value={filters.sort ?? DEFAULT_CATALOG_SORT}
-            onChange={(event) => setSort(event.target.value as CatalogSort)}
+            onChange={handleSortChange}
             className="w-48"
           />
         </div>

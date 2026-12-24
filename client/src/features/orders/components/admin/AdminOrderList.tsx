@@ -5,16 +5,11 @@ import { Pagination } from '@/shared/components/ui/Pagination';
 import { Select } from '@/shared/components/ui/Select';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { cn } from '@/shared/lib/cn';
-import { ORDER_STATUS_LABELS } from '../../data/order-status.data';
+import { ORDER_STATUS_OPTIONS } from '../../data/order-status-options.data';
 import { useStoreOrders } from '../../hooks/queries/useStoreOrders';
 import { useStoreOrderParams } from '../../hooks/useStoreOrderParams';
 import { isOrderStatus } from '../../utils/order-status.utils';
 import { StoreOrdersTable } from './StoreOrdersTable';
-
-const STATUS_OPTIONS = Object.entries(ORDER_STATUS_LABELS).map(([value, label]) => ({
-  value,
-  label,
-}));
 
 /** Every order of the store, filtered by status and paginated through the URL. */
 export const AdminOrderList = () => {
@@ -35,7 +30,7 @@ export const AdminOrderList = () => {
         id="orders-status"
         label="Status"
         placeholder="Todos os status"
-        options={STATUS_OPTIONS}
+        options={ORDER_STATUS_OPTIONS}
         value={status ?? ''}
         onChange={handleStatusChange}
         className="sm:w-64"

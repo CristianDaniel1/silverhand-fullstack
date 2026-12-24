@@ -54,7 +54,6 @@ const storeRoutes: RouteObject[] = [
   },
 ];
 
-// Account pages: inside the store layout, each with its own photo and line from Johnny.
 const accountRoutes: RouteObject[] = [
   {
     path: 'login',

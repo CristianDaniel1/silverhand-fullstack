@@ -3,6 +3,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { CreditCardIcon } from '@/shared/components/icons/CreditCardIcon';
 import { PixIcon } from '@/shared/components/icons/PixIcon';
 import { Button } from '@/shared/components/ui/Button';
+import { PIX_DISCOUNT_PERCENT } from '@/shared/constants/store-policy.constants';
 import { formatCurrency } from '@/shared/utils/format.utils';
 import { maskCardExpiry, maskCardNumber, maskOnChange } from '@/shared/utils/mask.utils';
 import type { CheckoutPayment } from '../../interfaces/checkout.interface';
@@ -14,6 +15,7 @@ import {
   type PaymentFormValues,
 } from '../../schemas/payment.schema';
 import { installmentOptions } from '../../utils/installments.utils';
+import { isPaymentMethod } from '../../utils/payment-method.utils';
 import { CardFields } from './CardFields';
 import { PaymentMethodOption } from './PaymentMethodOption';
 
@@ -52,10 +54,11 @@ export const PaymentStep = ({
   const method = useWatch({ control, name: 'method' });
   const isCard = method === 'CARD';
   const methodField = register('method', {
-    onChange: (event: { target: HTMLInputElement }) =>
-      onMethodChange(event.target.value as PaymentMethod),
+    onChange: (event: { target: HTMLInputElement }) => {
+      const { value } = event.target;
+      if (isPaymentMethod(value)) onMethodChange(value);
+    },
   });
-  // Errors of the card branch of the union (empty while Pix is selected).
   const cardErrors = 'card' in errors ? errors : undefined;
 
   const submitPayment = (payment: PaymentFormOutput) =>
@@ -77,7 +80,7 @@ export const PaymentStep = ({
           description={
             !isCard && quote?.discount
               ? `Você economiza ${formatCurrency(quote.discount)}`
-              : '10% de desconto nos produtos'
+              : `${PIX_DISCOUNT_PERCENT}% de desconto nos produtos`
           }
           icon={<PixIcon />}
           field={methodField}

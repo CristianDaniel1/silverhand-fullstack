@@ -5,11 +5,13 @@ import { adminInstrumentRoute } from '@/shared/constants/routes.constants';
 import { cn } from '@/shared/lib/cn';
 import { useAdminSummary } from '../hooks/queries/useAdminSummary';
 
-/** Instruments for sale that are running out, each linking to its edit page. */
+/**
+ * Instruments for sale that are running out, each linking to its edit page. Hidden when the
+ * summary fails: the cards above it already show the error and the retry.
+ */
 export const LowStockList = () => {
   const { data: summary, isPending } = useAdminSummary();
 
-  // The summary cards above already show the error and the retry.
   if (isPending) return <Skeleton className="h-40" />;
   if (!summary) return null;
 

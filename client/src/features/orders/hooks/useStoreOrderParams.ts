@@ -1,13 +1,9 @@
 import { useSearchParams } from 'react-router';
 import { PAGE_PARAM } from '@/shared/constants/routes.constants';
+import { readPage } from '@/shared/utils/pagination.utils';
 import { ORDER_STATUS_PARAM } from '../constants/orders.constants';
 import type { OrderStatus } from '../interfaces/order.interface';
 import { isOrderStatus } from '../utils/order-status.utils';
-
-const readPage = (value: string | null): number => {
-  const page = Number(value);
-  return Number.isInteger(page) && page > 0 ? page : 1;
-};
 
 /** Status filter and page of the admin orders table, kept in the URL (?status=PAID&pagina=2). */
 export const useStoreOrderParams = () => {

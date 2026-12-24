@@ -6,11 +6,11 @@ import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { PAGE_PARAM } from '@/shared/constants/routes.constants';
 import { cn } from '@/shared/lib/cn';
 import { formatDate } from '@/shared/utils/format.utils';
+import { readPage } from '@/shared/utils/pagination.utils';
 import { SEARCH_PARAM } from '../constants/admin.constants';
 import { ROLE_LABELS } from '../data/role-labels.data';
 import { useUsers } from '../hooks/queries/useUsers';
 import { useAdminTableParams } from '../hooks/useAdminTableParams';
-import { readPage } from '../utils/admin-params.utils';
 import { AdminSearchForm } from './AdminSearchForm';
 import { UserRoleButton } from './UserRoleButton';
 

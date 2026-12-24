@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { logout } from '../../api/auth.api';
 
+/** Signs out and drops everything cached for the user who left (session, cart, orders). */
 export const useLogout = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -11,7 +12,6 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: logout,
     onSuccess: async () => {
-      // Drops the session, cart and orders of the user who left.
       queryClient.removeQueries();
       await navigate(ROUTES.login);
     },

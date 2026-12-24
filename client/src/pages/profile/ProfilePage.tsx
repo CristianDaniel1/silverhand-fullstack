@@ -17,7 +17,8 @@ import { firstName } from '@/shared/utils/string.utils';
 
 /**
  * Account page with tabs, in a card over a guitar photo pinned to the viewport (as in the
- * original store); `?aba=pedidos` opens the orders and `?aba=avaliacoes` the reviews. The loader guarantees a user.
+ * original store); a new `?aba=` (such as `pedidos` or `avaliacoes`) remounts the tabs on
+ * that one.
  */
 export const ProfilePage = () => {
   const { userAuth, isError, refetch } = useAuth();
@@ -60,7 +61,6 @@ export const ProfilePage = () => {
           </div>
         </header>
         <Tabs
-          // Remounts on a new ?aba= (such as the header's "Meus pedidos" link).
           key={requestedTab}
           label="Seções da conta"
           tabs={tabs}

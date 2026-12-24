@@ -48,7 +48,7 @@ export const InstrumentForm = ({ instrument }: InstrumentFormProps) => {
     defaultValues: toInstrumentFormInput(instrument),
   });
 
-  // The API's answer goes next to the field it is about; anything else, above the buttons.
+  /** The API's answer goes next to the field it is about; anything else, above the buttons. */
   const showApiError = (error: Error) => {
     if (isApiError(error) && error.code === 'INSTRUMENT_EXISTS') {
       setError('name', { message: error.message });

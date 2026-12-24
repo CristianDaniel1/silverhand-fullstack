@@ -44,7 +44,6 @@ const EditInstrument = ({ id }: EditInstrumentProps) => {
         <h2 id="instrument-data-title" className="font-display text-xl text-ink">
           Dados
         </h2>
-        {/* A new key remounts the form with the saved values when another instrument opens. */}
         <InstrumentForm key={instrument.id} instrument={instrument} />
       </section>
     </>

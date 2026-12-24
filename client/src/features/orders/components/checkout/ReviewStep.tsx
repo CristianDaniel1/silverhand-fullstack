@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button } from '@/shared/components/ui/Button';
-import { maskZipCode } from '@/shared/utils/mask.utils';
+import { maskZipCode, onlyDigits } from '@/shared/utils/mask.utils';
 import type { CheckoutPayment } from '../../interfaces/checkout.interface';
 import type { OrderShipping } from '../../interfaces/order.interface';
 import { PAYMENT_METHOD_LABELS } from '../../data/payment-labels.data';
@@ -24,7 +24,7 @@ export const ReviewStep = ({
   onEditStep,
   onConfirm,
 }: ReviewStepProps) => {
-  const cardEnding = payment.card?.number.replace(/\D/g, '').slice(-4);
+  const cardEnding = onlyDigits(payment.card?.number ?? '').slice(-4);
   const paymentDescription =
     payment.method === 'CARD'
       ? `${PAYMENT_METHOD_LABELS.CARD} final ${cardEnding}, ${payment.installments}x`

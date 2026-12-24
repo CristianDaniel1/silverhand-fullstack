@@ -4,7 +4,6 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 import { queryClient } from '../lib/query-client';
 import { server } from './msw/server';
 
-// Requests without a handler fail the test instead of reaching the network.
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
 afterEach(() => {
@@ -15,8 +14,8 @@ afterEach(() => {
 
 afterAll(() => server.close());
 
-// jsdom does not implement modal dialogs; emulate the parts the components use.
-if (!HTMLDialogElement.prototype.showModal) {
+/** jsdom does not implement modal dialogs; emulates the parts the components use. */
+const emulateModalDialogs = () => {
   HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
     this.open = true;
   };
@@ -24,4 +23,6 @@ if (!HTMLDialogElement.prototype.showModal) {
     this.open = false;
     this.dispatchEvent(new Event('close'));
   };
-}
+};
+
+if (!HTMLDialogElement.prototype.showModal) emulateModalDialogs();

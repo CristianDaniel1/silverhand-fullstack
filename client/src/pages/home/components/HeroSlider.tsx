@@ -8,17 +8,16 @@ import { PlayIcon } from '@/shared/components/icons/PlayIcon';
 import { ButtonLink } from '@/shared/components/ui/ButtonLink';
 import { ROUTES } from '@/shared/constants/routes.constants';
 import { cn } from '@/shared/lib/cn';
-import { HERO_SLIDES } from './data/hero-slides.data';
-import { useCarousel } from './hooks/useCarousel';
-import { SLIDE_BUTTON_CLASSES } from './styles/home-page.styles';
+import { HERO_SLIDES } from '../data/hero-slides.data';
+import { useCarousel } from '../hooks/useCarousel';
+import { SLIDE_BUTTON_CLASSES } from '../styles/home-page.styles';
 
 /**
  * Home hero: Johnny's slide, then the stage photos. Changes every few seconds (with a
  * pause button), with the arrows, or by dragging.
  */
 export const HeroSlider = () => {
-  // Johnny's slide comes first, then the photos.
-  const slideCount = HERO_SLIDES.length + 1;
+  const slideCount = 1 + HERO_SLIDES.length;
   const {
     slideIndex,
     dragOffset,
@@ -30,7 +29,6 @@ export const HeroSlider = () => {
     interactionHandlers,
   } = useCarousel(slideCount);
   const slideOffset = { translate: `calc(${-100 * slideIndex}% + ${dragOffset}px)` };
-  // While dragging, the slides follow the pointer without easing.
   const slideMotionClasses = isDragging
     ? 'transition-none'
     : 'transition-[translate] duration-500 ease-snappy';

@@ -11,7 +11,7 @@ import { requireUser } from '../utils/session.utils';
 /** The signed-in user's cart, created on first use. */
 export const cartOf = (userId: string): DemoCart => {
   const db = getDb();
-  let cart = db.carts.find((candidate) => candidate.userId === userId);
+  let cart = db.carts.find((storedCart) => storedCart.userId === userId);
   if (!cart) {
     cart = { id: nextId(), userId, items: [] };
     db.carts.push(cart);
@@ -21,7 +21,9 @@ export const cartOf = (userId: string): DemoCart => {
 
 /** Checks a quantity against the per-item limit and the stock, as the API's cart does. */
 const assertPurchasable = (instrumentId: number, quantity: number) => {
-  const instrument = getDb().instruments.find((candidate) => candidate.id === instrumentId);
+  const instrument = getDb().instruments.find(
+    (storedInstrument) => storedInstrument.id === instrumentId,
+  );
   if (!instrument) throw notFound('INSTRUMENT_NOT_FOUND', 'Instrumento não encontrado');
   if (!Number.isInteger(quantity) || quantity < 1) {
     throw businessRule(
@@ -53,7 +55,7 @@ const assertPurchasable = (instrumentId: number, quantity: number) => {
 };
 
 const findCartItem = (cart: DemoCart, id: number) => {
-  const cartItem = cart.items.find((candidate) => candidate.id === id);
+  const cartItem = cart.items.find((storedItem) => storedItem.id === id);
   if (!cartItem) throw notFound('CART_ITEM_NOT_FOUND', 'Item não encontrado no carrinho');
   return cartItem;
 };
@@ -93,7 +95,8 @@ export const cartHandlers = [
   http.patch(apiPath('/cart/items/:id'), async ({ request, params }) => {
     const cart = cartOf(requireUser().id);
     const cartItem = findCartItem(cart, Number(params.id));
-    const quantity = Number((await readJson(request)).quantity);
+    const body = await readJson(request);
+    const quantity = Number(body.quantity);
 
     assertPurchasable(cartItem.instrumentId, quantity);
     cartItem.quantity = quantity;
@@ -104,7 +107,7 @@ export const cartHandlers = [
   http.delete(apiPath('/cart/items/:id'), ({ params }) => {
     const cart = cartOf(requireUser().id);
     const cartItem = findCartItem(cart, Number(params.id));
-    cart.items = cart.items.filter((candidate) => candidate !== cartItem);
+    cart.items = cart.items.filter((storedItem) => storedItem !== cartItem);
     saveDb();
     return new HttpResponse(null, { status: 204 });
   }),

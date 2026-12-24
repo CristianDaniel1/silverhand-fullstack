@@ -18,7 +18,10 @@ const readPrice = (formData: FormData, field: string): number | undefined => {
   return price > 0 ? price : undefined;
 };
 
-/** Minimum and maximum price, applied together. */
+/**
+ * Minimum and maximum price, applied together. The form remounts when the applied range changes
+ * (such as a removed chip), so the fields follow the URL.
+ */
 export const PriceRangeForm = ({
   idPrefix,
   minPrice,
@@ -36,7 +39,6 @@ export const PriceRangeForm = ({
     <form
       onSubmit={handleSubmit}
       aria-label="Faixa de preço"
-      // Remounts when the URL changes (such as a removed chip), so the fields follow it.
       key={`${minPrice}-${maxPrice}`}
       className="flex flex-col gap-3"
     >

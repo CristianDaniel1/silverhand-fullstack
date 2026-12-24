@@ -1,4 +1,5 @@
 import { DEMO_STORAGE_FULL_EVENT, DEMO_STORAGE_KEY } from '@/shared/constants/demo.constants';
+import { reportError } from '@/shared/lib/report-error';
 import type { DemoDb } from '../interfaces/demo-db.interface';
 import { createInitialDb, DEMO_DB_VERSION } from './initial-db';
 
@@ -16,8 +17,8 @@ const loadDb = (): DemoDb => {
     const saved = localStorage.getItem(DEMO_STORAGE_KEY);
     const parsed: unknown = saved ? JSON.parse(saved) : undefined;
     if (isCurrentVersion(parsed)) return parsed;
-  } catch {
-    // Unreadable storage: start over below.
+  } catch (error) {
+    reportError('demo: read the saved data', error);
   }
   return createInitialDb();
 };

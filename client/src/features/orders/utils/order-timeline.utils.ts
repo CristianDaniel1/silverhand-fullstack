@@ -12,7 +12,8 @@ import { ORDER_TIMELINE } from '../data/order-timeline.data';
 export const timelineStates = (status: OrderStatus, wasPaid: boolean): TimelineStepState[] => {
   const statusIndex = ORDER_TIMELINE.findIndex((step) => step.status === status);
   const isOffPath = statusIndex === -1;
-  const reachedIndex = isOffPath ? (wasPaid ? 1 : 0) : statusIndex;
+  const lastStepOnPath = wasPaid ? 1 : 0;
+  const reachedIndex = isOffPath ? lastStepOnPath : statusIndex;
 
   return ORDER_TIMELINE.map((_, index) => {
     if (index < reachedIndex || (isOffPath && index === reachedIndex)) return 'done';

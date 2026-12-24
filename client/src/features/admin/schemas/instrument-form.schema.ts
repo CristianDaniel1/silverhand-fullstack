@@ -27,6 +27,12 @@ const SpecsSchema = z.array(SpecRowSchema).superRefine((specs, context) => {
   });
 });
 
+/** The select starts empty (""), which reads as "not chosen yet". */
+const CategorySchema = z.preprocess(
+  (category) => category || undefined,
+  z.enum(CATEGORY_CODES, { error: 'Escolha a categoria' }),
+);
+
 export const InstrumentFormSchema = z.object({
   name: z
     .string()
@@ -34,11 +40,7 @@ export const InstrumentFormSchema = z.object({
     .min(2, 'Informe o nome (ao menos 2 letras)')
     .max(100, 'Use até 100 caracteres'),
   brand: z.string().trim().min(1, 'Informe a marca').max(60, 'Use até 60 caracteres'),
-  // The select starts empty (""), which must read as "not chosen yet".
-  category: z.preprocess(
-    (category) => category || undefined,
-    z.enum(CATEGORY_CODES, { error: 'Escolha a categoria' }),
-  ),
+  category: CategorySchema,
   stringNum: z
     .number({ error: 'Informe o número de cordas' })
     .int('Use um número inteiro')

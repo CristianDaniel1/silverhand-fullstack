@@ -61,7 +61,6 @@ export default defineConfig(({ mode }) => ({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
     react(),
-    // React Compiler (stable Babel build): memoizes components and hooks automatically.
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
     mode === 'demo' && [mswWorker(), preloadDemoChunk()],

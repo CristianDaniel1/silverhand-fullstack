@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { PixIcon } from '@/shared/components/icons/PixIcon';
 import { Button } from '@/shared/components/ui/Button';
+import { reportError } from '@/shared/lib/report-error';
 import { formatCurrency } from '@/shared/utils/format.utils';
 import { useConfirmPixPayment } from '../../hooks/mutations/useConfirmPixPayment';
 import type { Order } from '../../interfaces/order.interface';
@@ -21,7 +22,8 @@ export const PixPaymentPanel = ({ order }: PixPaymentPanelProps) => {
       await navigator.clipboard.writeText(pixCode);
       setHasCopied(true);
       toast.success('Código Pix copiado');
-    } catch {
+    } catch (error) {
+      reportError('order: copy the Pix code', error);
       toast.error('Não foi possível copiar. Selecione o código e copie manualmente.');
     }
   };

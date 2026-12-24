@@ -4,9 +4,7 @@ import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { ADMIN_ROUTES } from '@/shared/constants/routes.constants';
 import { formatCurrency } from '@/shared/utils/format.utils';
 import { useAdminSummary } from '../hooks/queries/useAdminSummary';
-
-const CARD_CLASSES =
-  'flex flex-col gap-1 border border-line p-4 transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-ember';
+import { SUMMARY_CARD_CLASSES } from '../styles/admin-summary.styles';
 
 /** The numbers the admin checks first; each card opens the list behind it. */
 export const AdminSummaryCards = () => {
@@ -51,7 +49,7 @@ export const AdminSummaryCards = () => {
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map((card) => (
         <li key={card.label}>
-          <Link to={card.to} className={CARD_CLASSES}>
+          <Link to={card.to} className={SUMMARY_CARD_CLASSES}>
             <span className="text-sm text-smoke">{card.label}</span>
             <span className="font-display text-3xl font-bold text-ink tabular-nums">
               {card.value}

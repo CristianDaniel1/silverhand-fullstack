@@ -2,13 +2,11 @@ import { Link } from 'react-router';
 import { CaretRightIcon } from '@/shared/components/icons/CaretRightIcon';
 import { orderRoute } from '@/shared/constants/routes.constants';
 import { formatCurrency, formatDateLong } from '@/shared/utils/format.utils';
+import { MAX_ORDER_THUMBNAILS } from '../constants/orders.constants';
 import { PAYMENT_METHOD_LABELS } from '../data/payment-labels.data';
 import type { Order } from '../interfaces/order.interface';
 import { orderNumber } from '../utils/order-number.utils';
 import { OrderStatusBadge } from './OrderStatusBadge';
-
-/** Thumbnails shown per order before the "+N" counter. */
-const MAX_THUMBNAILS = 3;
 
 interface OrderCardProps {
   order: Order;
@@ -17,7 +15,7 @@ interface OrderCardProps {
 /** An order of the customer's history: its photos, what it holds, status and total. */
 export const OrderCard = ({ order }: OrderCardProps) => {
   const itemCount = order.items.reduce((total, orderItem) => total + orderItem.quantity, 0);
-  const shownItems = order.items.slice(0, MAX_THUMBNAILS);
+  const shownItems = order.items.slice(0, MAX_ORDER_THUMBNAILS);
   const hiddenItemCount = order.items.length - shownItems.length;
   const [firstItem] = order.items;
   const otherProductCount = order.items.length - 1;

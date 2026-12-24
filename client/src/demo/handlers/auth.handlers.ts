@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { emailFromDemoResetToken } from '@/shared/constants/demo.constants';
+import { onlyDigits } from '@/shared/utils/mask.utils';
 import { getDb, saveDb } from '../db/demo-db';
 import type { DemoUser } from '../interfaces/demo-db.interface';
 import { apiPath } from '../utils/api-url.utils';
@@ -18,7 +19,7 @@ const signIn = (user: DemoUser) => {
   saveDb();
 };
 
-const onlyDigits = (value: unknown) => (typeof value === 'string' ? value.replace(/\D/g, '') : '');
+const readDigits = (value: unknown) => (typeof value === 'string' ? onlyDigits(value) : '');
 
 export const authHandlers = [
   http.post(apiPath('/auth/login'), async ({ request }) => {
@@ -38,7 +39,7 @@ export const authHandlers = [
     if (findByEmail(body.email)) {
       throw apiError(409, 'ACCOUNT_EXISTS', 'Já existe uma conta com este e-mail');
     }
-    const cpf = onlyDigits(body.cpf);
+    const cpf = readDigits(body.cpf);
     if (getDb().users.some((user) => user.cpf === cpf)) {
       throw apiError(409, 'ACCOUNT_EXISTS', 'Já existe uma conta com este CPF');
     }
@@ -50,8 +51,8 @@ export const authHandlers = [
       email: String(body.email).toLowerCase(),
       password: String(body.password),
       cpf,
-      phoneNumber: onlyDigits(body.phoneNumber) || null,
-      zipCode: onlyDigits(body.zipCode),
+      phoneNumber: readDigits(body.phoneNumber) || null,
+      zipCode: readDigits(body.zipCode),
       address: String(body.address),
       profilePic: null,
       role: 'USER_ROLE',
@@ -65,7 +66,6 @@ export const authHandlers = [
 
   http.get(apiPath('/auth/check'), () => HttpResponse.json(toUserResponse(requireUser()))),
 
-  // Sessions never expire in the demo; a refresh only fails when nobody is signed in.
   http.post(apiPath('/auth/refresh'), () => {
     if (!findSessionUser()) {
       throw apiError(401, 'INVALID_TOKEN', 'Sessão expirada, faça login novamente');
@@ -79,7 +79,6 @@ export const authHandlers = [
     return HttpResponse.json({ message: 'Deslogado com sucesso.' });
   }),
 
-  // No e-mail is sent: the page shows the link (see demoResetToken).
   http.post(apiPath('/auth/request-password-reset'), () =>
     HttpResponse.json({
       message: 'Se o e-mail estiver cadastrado, enviaremos um link de recuperação',

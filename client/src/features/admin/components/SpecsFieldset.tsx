@@ -8,6 +8,7 @@ import { PlusIcon } from '@/shared/components/icons/PlusIcon';
 import { TrashIcon } from '@/shared/components/icons/TrashIcon';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/Input';
+import { EMPTY_SPEC } from '../data/empty-spec.data';
 import type { InstrumentFormInput, InstrumentFormValues } from '../schemas/instrument-form.schema';
 
 interface SpecsFieldsetProps {
@@ -57,7 +58,7 @@ export const SpecsFieldset = ({ control, register, errors }: SpecsFieldsetProps)
         variant="secondary"
         size="sm"
         className="self-start"
-        onClick={() => append({ label: '', value: '' })}
+        onClick={() => append(EMPTY_SPEC)}
       >
         <PlusIcon className="size-4" /> Adicionar especificação
       </Button>
